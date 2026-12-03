@@ -1,4 +1,4 @@
-# panelize: Tabset Code Cells in Quarto <img src="logo-panelize.png" align ="right" alt="" width ="150"/>
+# panelize: Tabset Code Cells in Quarto <picture><source media="(prefers-color-scheme: dark)" srcset="docs/panelize-animated-logo-dark.svg"><img src="docs/panelize-animated-logo.svg" align ="right" alt="" width ="150"/></picture>
 
 The `quarto-panelize` extension allows you to tabbify existing code cells to show their source or add interactivity.
 

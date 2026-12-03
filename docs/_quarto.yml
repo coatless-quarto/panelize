@@ -7,6 +7,13 @@ website:
   repo-url: https://github.com/coatless-quarto/panelize/
   repo-actions: [edit, issue]
   sidebar:
+    logo:
+      light:
+        path: "panelize-animated-logo.svg"
+        alt: "A hexagon logo for the panelize extension."
+      dark:
+        path: "panelize-animated-logo-dark.svg"
+        alt: "A hexagon logo for the panelize extension."
     style: "floating"
     search: true
     tools:
