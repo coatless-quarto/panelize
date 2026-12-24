@@ -273,7 +273,13 @@ local function panelize(div)
   local cells = find_cells(content)
   local usable = cells:filter(function(cell) return cell_code(cell).language ~= nil end)
   if #usable < #cells then
-    warn("A cell shows only in the Result tab: panelize needs R or Python code that isn't hidden with `echo: false`.")
+    local hidden = cells:find_if(function(cell) return cell_code(cell).code == "" end)
+    warn(
+      hidden
+        and "A cell shows only its results, because its code is hidden, as it is by default on slides and dashboards. "
+          .. "Show the code with `echo: true`, or add `keep-hidden: true` to the document to keep it out of the Result tab only."
+        or "A cell shows only in the Result tab, because it isn't in R or Python."
+    )
   end
   if #usable == 0 then return nil end
 
