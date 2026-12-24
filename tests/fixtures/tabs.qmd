@@ -1,0 +1,44 @@
+---
+title: "panelize: choosing the tabs"
+format:
+  html: default
+engine: knitr
+panelize:
+  tabs: [interactive, result]
+  titles:
+    result: Expected output
+    interactive: Try it
+  group: code
+filters:
+  - panelize
+---
+
+:::{.to-webr}
+```{r}
+1 + 1
+```
+:::
+
+:::{.to-source}
+```{r}
+2 + 2
+```
+:::
+
+:::{.to-webr tabs="result, interactive, source" title-result="What R says" group="own" autorun=true}
+```{r}
+3 + 3
+```
+:::
+
+:::{.to-webr tabs="interactive"}
+```{r}
+4 + 4
+```
+:::
+
+:::{.to-webr tabs="result, sauce"}
+```{r}
+5 + 5
+```
+:::

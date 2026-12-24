@@ -161,3 +161,57 @@ t.test("options on the block go to all of its interactive cells and win", functi
   t.eq(cells[3], "#| envir: own\n#| fig-width: 4\n#| read-only: true\n1 + 1")
   t.eq(cells[4], "#| envir: own\n#| fig-width: 4\n#| read-only: true\n2 + 2")
 end)
+
+t.test("a cell that ran in Jupyter keeps its label", function()
+  local cells = interactive_cells(t.render("options.qmd", "html").text)
+  t.eq(cells[5], "#| label: totals\n#| envir: sums\nsum([1, 2])")
+end)
+
+--- The titles of the tabs in some HTML, in order, one list per tabset.
+---@param html string
+---@return string[]
+local function tab_titles(html)
+  local sets = {}
+  for nav in html:gmatch('<ul class="nav nav%-tabs".-</ul>') do
+    local titles = {}
+    for title in nav:gmatch('role="tab"[^>]*>(.-)</a>') do titles[#titles + 1] = text(title) end
+    sets[#sets + 1] = table.concat(titles, " | ")
+  end
+  return sets
+end
+
+t.test("the document chooses the tabs, their order and their titles", function()
+  local r = t.render("tabs.qmd", "html")
+  r:succeeded()
+  t.eq(tab_titles(r.text)[1], "Try it | Expected output")
+  t.contains(text(tab(r.text, "tabset-1-1")), "1 + 1")
+  t.not_contains(text(tab(r.text, "tabset-1-1")), "[1] 2")
+  t.contains(text(tab(r.text, "tabset-1-2")), "[1] 2")
+  -- `.to-source` keeps its own tabs
+  t.eq(tab_titles(r.text)[2], "Expected output | Source")
+end)
+
+t.test("a block chooses its own tabs, and only cell options reach its cells", function()
+  local r = t.render("tabs.qmd", "html")
+  t.eq(tab_titles(r.text)[3], "What R says | Try it | Source")
+  t.eq(interactive_cells(r.text)[2], "#| autorun: true\n3 + 3")
+end)
+
+t.test("tabs in a group switch together", function()
+  local r = t.render("tabs.qmd", "html")
+  t.count(r.text, '<div class="panel-tabset" data-group="code">', 2)
+  t.count(r.text, '<div class="panel-tabset" data-group="own">', 1)
+end)
+
+t.test("a single tab shows its content without a tabset", function()
+  local r = t.render("tabs.qmd", "html")
+  t.eq(#tab_titles(r.text), 3)
+  t.eq(interactive_cells(r.text)[3], "4 + 4")
+  t.not_contains(r.text, "[1] 8")
+end)
+
+t.test("a tab that doesn't exist is left out with a warning", function()
+  local r = t.render("tabs.qmd", "html")
+  t.contains(r.log, "sauce")
+  t.contains(r.text, "[1] 10")
+end)

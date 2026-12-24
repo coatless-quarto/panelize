@@ -8,6 +8,50 @@
 ---@type table<Language, string>
 local interactive_classes = { r = "{webr-r}", python = "{pyodide-python}" }
 
+--- The settings under `panelize` in the document. A block can have its own.
+local settings = {
+  ---@type string[]|nil Tabs of the blocks for webR and Pyodide, in order
+  tabs = nil,
+  ---@type string|nil Blocks in one group switch tabs together
+  group = nil,
+  ---@type table<string, string>
+  titles = { result = "Result", interactive = "Interactive", source = "Source" }
+}
+
+---@param message string
+local function warn(message)
+  quarto.log.warning("[panelize] " .. message)
+end
+
+--- Read the names of tabs, and leave out those that don't exist.
+---@param value any A list, or text such as "interactive, result"
+---@return string[]
+local function read_tabs(value)
+  local text = pandoc.utils.type(value) == "List"
+    and table.concat(pandoc.List(value):map(pandoc.utils.stringify), " ")
+    or pandoc.utils.stringify(value)
+  local names = pandoc.List()
+  for name in text:gmatch("[^%s,]+") do
+    if settings.titles[name] then
+      names:insert(name)
+    else
+      warn("There is no tab `" .. name .. "`. Use `result`, `interactive` or `source`.")
+    end
+  end
+  return names
+end
+
+---@param meta pandoc.Meta
+local function read_settings(meta)
+  local options = meta.panelize
+  if pandoc.utils.type(options) ~= "table" then return end
+  if options.tabs then settings.tabs = read_tabs(options.tabs) end
+  if options.group then settings.group = pandoc.utils.stringify(options.group) end
+  for name, title in pairs(options.titles or {}) do
+    if settings.titles[name] then settings.titles[name] = pandoc.utils.stringify(title) end
+  end
+end
+
 ---@class Code
 ---@field language Language|nil Nil for languages that can't become interactive
 ---@field options string The `#|` lines, each with its line break. Only cells with `echo: fenced` have them.
@@ -134,6 +178,13 @@ local function read_result(cell, set)
   end
 end
 
+--- Whether an attribute of a block is about its tabs, not about its cells.
+---@param name string
+---@return boolean
+local function is_for_tabs(name)
+  return name == "tabs" or name == "group" or name:match("^title%-") ~= nil
+end
+
 --- The options for the interactive copy of a cell, as `#|` lines. Those on the
 --- block win over those of the cell.
 ---@param cell pandoc.Div
@@ -152,7 +203,9 @@ local function interactive_options(cell, written, block)
   read_result(cell, set)
   for name, value in pairs(cell.attributes) do set(name, value) end
   for name, value in written:gmatch("#|%s*([^:\n]+):%s*([^\n]*)") do set(name, value) end
-  for name, value in pairs(block) do set(name, value) end
+  for name, value in pairs(block) do
+    if not is_for_tabs(name) then set(name, value) end
+  end
 
   return table.concat(names:map(function(name) return "#| " .. name .. ": " .. values[name] .. "\n" end))
 end
@@ -209,20 +262,6 @@ local function find_cells(blocks)
   return cells
 end
 
----@param first pandoc.Blocks
----@param title string Title of the second tab
----@param second pandoc.Blocks
-local function tabset(first, title, second)
-  return quarto.Tabset({
-    level = 3,
-    tabs = pandoc.List({
-      quarto.Tab({ title = "Result", content = first }),
-      quarto.Tab({ title = title, content = second })
-    }),
-    attr = pandoc.Attr("", { "panel-tabset" })
-  })
-end
-
 ---@param div pandoc.Div
 local function panelize(div)
   local to_source = div.classes:includes("to-source")
@@ -234,20 +273,43 @@ local function panelize(div)
   local cells = find_cells(content)
   local usable = cells:filter(function(cell) return cell_code(cell).language ~= nil end)
   if #usable < #cells then
-    quarto.log.warning(
-      "[panelize] A cell shows only in the Result tab: panelize needs R or Python code that isn't hidden with `echo: false`."
-    )
+    warn("A cell shows only in the Result tab: panelize needs R or Python code that isn't hidden with `echo: false`.")
   end
   if #usable == 0 then return nil end
 
-  local results = change_cells(content, result_cell)
-  if to_source then
-    return tabset(results, "Source", pandoc.Blocks(usable:map(source_cell)))
-  end
+  local names = pandoc.List(
+    div.attributes.tabs and read_tabs(div.attributes.tabs)
+      or to_source and { "result", "source" }
+      or settings.tabs
+      or { "result", "interactive" }
+  )
   -- Cells only run on a page with JavaScript
-  if not quarto.doc.is_format("html:js") then return results end
-  local interactive = change_cells(content, function(cell) return interactive_cell(cell, div.attributes) end)
-  return tabset(results, "Interactive", without_labels(interactive))
+  if names:includes("interactive") and not quarto.doc.is_format("html:js") then
+    names = names:filter(function(name) return name ~= "interactive" end)
+  end
+  if #names == 0 then names:insert("result") end
+
+  ---@type table<string, fun(): pandoc.Blocks>
+  local contents = {
+    result = function() return change_cells(content, result_cell) end,
+    source = function() return pandoc.Blocks(usable:map(source_cell)) end,
+    interactive = function()
+      local changed = change_cells(content, function(cell) return interactive_cell(cell, div.attributes) end)
+      return names:includes("result") and without_labels(changed) or changed
+    end
+  }
+  if #names == 1 then return contents[names[1]]() end
+
+  return quarto.Tabset({
+    level = 3,
+    tabs = names:map(function(name)
+      return quarto.Tab({
+        title = div.attributes["title-" .. name] or settings.titles[name],
+        content = contents[name]()
+      })
+    end),
+    attr = pandoc.Attr("", { "panel-tabset" }, { group = div.attributes.group or settings.group })
+  })
 end
 
-return { { Div = panelize } }
+return { { Meta = read_settings }, { Div = panelize } }
