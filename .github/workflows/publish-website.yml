@@ -44,11 +44,12 @@ jobs:
         - name: Setup r-reticulate venv
           shell: Rscript {0}
           run: |
-            path_to_python <- reticulate::virtualenv_create(
+            reticulate::virtualenv_create(
               envname = "r-reticulate",
               python = Sys.which("python"),
               requirements = "docs/requirements.txt"
             )
+            path_to_python <- reticulate::virtualenv_python("r-reticulate")
             writeLines(sprintf("RETICULATE_PYTHON=%s", path_to_python),
                       Sys.getenv("GITHUB_ENV"))
 
