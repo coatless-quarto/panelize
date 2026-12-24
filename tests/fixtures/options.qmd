@@ -42,3 +42,18 @@ plot(1:10)
 2 + 2
 ```
 :::
+
+<!-- What Jupyter makes of a cell with a label -->
+:::{.to-pyodide}
+::: {#cell-totals .cell envir="sums" execution_count=1}
+```{.python .cell-code}
+sum([1, 2])
+```
+
+::: {.cell-output .cell-output-display execution_count=1}
+```
+3
+```
+:::
+:::
+:::
