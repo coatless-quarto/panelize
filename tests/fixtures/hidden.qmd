@@ -1,0 +1,16 @@
+---
+title: "panelize: code that only the other tabs show"
+format: html
+engine: knitr
+execute:
+  echo: false
+keep-hidden: true
+filters:
+  - panelize
+---
+
+:::{.to-webr tabs="result, interactive, source"}
+```{r}
+1 + 1
+```
+:::

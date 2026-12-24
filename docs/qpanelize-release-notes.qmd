@@ -20,6 +20,7 @@ format:
 - A block can hold several cells, with text around them. All of it shows in both tabs.
 - Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as `::: {.to-webr autorun=true}`.
 - Choose which tabs show and in what order with `tabs`, name them with `titles`, and let them switch together with `group`. Set these under `panelize` in the document, or on a block.
+- A warning says which filter to add, or to move after `panelize`, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.
 - In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results without tabs.
 
 ## Bug fixes

@@ -1,0 +1,22 @@
+---
+title: "panelize: cells that a filter turns on"
+format:
+  html: default
+  gfm: default
+engine: knitr
+knitr:
+  opts_chunk:
+    python.reticulate: false
+    engine.path:
+      python: python3
+filters:
+  - panelize
+  - turned-on.lua
+---
+
+:::{.to-webr}
+```{r}
+1 + 1
+```
+:::
+
