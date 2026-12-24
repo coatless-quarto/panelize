@@ -7,7 +7,7 @@ filters:
 - pyodide
 ---
 
-Wrap a `{python}` cell in a `.to-pyodide` block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to [Pyodide](https://pyodide.org/en/stable/).
+Wrap a `{python}` cell in a `.to-pyodide` block. Quarto runs it when you render. Readers press **Try it** to change it and run it again in their browser, thanks to [Pyodide](https://pyodide.org/en/stable/).
 
 ::: {.callout-note}
 ## Before you start
@@ -52,7 +52,7 @@ plt.show()
 
 ## Tell a story with several cells
 
-Put as many cells in a block as you like, with text around them. Both tabs show all of it:
+Put as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:
 
 ::: {.to-pyodide}
 Start with ten numbers.
@@ -70,4 +70,8 @@ print(max(y))
 ```
 :::
 
-Find more under [Choose Tabs and Options](qpanelize-options.qmd), and every option for a cell in the [documentation of quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/qpyodide-cell-options.html).
+## Load Python only for readers who use it
+
+You don't have to do anything for this. As long as all cells on a page are behind a button, Python loads when a reader first presses one. Everyone else saves a download of about 6 MB. To choose for yourself, set [`load-on-demand`](https://quarto.thecoatlessprofessor.com/pyodide/qpyodide-document-options.html#load-on-demand) under `pyodide`.
+
+Change the button or show tabs instead under [Choose Buttons, Tabs and Options](qpanelize-options.qmd). Find every option for a cell in the [documentation of quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/qpyodide-cell-options.html).

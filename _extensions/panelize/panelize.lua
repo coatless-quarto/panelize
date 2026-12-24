@@ -1,6 +1,6 @@
---- Show the cells of a marked block in tabs: their results next to their
---- source (`.to-source`), or next to cells that readers can run (`.to-webr`
---- and `.to-pyodide`).
+--- Give the cells of a marked block a second side. `.to-webr` and `.to-pyodide`
+--- show the results, with a button that turns them into cells that readers can
+--- run, or with tabs. `.to-source` has tabs for the results and the source.
 
 ---@alias Language "r"|"python"
 
@@ -10,12 +10,17 @@ local interactive_classes = { r = "{webr-r}", python = "{pyodide-python}" }
 
 --- The settings under `panelize` in the document. A block can have its own.
 local settings = {
+  ---@type string|nil How readers get to the cells they can run: `button` or `tabs`
+  switch_with = nil,
   ---@type string[]|nil Tabs of the blocks for webR and Pyodide, in order
   tabs = nil,
   ---@type string|nil Blocks in one group switch tabs together
   group = nil,
   ---@type table<string, string>
-  titles = { result = "Result", interactive = "Interactive", source = "Source" }
+  titles = { result = "Result", interactive = "Interactive", source = "Source" },
+  --- What the button says before and after a reader presses it
+  ---@type table<string, string>
+  button = { try = "Try it", back = "Back to the original" }
 }
 
 ---@param message string
@@ -41,14 +46,25 @@ local function read_tabs(value)
   return names
 end
 
+---@param value any
+---@return string|nil
+local function read_switch(value)
+  local name = pandoc.utils.stringify(value)
+  if name == "button" or name == "tabs" then return name end
+  warn("Readers can't switch with `" .. name .. "`. Use `button` or `tabs`.")
+end
+
 ---@param meta pandoc.Meta
 local function read_settings(meta)
   local options = meta.panelize
   if pandoc.utils.type(options) ~= "table" then return end
+  if options["switch-with"] then settings.switch_with = read_switch(options["switch-with"]) end
   if options.tabs then settings.tabs = read_tabs(options.tabs) end
   if options.group then settings.group = pandoc.utils.stringify(options.group) end
   for name, title in pairs(options.titles or {}) do
-    if settings.titles[name] then settings.titles[name] = pandoc.utils.stringify(title) end
+    for _, texts in ipairs({ settings.titles, settings.button }) do
+      if texts[name] then texts[name] = pandoc.utils.stringify(title) end
+    end
   end
 end
 
@@ -178,11 +194,11 @@ local function read_result(cell, set)
   end
 end
 
---- Whether an attribute of a block is about its tabs, not about its cells.
+--- Whether an attribute is for the block itself, not for its cells.
 ---@param name string
 ---@return boolean
-local function is_for_tabs(name)
-  return name == "tabs" or name == "group" or name:match("^title%-") ~= nil
+local function is_for_block(name)
+  return name == "switch-with" or name == "tabs" or name == "group" or name:match("^title%-") ~= nil
 end
 
 --- The options for the interactive copy of a cell, as `#|` lines. Those on the
@@ -204,7 +220,7 @@ local function interactive_options(cell, written, block)
   for name, value in pairs(cell.attributes) do set(name, value) end
   for name, value in written:gmatch("#|%s*([^:\n]+):%s*([^\n]*)") do set(name, value) end
   for name, value in pairs(block) do
-    if not is_for_tabs(name) then set(name, value) end
+    if not is_for_block(name) then set(name, value) end
   end
 
   return table.concat(names:map(function(name) return "#| " .. name .. ": " .. values[name] .. "\n" end))
@@ -262,6 +278,40 @@ local function find_cells(blocks)
   return cells
 end
 
+--- Whether a block has a button instead of tabs. It does unless something asks
+--- for tabs, also by setting what only tabs have. The block goes first.
+---@param block table<string, string> The attributes of the block
+---@return boolean
+local function has_button(block)
+  local choice = block["switch-with"] and read_switch(block["switch-with"])
+    or (block.tabs or block.group) and "tabs"
+    or settings.switch_with
+    or (settings.tabs or settings.group) and "tabs"
+    or "button"
+  return choice == "button"
+end
+
+--- The results, with a button that shows the cells in their place.
+---@param result pandoc.Blocks
+---@param interactive pandoc.Blocks
+---@param block table<string, string> The attributes of the block
+---@return pandoc.Div
+local function with_button(result, interactive, block)
+  quarto.doc.add_html_dependency({
+    name = "panelize",
+    version = "0.0.2",
+    scripts = { "panelize.js" },
+    stylesheets = { "panelize.css" }
+  })
+  return pandoc.Div({
+    pandoc.Div(result, pandoc.Attr("", { "panelize-original" })),
+    pandoc.Div(interactive, pandoc.Attr("", { "panelize-copy" }, { hidden = "hidden" }))
+  }, pandoc.Attr("", { "panelize-swap" }, {
+    ["data-try"] = block["title-try"] or settings.button.try,
+    ["data-back"] = block["title-back"] or settings.button.back
+  }))
+end
+
 ---@param div pandoc.Div
 local function panelize(div)
   local to_source = div.classes:includes("to-source")
@@ -277,11 +327,26 @@ local function panelize(div)
     warn(
       hidden
         and "A cell shows only its results, because its code is hidden, as it is by default on slides and dashboards. "
-          .. "Show the code with `echo: true`, or add `keep-hidden: true` to the document to keep it out of the Result tab only."
-        or "A cell shows only in the Result tab, because it isn't in R or Python."
+          .. "Show the code with `echo: true`, or add `keep-hidden: true` to the document to hide it next to the results only."
+        or "A cell shows only its results, because it isn't in R or Python."
     )
   end
   if #usable == 0 then return nil end
+
+  ---@type table<string, fun(): pandoc.Blocks>
+  local contents = {
+    result = function() return change_cells(content, result_cell) end,
+    source = function() return pandoc.Blocks(usable:map(source_cell)) end,
+    interactive = function()
+      return change_cells(content, function(cell) return interactive_cell(cell, div.attributes) end)
+    end
+  }
+
+  -- Cells only run on a page with JavaScript
+  local can_run = quarto.doc.is_format("html:js")
+  if not to_source and can_run and has_button(div.attributes) then
+    return with_button(contents.result(), without_labels(contents.interactive()), div.attributes)
+  end
 
   local names = pandoc.List(
     div.attributes.tabs and read_tabs(div.attributes.tabs)
@@ -289,21 +354,10 @@ local function panelize(div)
       or settings.tabs
       or { "result", "interactive" }
   )
-  -- Cells only run on a page with JavaScript
-  if names:includes("interactive") and not quarto.doc.is_format("html:js") then
+  if not can_run then
     names = names:filter(function(name) return name ~= "interactive" end)
   end
   if #names == 0 then names:insert("result") end
-
-  ---@type table<string, fun(): pandoc.Blocks>
-  local contents = {
-    result = function() return change_cells(content, result_cell) end,
-    source = function() return pandoc.Blocks(usable:map(source_cell)) end,
-    interactive = function()
-      local changed = change_cells(content, function(cell) return interactive_cell(cell, div.attributes) end)
-      return names:includes("result") and without_labels(changed) or changed
-    end
-  }
   if #names == 1 then return contents[names[1]]() end
 
   return quarto.Tabset({
@@ -311,7 +365,8 @@ local function panelize(div)
     tabs = names:map(function(name)
       return quarto.Tab({
         title = div.attributes["title-" .. name] or settings.titles[name],
-        content = contents[name]()
+        content = name == "interactive" and names:includes("result") and without_labels(contents[name]())
+          or contents[name]()
       })
     end),
     attr = pandoc.Attr("", { "panel-tabset" }, { group = div.attributes.group or settings.group })

@@ -1,6 +1,6 @@
 # panelize: Tabset Code Cells in Quarto <picture><source media="(prefers-color-scheme: dark)" srcset="docs/panelize-animated-logo-dark.svg"><img src="docs/panelize-animated-logo.svg" align ="right" alt="" width ="150"/></picture>
 
-`panelize` puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.
+`panelize` lets readers run the code behind your results. A button above a result turns it into a cell they can change and run, and then brings the result back. You can also show results and their source in tabs. Your cells stay as they are. You only wrap them in a block.
 
 ## Install
 
@@ -40,13 +40,13 @@ plot(cars)
 :::
 ````
 
-| Block         | Tabs                   | Use it to                       |
-|---------------|------------------------|---------------------------------|
-| `.to-webr`    | Result and Interactive | Let readers run your R code.    |
-| `.to-pyodide` | Result and Interactive | Let readers run your Python code. |
-| `.to-source`  | Result and Source      | Show how you wrote a cell.      |
+| Block         | Readers see                         | Use it to                         |
+|---------------|-------------------------------------|-----------------------------------|
+| `.to-webr`    | The result, with a button to try it | Let readers run your R code.      |
+| `.to-pyodide` | The result, with a button to try it | Let readers run your Python code. |
+| `.to-source`  | Result and Source tabs              | Show how you wrote a cell.        |
 
-A block can hold several cells and text. Interactive cells take over the caption, the figure size and options of your cell, and you can [choose the tabs](https://quarto.thecoatlessprofessor.com/panelize/qpanelize-options.html), their order and their names.
+A block can hold several cells and text. Interactive cells take over the caption, the figure size and options of your cell, and you can [name the button or show tabs instead](https://quarto.thecoatlessprofessor.com/panelize/qpanelize-options.html).
 
 ## Acknowledgements
 

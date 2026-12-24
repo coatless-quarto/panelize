@@ -7,7 +7,7 @@ filters:
 - webr
 ---
 
-Wrap an `{r}` cell in a `.to-webr` block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to [webR](https://docs.r-wasm.org/webr/latest/).
+Wrap an `{r}` cell in a `.to-webr` block. Quarto runs it when you render. Readers press **Try it** to change it and run it again in their browser, thanks to [webR](https://docs.r-wasm.org/webr/latest/).
 
 ::: {.callout-note}
 ## Before you start
@@ -35,7 +35,7 @@ mean(speeds)
 
 ## Add a plot
 
-The interactive plot takes over the size, the caption and the alt text of your cell, so both tabs look alike:
+The interactive plot takes over the size, the caption and the alt text of your cell:
 
 ````md
 ::: {.to-webr}
@@ -65,7 +65,7 @@ plot(cars, pch = 19, col = "steelblue")
 
 ## Tell a story with several cells
 
-Put as many cells in a block as you like, with text around them. Both tabs show all of it:
+Put as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:
 
 ::: {.to-webr}
 Start with ten numbers.
@@ -83,22 +83,18 @@ max(y)
 ```
 :::
 
-## Run a cell when the page opens
+## Build on earlier blocks
 
-Add `autorun` to the block. Options on a block go to its interactive cells only:
+A block can use what the blocks above it define. When a reader presses its button, those run first, out of sight. This one needs `speeds` from the top of the page:
 
-````md
-::: {.to-webr autorun=true}
-```{{r}}
-summary(cars)
-```
-:::
-````
-
-::: {.to-webr autorun=true}
+::: {.to-webr}
 ```{r}
-summary(cars)
+max(speeds) - min(speeds)
 ```
 :::
 
-Find more under [Choose Tabs and Options](qpanelize-options.qmd), and every option for a cell in the [documentation of quarto-webr](https://quarto-webr.thecoatlessprofessor.com/qwebr-cell-options.html).
+## Load R only for readers who use it
+
+You don't have to do anything for this. As long as all cells on a page are behind a button, R loads when a reader first presses one, which takes a few seconds. Everyone else saves a download of about 12 MB. To choose for yourself, set [`load-on-demand`](https://quarto-webr.thecoatlessprofessor.com/qwebr-meta-options.html#load-on-demand) under `webr`.
+
+Change the button or show tabs instead under [Choose Buttons, Tabs and Options](qpanelize-options.qmd). Find every option for a cell in the [documentation of quarto-webr](https://quarto-webr.thecoatlessprofessor.com/qwebr-cell-options.html).

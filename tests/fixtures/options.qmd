@@ -3,6 +3,8 @@ title: "panelize: options for the interactive cells"
 format:
   html: default
 engine: knitr
+panelize:
+  switch-with: tabs
 filters:
   - panelize
 ---

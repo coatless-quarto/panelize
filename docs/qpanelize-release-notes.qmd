@@ -13,15 +13,19 @@ format:
 ## Breaking changes
 
 - panelize now requires Quarto 1.11 or later.
+- `.to-webr` and `.to-pyodide` show a button above the result instead of tabs. Set `switch-with: tabs` under `panelize` to keep the tabs. Documents that set `tabs` or `group` keep them as well.
 - The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.
 
 ## Features
 
-- A block can hold several cells, with text around them. All of it shows in both tabs.
+- A result looks like any other on the page until a reader presses "Try it" above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with `try` and `back` under `titles`.
+- Pressing the button first runs the blocks above it, out of sight, so that a block can use what they define.
+- R and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.
+- A block can hold several cells, with text around them.
 - Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as `::: {.to-webr autorun=true}`.
 - Choose which tabs show and in what order with `tabs`, name them with `titles`, and let them switch together with `group`. Set these under `panelize` in the document, or on a block.
-- A warning says which filter to add, or to move after `panelize`, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.
-- In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results without tabs.
+- A warning says which filter to add, or to move after `panelize`, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.
+- In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results only.
 
 ## Bug fixes
 
@@ -30,8 +34,8 @@ format:
 
 ## Documentation
 
-- Every page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.
-- [Choose Tabs and Options](qpanelize-options.qmd) is new. It covers slides, dashboards and PDF too.
+- Every page now says what to do, with drawings of what a block looks like and how to set up tabs.
+- [Choose Buttons, Tabs and Options](qpanelize-options.qmd) is new. It covers slides, dashboards and PDF too.
 
 
 # 0.0.2: Playful Graphs (02-04-2025)
