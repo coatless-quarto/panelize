@@ -1,0 +1,49 @@
+---
+title: "panelize: several cells and text in one block"
+format:
+  html: default
+  gfm: default
+engine: knitr
+filters:
+  - panelize
+---
+
+:::{.to-webr}
+Text before the cells.
+
+```{r}
+a <- 1
+a
+```
+
+Text between the cells.
+
+::: {.callout-note}
+```{r}
+#| echo: fenced
+a + 1
+message("still here")
+```
+:::
+
+```{r}
+#| echo: false
+"no code"
+```
+:::
+
+:::{.to-source}
+```{r}
+#| echo: fenced
+#| fig-width: 4
+x <- c("#| not an option",
+  "b")
+x
+
+nchar(x)
+```
+:::
+
+:::{.to-webr}
+Nothing to convert.
+:::

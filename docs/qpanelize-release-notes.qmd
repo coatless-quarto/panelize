@@ -13,10 +13,17 @@ format:
 ## Breaking changes
 
 - panelize now requires Quarto 1.11 or later.
+- The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.
 
 ## Features
 
+- A block can hold several cells, with text around them. All of it shows in both tabs.
+- In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results without tabs.
+
 ## Bug fixes
+
+- Warnings, messages and errors of a cell no longer go missing from the Result tab.
+- Code that contains `#|` no longer loses that line.
 
 
 # 0.0.2: Playful Graphs (02-04-2025)

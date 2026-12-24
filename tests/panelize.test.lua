@@ -34,15 +34,22 @@ t.test(".to-source: a Result tab with the cleaned code and its outputs, and a So
   t.not_contains(text(result), "#|")
   t.in_order(text(result), { "1 + 1\n\nplot(1:10)", "[1] 2" })
   t.contains(result, "<figure")
+  -- Highlighted as R, though `echo: fenced` shows the cell as Markdown
+  t.contains(result, "sourceCode r ")
 
-  t.in_order(text(tab(r.text, "tabset-1-2")), { "```{r}\n#| eval: true\n1 + 1\n\nplot(1:10)\n```", "[1] 2" })
+  -- Only the source, in one block: the results are in the other tab
+  local source = tab(r.text, "tabset-1-2")
+  t.contains(text(source), "```{r}\n#| eval: true\n1 + 1\n\nplot(1:10)\n```")
+  t.contains(source, "sourceCode markdown")
+  t.not_contains(text(source), "[1] 2")
+  t.not_contains(source, "<figure")
 end)
 
 -- Regression: the second tab was built without the cell's content, so it
 -- came out empty.
 t.test("the second tab is never empty", function()
   local source = tab(t.render("source.qmd", "html").text, "tabset-2-2")
-  t.in_order(text(source), { "x <- 3", "[1] 3" })
+  t.contains(text(source), "```{r}\nx <- 3\nx\n```")
   local interactive = tab(t.render("webr.qmd", "html").text, "tabset-1-2")
   t.contains(interactive, "1 + 1")
 end)
@@ -67,4 +74,44 @@ t.test(".to-pyodide: the Result tab has the output; the Interactive tab is one P
   t.in_order(text(tab(r.text, "tabset-1-1")), { "print(x)", "[1, 2]" })
   t.count(tab(r.text, "tabset-1-2"),
     '<pre class="{pyodide-python} cell-code"><code>x = [1, 2]\nprint(x)</code></pre>', 1)
+end)
+
+-- Regression: only the first cell of a block was kept, and all text was lost.
+t.test("a block keeps all of its cells and its text, in both tabs", function()
+  local r = t.render("several.qmd", "html")
+  r:succeeded()
+  local result = text(tab(r.text, "tabset-1-1"))
+  t.in_order(result, { "Text before", "a <- 1", "[1] 1", "Text between", "a + 1", "still here", "[1] 2", "no code" })
+  t.not_contains(result, "```")
+
+  local interactive = tab(r.text, "tabset-1-2")
+  t.count(interactive, '<pre class="{webr-r} cell-code">', 2)
+  t.in_order(text(interactive), { "Text before", "a <- 1\na", "Text between", "a + 1\nmessage(" })
+  t.not_contains(text(interactive), "[1] 2")
+end)
+
+t.test("a cell without code can't become interactive, and says so", function()
+  local r = t.render("several.qmd", "html")
+  t.contains(r.log, "echo: false")
+  t.not_contains(text(tab(r.text, "tabset-1-2")), "no code")
+end)
+
+t.test("text that looks like an option stays in the code", function()
+  local r = t.render("several.qmd", "html")
+  t.contains(text(tab(r.text, "tabset-2-1")), 'x <- c("#| not an option",\n  "b")')
+  t.contains(text(tab(r.text, "tabset-2-2")), "#| fig-width: 4\nx <- c(")
+end)
+
+t.test("a block without cells stays as it is", function()
+  local r = t.render("several.qmd", "html")
+  t.count(r.text, '<div class="panel-tabset">', 2)
+  t.contains(r.text, "Nothing to convert.")
+end)
+
+t.test("where nothing can run, such as Markdown and PDF, only the results show", function()
+  local r = t.render("several.qmd", "gfm")
+  r:succeeded()
+  t.not_contains(r.text, "webr-r")
+  t.not_contains(r.text, "Interactive")
+  t.in_order(r.text, { "Text before", "a <- 1", "[1] 1", "Text between" })
 end)

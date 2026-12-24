@@ -1,208 +1,174 @@
--- Define helper types for clarity
----@class Block
----@field t string The type of the block
----@field attr table Block attributes
----@field content? table Block content
----@field classes table List of classes
----@field text? string Block text if CodeBlock
+--- Show the cells of a marked block in tabs: their results next to their
+--- source (`.to-source`), or next to cells that readers can run (`.to-webr`
+--- and `.to-pyodide`).
 
----@class Cell
----@field code_blocks Block[] List of code blocks
----@field outputs Block[] List of output blocks
----@field language string Programming language
+---@alias Language "r"|"python"
 
----@class DocumentMetadata
----@field panelize table<string, any> Configuration options
----@field handler_added boolean Flag for handler addition
+--- The class that quarto-webr or quarto-pyodide looks for on a cell
+---@type table<Language, string>
+local interactive_classes = { r = "{webr-r}", python = "{pyodide-python}" }
 
--- Store metadata at module level
----@type DocumentMetadata
-local document_metadata = {
-    panelize = {},
-    handler_added = false
-}
+---@class Code
+---@field language Language|nil Nil for languages that can't become interactive
+---@field options string The `#|` lines, each with its line break. Only cells with `echo: fenced` have them.
+---@field code string
 
--- Helper function to detect language from a code block
----@param block Block The code block to analyze
----@return string|nil language The detected language
-local function detect_language(block)
-    if block.attr.classes:includes("r") then
-        return "r"
-    elseif block.attr.classes:includes("python") then
-        return "python"
-    elseif block.text:match("^```{{r") then
-        return "r"
-    elseif block.text:match("^```{{python") then
-        return "python"
-    end
-    return nil
+--- Split the code of a cell into its options and the code itself.
+---@param block pandoc.CodeBlock
+---@return Code
+local function read_code(block)
+  local name, text = block.text:match("^```+{+(%a+)[^\n]*\n(.-)\n?```+%s*$")
+  text = text or block.text
+  name = name or block.classes[1]
+
+  local options = ""
+  while name and text:match("^#|") do
+    local line, rest = text:match("^([^\n]*\n?)(.*)$")
+    options, text = options .. line, rest
+  end
+  return { language = interactive_classes[name] and name or nil, options = options, code = text }
 end
 
--- Helper function to clean code block text
----@param block Block The code block to clean
----@param language string The programming language
----@param remove_fences boolean Whether to remove code fences and options
----@return string cleaned_text The processed text
-local function clean_code_text(block, language, remove_fences)
-    local text = block.text
-    if remove_fences then
-        if text:match("^```{{" .. language .. "}") then
-            text = text:gsub("```{{" .. language .. "}}\n", ""):gsub("\n```", "")
-        end
-        text = text:gsub("#|.-\n", "")
+--- The code of a cell. R splits a cell's code in pieces when results come in
+--- between, so this puts them together again.
+---@param cell pandoc.Div
+---@return Code
+local function cell_code(cell)
+  local all = { options = "", code = "" }
+  local pieces = pandoc.List()
+  cell:walk({
+    CodeBlock = function(block)
+      if block.classes:includes("cell-code") then
+        local piece = read_code(block)
+        all.language = all.language or piece.language
+        all.options = all.options .. piece.options
+        pieces:insert(piece.code)
+      end
     end
-    return text
+  })
+  all.code = table.concat(pieces, "\n")
+  return all
 end
 
--- Helper function to extract cell content
----@param cell_div Block The cell div block
----@return Cell cell The processed cell content
-local function extract_cell_content(cell_div)
-    local cell = {
-        blocks = {},  -- Will store alternating code blocks and their outputs
-        language = nil
-    }
-    
-    -- Process blocks in sequence
-    for _, block in ipairs(cell_div.content) do
-        if block.t == "CodeBlock" and block.classes:includes("cell-code") then
-            table.insert(cell.blocks, {type = "code", content = block})
-            -- Detect language from first code block if not already set
-            if not cell.language then
-                cell.language = detect_language(block)
-            end
-        elseif block.t == "Div" and (
-            block.classes:includes("cell-output") or 
-            block.classes:includes("cell-output-stdout") or 
-            block.classes:includes("cell-output-display")
-        ) then
-            table.insert(cell.blocks, {type = "output", content = block})
-        end
+--- The cell with its code and results. Code that shows its fences and options
+--- (`echo: fenced`) shows only the code.
+---@param cell pandoc.Div
+---@return pandoc.Div
+local function result_cell(cell)
+  return cell:walk({
+    CodeBlock = function(block)
+      if not block.classes:includes("cell-code") then return nil end
+      local piece = read_code(block)
+      if not piece.language then return nil end
+      block.text = piece.code
+      block.classes = block.classes:filter(function(class)
+        return class ~= "markdown" and class ~= piece.language
+      end)
+      block.classes:insert(1, piece.language)
+      return block
     end
-    
+  })
+end
+
+--- The cell as it is written in the document, without its results.
+---@param cell pandoc.Div
+---@return pandoc.Div|nil
+local function source_cell(cell)
+  local all = cell_code(cell)
+  if not all.language then return nil end
+  local source = "```{" .. all.language .. "}\n" .. all.options .. all.code .. "\n```"
+  return pandoc.Div(
+    { pandoc.CodeBlock(source, pandoc.Attr("", { "markdown", "cell-code" })) },
+    pandoc.Attr("", { "cell" })
+  )
+end
+
+--- The cell as one that readers can run.
+---@param cell pandoc.Div
+---@return pandoc.CodeBlock|nil
+local function interactive_cell(cell)
+  local all = cell_code(cell)
+  if not all.language then return nil end
+  return pandoc.CodeBlock(all.code, pandoc.Attr("", { interactive_classes[all.language], "cell-code" }))
+end
+
+--- Change every cell in some blocks, also those in a callout or a column. A
+--- cell that can't be changed is left out.
+---@param blocks pandoc.Blocks
+---@param change fun(cell: pandoc.Div): pandoc.Block|nil
+---@return pandoc.Blocks
+local function change_cells(blocks, change)
+  return pandoc.Blocks(blocks:walk({
+    Div = function(div)
+      if div.classes:includes("cell") then return change(div) or {} end
+    end
+  }))
+end
+
+--- The text around the cells for a second tab. Labels work once on a page, so
+--- they stay in the first tab.
+---@param blocks pandoc.Blocks
+---@return pandoc.Blocks
+local function without_labels(blocks)
+  local function drop(element)
+    if element.identifier ~= "" then
+      element.identifier = ""
+      return element
+    end
+  end
+  return pandoc.Blocks(blocks:walk({ Div = drop, Header = drop, Span = drop, Image = drop, Link = drop }))
+end
+
+--- The cells of some blocks.
+---@param blocks pandoc.Blocks
+---@return pandoc.List
+local function find_cells(blocks)
+  local cells = pandoc.List()
+  change_cells(blocks, function(cell)
+    cells:insert(cell)
     return cell
+  end)
+  return cells
 end
 
--- Helper function to create tab content
----@param cell Cell The cell content
----@param tab_type string The type of tab ("result", "source", or "interactive")
----@return pandoc.List content The tab content
-local function create_tab_content(cell, tab_type)
-    local content = pandoc.List()
-    
-    if tab_type == "interactive" then
-        -- For interactive tab, combine all code blocks into one
-        local combined_code = table.concat(
-            pandoc.List(cell.blocks)
-                :filter(function(block) return block.type == "code" end)
-                :map(function(block) return clean_code_text(block.content, cell.language, true) end),
-            "\n"
-        )
-        
-        -- Create single code block with appropriate classes
-        local classes = cell.language == "r" and {"{webr-r}", "cell-code"} or {"{pyodide-python}", "cell-code"}
-        local attr = pandoc.Attr("", classes, {})
-        content:insert(pandoc.CodeBlock(combined_code, attr))
-    else
-        -- For result and source tabs, process blocks in sequence
-        for _, block in ipairs(cell.blocks) do
-            if block.type == "code" then
-                if tab_type == "result" then
-                    -- For result tab, clean code but keep language class
-                    local new_attr = block.content.attr:clone()
-                    new_attr.classes = pandoc.List({cell.language})
-                    local cleaned_text = clean_code_text(block.content, cell.language, true)
-                    content:insert(pandoc.CodeBlock(cleaned_text, new_attr))
-                else
-                    -- For source tab, use original code block
-                    content:insert(block.content)
-                end
-            else  -- output block
-                content:insert(block.content)
-            end
-        end
-    end
-    
-    return content
+---@param first pandoc.Blocks
+---@param title string Title of the second tab
+---@param second pandoc.Blocks
+local function tabset(first, title, second)
+  return quarto.Tabset({
+    level = 3,
+    tabs = pandoc.List({
+      quarto.Tab({ title = "Result", content = first }),
+      quarto.Tab({ title = title, content = second })
+    }),
+    attr = pandoc.Attr("", { "panel-tabset" })
+  })
 end
 
--- Process metadata
-function Meta(meta)
-    if meta and meta.panelize then
-        for key, value in pairs(meta.panelize) do
-            document_metadata.panelize[key] = pandoc.utils.stringify(value)
-        end
-    end
-    return meta
+---@param div pandoc.Div
+local function panelize(div)
+  local to_source = div.classes:includes("to-source")
+  if not (to_source or div.classes:includes("to-webr") or div.classes:includes("to-pyodide")) then
+    return nil
+  end
+
+  local content = pandoc.Blocks(div.content)
+  local cells = find_cells(content)
+  local usable = cells:filter(function(cell) return cell_code(cell).language ~= nil end)
+  if #usable < #cells then
+    quarto.log.warning(
+      "[panelize] A cell shows only in the Result tab: panelize needs R or Python code that isn't hidden with `echo: false`."
+    )
+  end
+  if #usable == 0 then return nil end
+
+  local results = change_cells(content, result_cell)
+  if to_source then
+    return tabset(results, "Source", pandoc.Blocks(usable:map(source_cell)))
+  end
+  -- Cells only run on a page with JavaScript
+  if not quarto.doc.is_format("html:js") then return results end
+  return tabset(results, "Interactive", change_cells(without_labels(content), interactive_cell))
 end
 
--- Main processing function for divs
-function Div(div)
-    -- Check for required classes
-    local to_webr = div.classes:includes("to-webr")
-    local to_pyodide = div.classes:includes("to-pyodide")
-    local to_source = div.classes:includes("to-source")
-    
-    if not (to_source or to_webr or to_pyodide) then
-        return div
-    end
-    
-    -- Find cell div
-    local cell_div = nil
-    for _, block in ipairs(div.content) do
-        if block.t == "Div" and block.classes:includes("cell") then
-            cell_div = block
-            break
-        end
-    end
-    
-    if not cell_div then
-        return div
-    end
-    
-    -- Extract cell content
-    local cell = extract_cell_content(cell_div)
-    
-    if not cell.language then
-        quarto.log.error("Please specify either R or Python code cells inside of the .to-* div.")
-        return div
-    end
-    
-    -- Create tabs
-    local tabs = pandoc.List()
-    
-    if to_webr or to_pyodide then
-        -- Interactive environment tabs
-        tabs:insert(quarto.Tab({
-            title = "Result",
-            content = pandoc.Blocks(create_tab_content(cell, "result"))
-        }))
-        tabs:insert(quarto.Tab({
-            title = "Interactive",
-            content = pandoc.Blocks(create_tab_content(cell, "interactive"))
-        }))
-    else
-        -- Source code tabs
-        tabs:insert(quarto.Tab({
-            title = "Result",
-            content = pandoc.Blocks(create_tab_content(cell, "result"))
-        }))
-        tabs:insert(quarto.Tab({
-            title = "Source",
-            content = pandoc.Blocks(create_tab_content(cell, "source"))
-        }))
-    end
-    
-    -- Return just the tabset, replacing the original div
-    return quarto.Tabset({
-        level = 3,
-        tabs = tabs,
-        attr = pandoc.Attr("", {"panel-tabset"}, {})
-    })
-end
-
--- Return the list of functions to register
-return {
-    {Meta = Meta},
-    {Div = Div}
-}
+return { { Div = panelize } }
