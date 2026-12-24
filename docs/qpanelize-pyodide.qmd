@@ -1,5 +1,5 @@
 ---
-title: "Python to Interactive Python"
+title: "Let Readers Run Your Python Code"
 format: html
 engine: knitr
 filters:
@@ -7,52 +7,18 @@ filters:
 - pyodide
 ---
 
-# Overview
+Wrap a `{python}` cell in a `.to-pyodide` block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to [Pyodide](https://pyodide.org/en/stable/).
 
-We can use **{quarto-panelize}** to take a usual Python code cell and convert it into an interactive cell powered by [Pyodide](https://pyodide.org/en/stable/). In this guide, we'll walk through the steps!
+::: {.callout-note}
+## Before you start
 
-## Code Cell 
-
-For example, let's take the following Python cell:
-
-````md
-```{{python}}
-x = [1, 2]
-print(x)
-```
-````
-
-## Document Header modification 
-
-Next, in our document header, we need to specify both the `panelize` and `pyodide` filters under the `filters` key, e.g. 
-
-
-````md
----
-title: "My title"
-format: html
-filters:
-- panelize
-- pyodide
----
-````
-
-:::{.callout-important}
-The order matters! Please make sure `panelize` comes before `pyodide`. Otherwise, the `pyodide` filter will _not_ see the code cell.
+Install [`panelize` and `quarto-pyodide`](qpanelize-install.qmd), and list `panelize` before `pyodide` under `filters`. This works with the `knitr` and `jupyter` engines.
 :::
 
-You will also need to have the `{quarto-pyodide}` extension installed by typing in Terminal: 
-
-````sh
-quarto add coatless-quarto/pyodide
-````
-
-## Wraping the code cell 
-
-Next, we use a special class called `.to-pyodide` inside of a Div denoted by `:::` around a usual R code cell, e.g. 
+## Wrap a cell
 
 ````md
-:::{.to-pyodide}
+::: {.to-pyodide}
 ```{{python}}
 x = [1, 2]
 print(x)
@@ -60,53 +26,48 @@ print(x)
 :::
 ````
 
-This allows us to ensure the computational order is maintained when translating from R to a `{quarto-webr}` code cell.
-
-## Result
-
-As a result, we now have access to two tabs: Result and Interactive.
-
-:::{.to-pyodide}
+::: {.to-pyodide}
 ```{python}
 x = [1, 2]
 print(x)
 ```
 :::
 
-### Graphs
+## Add a plot
 
-We can also use the same approach for plotting graphs, e.g.
+The interactive plot takes over the size, the caption and the alt text of your cell. Packages such as matplotlib load by themselves when a cell imports them:
 
-:::{.to-pyodide}
+::: {.to-pyodide}
 ```{python}
+#| fig-width: 5
+#| fig-height: 3
+#| fig-cap: The squares of one to five.
 import matplotlib.pyplot as plt
 
 x = [1, 2, 3, 4, 5]
-y = [1, 4, 9, 16, 25]
-
-plt.plot(x, y)
+plt.plot(x, [i**2 for i in x])
 plt.show()
 ```
 :::
 
-### Multiline 
+## Tell a story with several cells
 
-We can also use the same approach for multiline code cells, e.g.
+Put as many cells in a block as you like, with text around them. Both tabs show all of it:
 
-:::{.to-pyodide}
+::: {.to-pyodide}
+Start with ten numbers.
+
 ```{python}
 x = list(range(1, 11))
-x
+print(x)
+```
 
+Square them, and look at the largest.
+
+```{python}
 y = [i**2 for i in x]
-y
-
-import matplotlib.pyplot as plt
-
-x = [1, 2, 3, 4, 5]
-y = [1, 4, 9, 16, 25]
-
-plt.plot(x, y)
-plt.show()
+print(max(y))
 ```
 :::
+
+Find more under [Choose Tabs and Options](qpanelize-options.qmd), and every option for a cell in the [documentation of quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/qpyodide-cell-options.html).

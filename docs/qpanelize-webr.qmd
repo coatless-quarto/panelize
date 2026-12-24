@@ -1,5 +1,5 @@
 ---
-title: "R to Interactive R"
+title: "Let Readers Run Your R Code"
 format: html
 engine: knitr
 filters:
@@ -7,111 +7,98 @@ filters:
 - webr
 ---
 
-# Overview
+Wrap an `{r}` cell in a `.to-webr` block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to [webR](https://docs.r-wasm.org/webr/latest/).
 
-We can use **{quarto-panelize}** to take a usual R code cell and convert it into an interactive cell powered by [webR](https://docs.r-wasm.org/). In this guide, we'll walk through the steps!
+::: {.callout-note}
+## Before you start
 
-## Code Cell 
+Install [`panelize` and `quarto-webr`](qpanelize-install.qmd), and list `panelize` before `webr` under `filters`.
+:::
 
-For example, let's take the following R cell:
+## Wrap a cell
 
 ````md
+::: {.to-webr}
 ```{{r}}
-1 + 1
+speeds <- cars$speed
+mean(speeds)
 ```
+:::
 ````
 
-## Document Header modification 
-
-Next, in our document header, we need to specify both the `panelize` and `webr` filters under the `filters` key, e.g. 
-
-
-````md
----
-title: "My title"
-format: html
-filters:
-- panelize
-- webr
----
-````
-
-:::{.callout-important}
-The order matters! Please make sure `panelize` comes before `webr`. Otherwise, the `webr` filter will _not_ see the code cell.
+::: {.to-webr}
+```{r}
+speeds <- cars$speed
+mean(speeds)
+```
 :::
 
-You will also need to have the `{quarto-webr}` extension installed by typing in Terminal: 
+## Add a plot
 
-````sh
-quarto add coatless/quarto-webr
-````
-
-## Wraping the code cell 
-
-Next, we use a special class called `.to-webr` inside of a Div denoted by `:::` around a usual R code cell, e.g. 
+The interactive plot takes over the size, the caption and the alt text of your cell, so both tabs look alike:
 
 ````md
-:::{.to-webr}
+::: {.to-webr}
 ```{{r}}
-1 + 1
+#| label: fig-cars
+#| fig-cap: Faster cars need more room to stop.
+#| fig-alt: Points that rise from left to right.
+#| fig-width: 5
+#| fig-height: 3
+par(mar = c(4, 4, 1, 1))
+plot(cars, pch = 19, col = "steelblue")
 ```
 :::
 ````
 
-This allows us to ensure the computational order is maintained when translating from R to a `{quarto-webr}` code cell.
-
-## Result
-
-As a result, we now have access to two tabs: Result and Interactive.
-
-:::{.to-webr}
+::: {.to-webr}
 ```{r}
-1 + 1
+#| label: fig-cars
+#| fig-cap: Faster cars need more room to stop.
+#| fig-alt: Points that rise from left to right.
+#| fig-width: 5
+#| fig-height: 3
+par(mar = c(4, 4, 1, 1))
+plot(cars, pch = 19, col = "steelblue")
 ```
 :::
 
-The `Result` tab shows the output of the code cell, while the `Interactive` tab allows us to interact with the code cell.
+## Tell a story with several cells
 
-### Graphs
+Put as many cells in a block as you like, with text around them. Both tabs show all of it:
 
-We can also use the same approach for plotting graphs, e.g.
+::: {.to-webr}
+Start with ten numbers.
 
-:::{.to-webr}
-```{r}
-plot(1:10)
-```
-:::
-
-### Multiline 
-
-We can also use the same approach for multiline code cells, e.g.
-
-:::{.to-webr}
 ```{r}
 x <- 1:10
 x
+```
 
+Square them, and look at the largest.
+
+```{r}
 y <- x^2
-y
-
-plot(x, y)
+max(y)
 ```
 :::
 
+## Run a cell when the page opens
 
-## Autorun Code
+Add `autorun` to the block. Options on a block go to its interactive cells only:
 
-You may wish to allow the interactive cells to be automatically run when the document opens by specifying in the document header:
-
-```yml
----
-title: "My title"
-format: html
-webr:
-  cell-options:
-    autorun: true
-filters:
-- panelize
-- webr
----
+````md
+::: {.to-webr autorun=true}
+```{{r}}
+summary(cars)
 ```
+:::
+````
+
+::: {.to-webr autorun=true}
+```{r}
+summary(cars)
+```
+:::
+
+Find more under [Choose Tabs and Options](qpanelize-options.qmd), and every option for a cell in the [documentation of quarto-webr](https://quarto-webr.thecoatlessprofessor.com/qwebr-cell-options.html).

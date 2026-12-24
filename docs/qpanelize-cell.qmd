@@ -1,29 +1,23 @@
 ---
-title: "Display Code Cell Source Separately"
+title: "Show the Source of a Cell"
 format: html
+engine: knitr
 filters:
 - panelize
 ---
 
-For example, let's take the following code cell using the [fenced](https://quarto.org/docs/computations/execution-options.html#fenced-echo) output to ensure options are passed forward.
+Wrap a cell in a `.to-source` block to show its results in one tab and how you wrote it in another.
+
+## Show the options too
+
+Add `echo: fenced` to the cell. The Source tab then has its options, except for `echo` itself:
 
 ````md
+::: {.to-source}
 ```{{r}}
 #| echo: fenced
-#| eval: true
-1 + 1
-
-plot(1:10)
-```
-````
-
-Using the **{quarto-panelize}** extension, you can show the code cell and its output together in one tab, and separately display the source of the code cell with nearly all options (minus `echo`) in another tab tab. Here's how it can be done:
-
-````md
-:::{.to-source}
-```{{r}}
-#| echo: fenced
-#| eval: true
+#| fig-width: 5
+#| fig-height: 3
 1 + 1
 
 plot(1:10)
@@ -31,31 +25,41 @@ plot(1:10)
 :::
 ````
 
-This will create two tabs: Result and Source.
-
-:::{.to-source}
-
+::: {.to-source}
 ```{r}
 #| echo: fenced
-#| eval: true
+#| fig-width: 5
+#| fig-height: 3
 1 + 1
 
 plot(1:10)
 ```
-
 :::
 
-Without setting `echo: fenced`, the Source tab will only display the code without results.
+## Show only the code
 
-:::{.to-source}
+Without `echo: fenced`, the Source tab has the code without options, and results in the Result tab follow the line they belong to:
 
-
+::: {.to-source}
 ```{r}
-#| eval: true
+#| fig-width: 5
+#| fig-height: 3
 1 + 1
 
 plot(1:10)
 ```
-
 :::
 
+## Keep the code out of the results
+
+Hide the code with `echo: false`, and add `keep-hidden: true` to the header so that `panelize` can still use it. The Result tab then has only the results:
+
+```yaml
+---
+execute:
+  echo: false
+keep-hidden: true
+filters:
+  - panelize
+---
+```

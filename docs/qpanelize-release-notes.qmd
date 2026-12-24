@@ -28,6 +28,11 @@ format:
 - Warnings, messages and errors of a cell no longer go missing from the Result tab.
 - Code that contains `#|` no longer loses that line.
 
+## Documentation
+
+- Every page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.
+- [Choose Tabs and Options](qpanelize-options.qmd) is new. It covers slides, dashboards and PDF too.
+
 
 # 0.0.2: Playful Graphs (02-04-2025)
 
