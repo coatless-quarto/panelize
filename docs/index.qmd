@@ -6,30 +6,30 @@ format:
 engine: knitr
 filters:
 - panelize
+- webr
 ---
 
-`panelize` puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.
+`panelize` lets readers run the code behind your results. A button above a result turns it into a cell they can change and run, and then brings the result back. You can also show results and their source in tabs. Your cells stay as they are. You only wrap them in a block.
 
 {{< include drawings/block.svg >}}
 
 ## Pick a block
 
-| Block                                  | Tabs                   | Use it to                                                                            |
-|----------------------------------------|------------------------|--------------------------------------------------------------------------------------|
-| [`.to-webr`](qpanelize-webr.qmd)       | Result and Interactive | Let readers run your R code, with [quarto-webr](https://quarto-webr.thecoatlessprofessor.com). |
-| [`.to-pyodide`](qpanelize-pyodide.qmd) | Result and Interactive | Let readers run your Python code, with [quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/). |
-| [`.to-source`](qpanelize-cell.qmd)     | Result and Source      | Show how you wrote a cell, with its options.                                         |
+| Block | Readers see | Use it to |
+|-------|-------------|-----------|
+| [`.to-webr`](qpanelize-webr.qmd) | The result, with a button to try it | Let readers run your R code, with [quarto-webr](https://quarto-webr.thecoatlessprofessor.com). |
+| [`.to-pyodide`](qpanelize-pyodide.qmd) | The result, with a button to try it | Let readers run your Python code, with [quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/). |
+| [`.to-source`](qpanelize-cell.qmd) | Result and Source tabs | Show how you wrote a cell, with its options. |
 
-A block can hold several cells and text. [Choose the tabs](qpanelize-options.qmd) for the whole document or for one block.
+A block can hold several cells and text. [Change the button, or use tabs instead](qpanelize-options.qmd), for the whole document or for one block.
 
 ## See it work
 
 This block
 
 ````md
-::: {.to-source}
+::: {.to-webr}
 ```{{r}}
-#| echo: fenced
 #| fig-width: 5
 #| fig-height: 3
 par(mar = c(4, 4, 1, 1))
@@ -38,11 +38,10 @@ plot(cars, pch = 19, col = "steelblue")
 :::
 ````
 
-becomes these tabs:
+becomes this. Press **Try it**, change the color and press **Run**:
 
-::: {.to-source}
+::: {.to-webr}
 ```{r}
-#| echo: fenced
 #| fig-width: 5
 #| fig-height: 3
 par(mar = c(4, 4, 1, 1))

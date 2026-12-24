@@ -14,7 +14,7 @@ return {
         if block.classes:includes(class) and not reported[filter] then
           reported[filter] = true
           quarto.log.warning(
-            "[panelize] Readers can't run the cells in the Interactive tab yet. "
+            "[panelize] Readers can't run the interactive cells yet. "
               .. "Install the " .. filter .. " extension and list it after panelize, such as `filters: [panelize, " .. filter .. "]`."
           )
         end

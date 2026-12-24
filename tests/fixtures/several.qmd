@@ -4,6 +4,8 @@ format:
   html: default
   gfm: default
 engine: knitr
+panelize:
+  switch-with: tabs
 filters:
   - panelize
 ---

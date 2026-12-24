@@ -1,0 +1,61 @@
+.panelize-original[hidden],
+.panelize-copy[hidden] {
+  display: none !important;
+}
+
+.panelize-button {
+  --panelize-color: var(--bs-link-color, var(--r-link-color, #0a58ca));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 0.6em;
+  padding: 0.35em 0.8em 0.35em 0.6em;
+  border: 1px solid var(--panelize-color);
+  border-radius: 0.35em;
+  background: color-mix(in srgb, var(--panelize-color) 8%, transparent);
+  color: var(--panelize-color);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+/* Code comes with room above it. */
+.panelize-button:has(+ .panelize-original > .cell:first-child) {
+  margin-bottom: 0;
+}
+
+.panelize-button:focus-visible {
+  outline: 2px solid var(--panelize-color);
+  outline-offset: 2px;
+}
+
+.panelize-button svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* The way back matters less than the cell below it. */
+.panelize-button[data-next="back"] {
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  background: none;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .panelize-button:hover {
+    background: color-mix(in srgb, var(--panelize-color) 16%, transparent);
+  }
+}
+
+.reveal .panelize-button {
+  font-size: 0.6em;
+}
+
+@media print {
+  .panelize-button {
+    display: none;
+  }
+}

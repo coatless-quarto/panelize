@@ -1,6 +1,8 @@
 ---
 title: "panelize: .to-webr"
 engine: knitr
+panelize:
+  switch-with: tabs
 filters:
   - panelize
 ---

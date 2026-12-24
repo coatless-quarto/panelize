@@ -1,5 +1,5 @@
 ---
-title: "Choose Tabs and Options"
+title: "Choose Buttons, Tabs and Options"
 format: html
 engine: knitr
 panelize:
@@ -13,7 +13,38 @@ filters:
 - webr
 ---
 
-Set up the tabs once in the header of your document. The blocks on this page use the settings in the drawing.
+Readers get to your interactive cells with a button or with tabs. Set either up once in the header of your document, or on a single block.
+
+## Change the button
+
+By default, a button above the result turns it into a cell and back. Pick your own words for it:
+
+````md
+::: {.to-webr title-try="Change the code" title-back="Show my result"}
+```{{r}}
+var(cars$speed)
+```
+:::
+````
+
+::: {.to-webr switch-with="button" title-try="Change the code" title-back="Show my result"}
+```{r}
+var(cars$speed)
+```
+:::
+
+For all blocks, write `try` and `back` under `titles` in the header:
+
+```yaml
+panelize:
+  titles:
+    try: Change the code
+    back: Show my result
+```
+
+## Use tabs instead
+
+Add `switch-with: tabs` under `panelize` in the header, or `switch-with="tabs"` to a block. Setting `tabs` or `group` does the same. The other blocks on this page use the settings in the drawing.
 
 {{< include drawings/tabs.svg >}}
 
@@ -35,13 +66,14 @@ Write these under `panelize` in the header:
 
 | Option   | Default                 | Use it to                                                                                         |
 |----------|-------------------------|---------------------------------------------------------------------------------------------------|
+| `switch-with` | `button`           | Show a `button` above the result or `tabs` in `.to-webr` and `.to-pyodide` blocks.                |
 | `tabs`   | `[result, interactive]` | Pick the tabs of `.to-webr` and `.to-pyodide` blocks and their order: `result`, `interactive`, `source`. |
-| `titles` | Result, Interactive, Source | Name the tabs.                                                                                |
+| `titles` | Result, Interactive, Source, Try it, Back to the original | Name the tabs with `result`, `interactive` and `source`, and the button with `try` and `back`. |
 | `group`  | none                    | Switch tabs together in all blocks. The browser remembers the choice on every page with that group. |
 
 ## Set up one block
 
-Write the same on a block, where it wins over the header. Titles there are `title-result`, `title-interactive` and `title-source`:
+Write the same on a block, where it wins over the header. Titles there start with `title-`, such as `title-result`:
 
 ````md
 ::: {.to-webr tabs="result, source" title-result="Answer"}
@@ -87,8 +119,8 @@ range(cars$speed)
 
 Slides and dashboards hide code by default, and `panelize` can't use code that Quarto hides. Pick one of these for the header:
 
-- `echo: true` under `execute` shows the code in the Result tab as well.
-- `keep-hidden: true` shows only results in the Result tab, and the code in the other tabs.
+- `echo: true` under `execute` shows the code next to the result as well.
+- `keep-hidden: true` shows only the result at first, and the code once a reader presses the button or opens another tab.
 
 ```yaml
 ---
@@ -102,4 +134,4 @@ filters:
 
 ## Render to PDF or Markdown
 
-Code can't run there, so `.to-webr` and `.to-pyodide` blocks show your cells and their results without tabs. You can keep one document for the website and the handout.
+Code can't run there, so `.to-webr` and `.to-pyodide` blocks show your cells and their results only. You can keep one document for the website and the handout.

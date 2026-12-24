@@ -1,0 +1,52 @@
+---
+title: "panelize: a button that turns results into cells"
+format:
+  html: default
+  revealjs: default
+  gfm: default
+engine: knitr
+execute:
+  echo: true
+filters:
+  - panelize
+---
+
+:::{.to-webr}
+Text before the cell.
+
+```{r}
+#| label: fig-line
+#| fig-cap: Ten points in a line.
+plot(1:10)
+```
+:::
+
+:::{.to-webr title-try="Change it" title-back="Undo"}
+```{r}
+2 + 2
+```
+:::
+
+:::{.to-webr switch-with="tabs"}
+```{r}
+3 + 3
+```
+:::
+
+:::{.to-webr group="own"}
+```{r}
+4 + 4
+```
+:::
+
+:::{.to-webr switch-with="lever"}
+```{r}
+5 + 5
+```
+:::
+
+:::{.to-source}
+```{r}
+6 + 6
+```
+:::

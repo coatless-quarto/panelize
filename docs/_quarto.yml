@@ -32,7 +32,7 @@ website:
           href: qpanelize-pyodide.qmd
         - text: "Show the source"
           href: qpanelize-cell.qmd
-        - text: "Choose tabs and options"
+        - text: "Choose buttons, tabs and options"
           href: qpanelize-options.qmd
       - section: "Support"
         contents:

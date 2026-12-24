@@ -8,6 +8,8 @@ knitr:
     python.reticulate: false
     engine.path:
       python: python3
+panelize:
+  switch-with: tabs
 filters:
   - panelize
 ---

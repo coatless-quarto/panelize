@@ -1,0 +1,18 @@
+---
+title: "panelize: the words on the button"
+format:
+  html: default
+engine: knitr
+panelize:
+  titles:
+    try: Run it yourself
+    back: Show the result again
+filters:
+  - panelize
+---
+
+:::{.to-webr}
+```{r}
+1 + 1
+```
+:::

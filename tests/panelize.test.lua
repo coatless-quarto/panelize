@@ -217,6 +217,63 @@ t.test("a tab that doesn't exist is left out with a warning", function()
   t.contains(r.text, "[1] 10")
 end)
 
+--- The HTML of the blocks with a button, up to the next one.
+---@param html string
+---@return string[]
+local function swaps(html)
+  local found = {}
+  for start in html:gmatch('()<div class="panelize%-swap"') do
+    found[#found + 1] = html:sub(start, (html:find('<div class="panelize-swap"', start + 1, true) or #html + 1) - 1)
+  end
+  return found
+end
+
+t.test("a block shows its results, with the cell for its button out of sight", function()
+  local r = t.render("button.qmd", "html")
+  r:succeeded()
+  local swap = swaps(r.text)[1]
+  t.in_order(swap, { 'data-try="Try it"', '<div class="panelize-original">', "<figure", '<div class="panelize-copy" hidden' })
+  t.eq(interactive_cells(swap)[1]:match("[^\n]*$"), "plot(1:10)")
+  -- The label works once, and the text shows on both sides
+  t.count(r.text, 'id="fig-line"', 1)
+  t.count(swap, "Text before the cell.", 2)
+  t.count(r.text, "panelize.js", 1)
+end)
+
+t.test("the document and the block choose the words on the button", function()
+  local block = swaps(t.render("button.qmd", "html").text)[2]
+  t.in_order(block, { "panelize-swap", 'panelize-original' })
+  t.contains(block, 'data-try="Change it"')
+  t.contains(block, 'data-back="Undo"')
+  t.eq(interactive_cells(block)[1], "2 + 2")
+  local document = swaps(t.render("button-titles.qmd", "html").text)[1]
+  t.contains(document, 'data-try="Run it yourself"')
+  t.contains(document, 'data-back="Show the result again"')
+end)
+
+t.test("a block has tabs if it asks for them, or sets something that only tabs have", function()
+  local r = t.render("button.qmd", "html")
+  t.eq(#swaps(r.text), 3)
+  local titles = tab_titles(r.text)
+  t.eq(titles[1], "Result | Interactive")
+  t.eq(titles[2], "Result | Interactive")
+  t.eq(titles[3], "Result | Source")
+  t.contains(r.text, 'data-group="own"')
+end)
+
+t.test("a way to switch that doesn't exist comes with a warning", function()
+  local r = t.render("button.qmd", "html")
+  t.contains(r.log, "lever")
+  t.eq(interactive_cells(swaps(r.text)[3])[1], "5 + 5")
+end)
+
+t.test("slides have the button, and Markdown only has the results", function()
+  t.eq(#swaps(t.render("button.qmd", "revealjs").text), 3)
+  local markdown = t.render("button.qmd", "gfm").text
+  t.not_contains(markdown, "panelize-")
+  t.count(markdown, "5 + 5", 1)
+end)
+
 t.test("cells that no filter turned on come with a warning that says which filter is missing", function()
   local r = t.render("plain.qmd", "html")
   r:succeeded()
