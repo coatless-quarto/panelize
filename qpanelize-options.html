@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Choose Tabs and Options – panelize</title>
+<title>Choose Buttons, Tabs and Options – panelize</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -102,6 +102,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-23ad4d30996479e11513306ddd4ac09a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/panelize-0.0.2/panelize.js"></script>
+<link href="site_libs/quarto-contrib/panelize-0.0.2/panelize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1897,6 +1899,9 @@ globalThis.qwebrShowHeaderMessage = false;
 // Mark R cells with a logo: "auto" on pages that also have Python cells, "true" or "false"
 globalThis.qwebrShowLanguageLogo = "auto";
 
+// Load R once a reader uses it: "auto" on pages where every cell is hidden at first, "true" or "false"
+globalThis.qwebrLoadOnDemand = "auto";
+
 // The service worker that isolates the page, or null
 globalThis.qwebrIsolationWorker = "./qwebr-isolation-worker.js";
 
@@ -1909,7 +1914,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"mean(cars$speed)","id":1,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}},{"code":"median(cars$speed)","id":2,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}},{"code":"range(cars$speed)","id":3,"options":{"autorun":"true","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"true","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"var(cars$speed)","id":1,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}},{"code":"mean(cars$speed)","id":2,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}},{"code":"median(cars$speed)","id":3,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-3","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}},{"code":"range(cars$speed)","id":4,"options":{"autorun":"true","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":5,"fig-width":7,"history":"true","inherit":"true","label":"unnamed-chunk-4","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"true","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}}];
 
 </script>
 <script type="module">
@@ -1960,7 +1965,7 @@ globalThis.qwebrUpdateStatusMessage = function(message) {
   });
 }
 
-// Function to update the status message. The phase, one of "starting", "ready"
+// Function to update the status message. The phase, one of "idle", "starting", "ready"
 // and "failed", decides what the dot in front of it looks like.
 globalThis.qwebrUpdateStatusHeader = function(message, phase = "starting") {
   const mark = document.createElement("span");
@@ -2068,6 +2073,8 @@ class QwebrToast {
       this.root.hidden = false;
     }
     this.starting = starting;
+    // Nothing happens until the reader runs something.
+    if (phase === "idle") this.root.hidden = true;
     if (phase === "ready") this.leave();
   }
 
@@ -2318,6 +2325,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
   const EMPTY_CELL = 'No variables yet. Run code that creates some.';
   const EMPTY_PREPARED = 'No variables yet. Some are ready for you once you run the code.';
   const STARTING = 'R is starting.';
+  const UNUSED = 'R loads when you run code.';
   const FAILED = "R couldn't start.";
   const WAITING = 'Waiting for the running cell.';
   const TITLE = 'R variables';
@@ -2563,7 +2571,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
     refresh() {
       // Once R is ready, the list takes the place of this at once.
       if (this.shown === null && !this.table) {
-        this.explain({ ready: this.engine.active ? WAITING : '', failed: FAILED }[this.engine.state] ?? STARTING);
+        this.explain({ ready: this.engine.active ? WAITING : '', failed: FAILED, idle: UNUSED }[this.engine.state] ?? STARTING);
       }
       this.engine.requestVariables();
       if (this.table) this.requestTable(this.table.start);
@@ -3371,10 +3379,11 @@ class QwebrPanel {
     return waits;
   }
 
-  /** Startup news: `phase` is starting, ready or failed. */
+  /** Startup news: `phase` is idle, starting, ready or failed. */
   progress(message, phase) {
     this.message = message;
     this.phase = phase;
+    if (phase === 'idle' || phase === 'starting') qwebrVariables.state = phase;
     this.update();
     globalThis.qwebrUpdateCells?.();
     if (phase === 'ready') qwebrVariables.emit('ready');
@@ -4764,8 +4773,23 @@ async function qwebrProcessRPackagesWithStatus(packages, processType) {
 // Start a timer
 const initializeWebRTimerStart = performance.now();
 
+// Function to tell whether R can wait until a reader uses it. It can't if a cell runs
+// by itself and shows what comes out. By default it waits if every cell is hidden at
+// first, as those are that panelize puts behind a "Try it" button. Slides that aren't
+// showing are hidden as well, which doesn't count.
+function qwebrCanWait() {
+  const cells = qwebrCellDetails.filter(({ options }) => options.context !== 'setup');
+  const runsByItself = ({ options }) => options.context === 'output' || options.autorun === 'true';
+  if (qwebrLoadOnDemand === 'false' || !cells.length || cells.some(runsByItself)) return false;
+  return qwebrLoadOnDemand === 'true'
+    || cells.every(({ id }) => document.getElementById(`qwebr-insertion-location-${id}`)?.closest('[hidden]:not(section)'));
+}
+const qwebrWaits = qwebrCanWait();
+
 // webR's own script, which a restart uses again
-const qwebrModule = import(qwebrCustomizedWebROptions.baseUrl + "webr.mjs");
+let qwebrModule;
+const qwebrImport = () => qwebrModule ??= import(qwebrCustomizedWebROptions.baseUrl + "webr.mjs");
+if (!qwebrWaits) qwebrImport();
 
 // Now and then a download gets stuck, and webR waits for it forever. This is how
 // long it may take, in milliseconds, before the page looks into it.
@@ -4893,7 +4917,7 @@ async function qwebrInitialize(WebR) {
 
 // Function to start webR with the packages the document asks for
 async function qwebrStartWebR() {
-  const { WebR } = await qwebrModule;
+  const { WebR } = await qwebrImport();
 
   // Initialization WebR
   await qwebrInitialize(WebR);
@@ -4944,11 +4968,29 @@ async function qwebrStartWebR() {
   }
 }
 
+// Function to wait until a reader clicks into some code, or something is to run
+function qwebrFirstUse() {
+  return new Promise((resolve) => {
+    const onFocus = ({ target }) => {
+      if (target.closest('.qwebr-editor')) qwebrUse();
+    };
+    document.addEventListener('focusin', onFocus);
+    globalThis.qwebrUse = () => {
+      globalThis.qwebrUse = undefined;
+      document.removeEventListener('focusin', onFocus);
+      qwebrUpdateStatusHeader("Loading R…");
+      resolve();
+    };
+  });
+}
+
 // Function to start webR, unless the page is about to reload
 async function qwebrFirstStart() {
+  if (qwebrWaits) qwebrUpdateStatusHeader("Loads when you run code", "idle");
   if (qwebrIsolationWorker && await qwebrIsolate(qwebrIsolationWorker)) await new Promise(() => {});
   // From here on, cells wait for R.
   qwebrSetInteractiveButtonState("");
+  if (qwebrWaits) await qwebrFirstUse();
   await qwebrStartWebR();
 }
 
@@ -5654,6 +5696,8 @@ globalThis.qwebrBegin = function () {
 globalThis.qwebrIsBusy = () => qwebrActiveRun !== null && qwebrActiveRun.id !== null;
 
 function qwebrEnqueue(run) {
+    // On some pages R only loads for this.
+    globalThis.qwebrUse?.();
     return new Promise((resolve, reject) => {
         qwebrWaiting.push(Object.assign(run, { resolve, reject }));
         qwebrWork();
@@ -5810,7 +5854,7 @@ async function qwebrRunCode(
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./qpanelize-webr.html">Using panelize</a></li><li class="breadcrumb-item"><a href="./qpanelize-options.html">Choose tabs and options</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./qpanelize-webr.html">Using panelize</a></li><li class="breadcrumb-item"><a href="./qpanelize-options.html">Choose buttons, tabs and options</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -5883,7 +5927,7 @@ async function qwebrRunCode(
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./qpanelize-options.html" class="sidebar-item-text sidebar-link active" aria-current="page">
- <span class="menu-text">Choose tabs and options</span></a>
+ <span class="menu-text">Choose buttons, tabs and options</span></a>
   </div>
 </li>
       </ul>
@@ -5932,7 +5976,9 @@ async function qwebrRunCode(
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#set-up-all-blocks" id="toc-set-up-all-blocks" class="nav-link active" aria-current="location" data-scroll-target="#set-up-all-blocks">Set up all blocks</a></li>
+  <li><a href="#change-the-button" id="toc-change-the-button" class="nav-link active" aria-current="location" data-scroll-target="#change-the-button">Change the button</a></li>
+  <li><a href="#use-tabs-instead" id="toc-use-tabs-instead" class="nav-link" data-scroll-target="#use-tabs-instead">Use tabs instead</a></li>
+  <li><a href="#set-up-all-blocks" id="toc-set-up-all-blocks" class="nav-link" data-scroll-target="#set-up-all-blocks">Set up all blocks</a></li>
   <li><a href="#set-up-one-block" id="toc-set-up-one-block" class="nav-link" data-scroll-target="#set-up-one-block">Set up one block</a></li>
   <li><a href="#give-options-to-the-interactive-cells" id="toc-give-options-to-the-interactive-cells" class="nav-link" data-scroll-target="#give-options-to-the-interactive-cells">Give options to the interactive cells</a></li>
   <li><a href="#use-blocks-on-slides-and-dashboards" id="toc-use-blocks-on-slides-and-dashboards" class="nav-link" data-scroll-target="#use-blocks-on-slides-and-dashboards">Use blocks on slides and dashboards</a></li>
@@ -6247,9 +6293,9 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 }
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./qpanelize-webr.html">Using panelize</a></li><li class="breadcrumb-item"><a href="./qpanelize-options.html">Choose tabs and options</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./qpanelize-webr.html">Using panelize</a></li><li class="breadcrumb-item"><a href="./qpanelize-options.html">Choose buttons, tabs and options</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Choose Tabs and Options</h1>
+<h1 class="title">Choose Buttons, Tabs and Options</h1>
 </div>
 
 
@@ -6266,7 +6312,38 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </header>
 
 
-<p>Set up the tabs once in the header of your document. The blocks on this page use the settings in the drawing.</p>
+<p>Readers get to your interactive cells with a button or with tabs. Set either up once in the header of your document, or on a single block.</p>
+<section id="change-the-button" class="level2">
+<h2 class="anchored" data-anchor-id="change-the-button">Change the button</h2>
+<p>By default, a button above the result turns it into a cell and back. Pick your own words for it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr title-try="Change the code" title-back="Show my result"}</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(cars<span class="sc">$</span>speed)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="panelize-swap" data-try="Change the code" data-back="Show my result">
+<div class="panelize-original">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 27.95918</code></pre>
+</div>
+</div>
+</div>
+<div class="panelize-copy" hidden="hidden">
+<div id="qwebr-insertion-location-1"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+</div>
+</div>
+<p>For all blocks, write <code>try</code> and <code>back</code> under <code>titles</code> in the header:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">panelize</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">titles</span><span class="kw">:</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">try</span><span class="kw">:</span><span class="at"> Change the code</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">back</span><span class="kw">:</span><span class="at"> Show my result</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="use-tabs-instead" class="level2">
+<h2 class="anchored" data-anchor-id="use-tabs-instead">Use tabs instead</h2>
+<p>Add <code>switch-with: tabs</code> under <code>panelize</code> in the header, or <code>switch-with="tabs"</code> to a block. Setting <code>tabs</code> or <code>group</code> does the same. The other blocks on this page use the settings in the drawing.</p>
 <svg id="drawing-tabs" xmlns="http://www.w3.org/2000/svg" viewbox="-4 -4 768 300" role="img" aria-label="Setting up the tabs. In the header of the document, tabs lists them in order, titles names them, and blocks in the same group switch together. On the page, two blocks open on Try it, followed by Expected output.">
 <style>
     #drawing-tabs { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }
@@ -6297,12 +6374,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Try it</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Expected output</a></li></ul>
 <div class="tab-content" data-group="practice">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="qwebr-insertion-location-1"></div>
+<div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 15.4</code></pre>
 </div>
@@ -6314,12 +6391,12 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Try it</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Expected output</a></li></ul>
 <div class="tab-content" data-group="practice">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div id="qwebr-insertion-location-2"></div>
+<div id="qwebr-insertion-location-3"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 15</code></pre>
 </div>
@@ -6327,6 +6404,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 </div>
 </div>
+</section>
 <section id="set-up-all-blocks" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-all-blocks">Set up all blocks</h2>
 <p>Write these under <code>panelize</code> in the header:</p>
@@ -6345,16 +6423,21 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>switch-with</code></td>
+<td><code>button</code></td>
+<td>Show a <code>button</code> above the result or <code>tabs</code> in <code>.to-webr</code> and <code>.to-pyodide</code> blocks.</td>
+</tr>
+<tr class="even">
 <td><code>tabs</code></td>
 <td><code>[result, interactive]</code></td>
 <td>Pick the tabs of <code>.to-webr</code> and <code>.to-pyodide</code> blocks and their order: <code>result</code>, <code>interactive</code>, <code>source</code>.</td>
 </tr>
-<tr class="even">
-<td><code>titles</code></td>
-<td>Result, Interactive, Source</td>
-<td>Name the tabs.</td>
-</tr>
 <tr class="odd">
+<td><code>titles</code></td>
+<td>Result, Interactive, Source, Try it, Back to the original</td>
+<td>Name the tabs with <code>result</code>, <code>interactive</code> and <code>source</code>, and the button with <code>try</code> and <code>back</code>.</td>
+</tr>
+<tr class="even">
 <td><code>group</code></td>
 <td>none</td>
 <td>Switch tabs together in all blocks. The browser remembers the choice on every page with that group.</td>
@@ -6364,18 +6447,18 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="set-up-one-block" class="level2">
 <h2 class="anchored" data-anchor-id="set-up-one-block">Set up one block</h2>
-<p>Write the same on a block, where it wins over the header. Titles there are <code>title-result</code>, <code>title-interactive</code> and <code>title-source</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr tabs="result, source" title-result="Answer"}</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Write the same on a block, where it wins over the header. Titles there start with <code>title-</code>, such as <code>title-result</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr tabs="result, source" title-result="Answer"}</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="practice">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Answer</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Source</a></li></ul>
 <div class="tab-content" data-group="practice">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25</code></pre>
 </div>
@@ -6383,9 +6466,9 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(cars<span class="sc">$</span>speed)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -6401,21 +6484,21 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>all of its options, if you add <code>echo: fenced</code> to the cell.</li>
 </ul>
 <p>To set options for the interactive cells only, write them on the block:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr autorun=true read-only=true}</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(cars<span class="sc">$</span>speed)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr autorun=true read-only=true}</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(cars<span class="sc">$</span>speed)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="practice">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Try it</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Expected output</a></li></ul>
 <div class="tab-content" data-group="practice">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<div id="qwebr-insertion-location-3"></div>
+<div id="qwebr-insertion-location-4"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(cars<span class="sc">$</span>speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  4 25</code></pre>
 </div>
@@ -6428,20 +6511,20 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <h2 class="anchored" data-anchor-id="use-blocks-on-slides-and-dashboards">Use blocks on slides and dashboards</h2>
 <p>Slides and dashboards hide code by default, and <code>panelize</code> can’t use code that Quarto hides. Pick one of these for the header:</p>
 <ul>
-<li><code>echo: true</code> under <code>execute</code> shows the code in the Result tab as well.</li>
-<li><code>keep-hidden: true</code> shows only results in the Result tab, and the code in the other tabs.</li>
+<li><code>echo: true</code> under <code>execute</code> shows the code next to the result as well.</li>
+<li><code>keep-hidden: true</code> shows only the result at first, and the code once a reader presses the button or opens another tab.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> revealjs</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">keep-hidden</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">panelize</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">webr</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> revealjs</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">keep-hidden</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">panelize</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">webr</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="render-to-pdf-or-markdown" class="level2">
 <h2 class="anchored" data-anchor-id="render-to-pdf-or-markdown">Render to PDF or Markdown</h2>
-<p>Code can’t run there, so <code>.to-webr</code> and <code>.to-pyodide</code> blocks show your cells and their results without tabs. You can keep one document for the website and the handout.</p>
+<p>Code can’t run there, so <code>.to-webr</code> and <code>.to-pyodide</code> blocks show your cells and their results only. You can keep one document for the website and the handout.</p>
 
 
 </section>

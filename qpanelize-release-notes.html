@@ -181,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./qpanelize-options.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Choose tabs and options</span></a>
+ <span class="menu-text">Choose buttons, tabs and options</span></a>
   </div>
 </li>
       </ul>
@@ -290,17 +290,21 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="breaking-changes">Breaking changes</h2>
 <ul>
 <li>panelize now requires Quarto 1.11 or later.</li>
+<li><code>.to-webr</code> and <code>.to-pyodide</code> show a button above the result instead of tabs. Set <code>switch-with: tabs</code> under <code>panelize</code> to keep the tabs. Documents that set <code>tabs</code> or <code>group</code> keep them as well.</li>
 <li>The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.</li>
 </ul>
 </section>
 <section id="features" class="level2">
 <h2 class="anchored" data-anchor-id="features">Features</h2>
 <ul>
-<li>A block can hold several cells, with text around them. All of it shows in both tabs.</li>
+<li>A result looks like any other on the page until a reader presses “Try it” above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with <code>try</code> and <code>back</code> under <code>titles</code>.</li>
+<li>Pressing the button first runs the blocks above it, out of sight, so that a block can use what they define.</li>
+<li>R and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.</li>
+<li>A block can hold several cells, with text around them.</li>
 <li>Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as <code>::: {.to-webr autorun=true}</code>.</li>
 <li>Choose which tabs show and in what order with <code>tabs</code>, name them with <code>titles</code>, and let them switch together with <code>group</code>. Set these under <code>panelize</code> in the document, or on a block.</li>
-<li>A warning says which filter to add, or to move after <code>panelize</code>, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.</li>
-<li>In formats where code can’t run, such as PDF and Markdown, <code>.to-webr</code> and <code>.to-pyodide</code> show the cells and their results without tabs.</li>
+<li>A warning says which filter to add, or to move after <code>panelize</code>, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.</li>
+<li>In formats where code can’t run, such as PDF and Markdown, <code>.to-webr</code> and <code>.to-pyodide</code> show the cells and their results only.</li>
 </ul>
 </section>
 <section id="bug-fixes" class="level2">
@@ -313,8 +317,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="documentation" class="level2">
 <h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
 <ul>
-<li>Every page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.</li>
-<li><a href="./qpanelize-options.html">Choose Tabs and Options</a> is new. It covers slides, dashboards and PDF too.</li>
+<li>Every page now says what to do, with drawings of what a block looks like and how to set up tabs.</li>
+<li><a href="./qpanelize-options.html">Choose Buttons, Tabs and Options</a> is new. It covers slides, dashboards and PDF too.</li>
 </ul>
 </section>
 </section>
