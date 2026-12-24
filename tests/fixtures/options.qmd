@@ -1,0 +1,44 @@
+---
+title: "panelize: options for the interactive cells"
+format:
+  html: default
+engine: knitr
+filters:
+  - panelize
+---
+
+:::{.to-webr}
+```{r}
+#| label: fig-squares
+#| fig-cap: "Squares, *drawn* by R"
+#| fig-alt: Ten points that curve upwards
+#| fig-width: 5
+#| fig-height: 3
+#| envir: squares
+#| autorun: true
+#| layout-align: center
+x <- 1:10
+plot(x, x^2)
+```
+:::
+
+:::{.to-webr}
+```{r}
+#| echo: fenced
+#| eval: true
+#| warning: false
+#| out-width: 50%
+plot(1:10)
+```
+:::
+
+:::{.to-webr envir="own" fig-width=4 read-only=true}
+```{r}
+#| envir: other
+1 + 1
+```
+
+```{r}
+2 + 2
+```
+:::

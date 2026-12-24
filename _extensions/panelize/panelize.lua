@@ -83,13 +83,91 @@ local function source_cell(cell)
   )
 end
 
+--- Options for how Quarto renders a cell. They mean nothing to one that runs
+--- in the browser.
+---@param name string
+---@return boolean
+local function is_for_rendering(name)
+  local rendering = { echo = true, eval = true, include = true, cache = true, execution_count = true }
+  return rendering[name] or name:match("^layout") ~= nil or name:match("^data%-") ~= nil or name:find(".", 1, true) ~= nil
+end
+
+--- What the result of a cell says about its options: Quarto has already used
+--- the label, the caption and the size of a figure.
+---@param cell pandoc.Div
+---@param set fun(name: string, value: any)
+local function read_result(cell, set)
+  local label = cell.identifier:match("^cell%-(%a.*)$")
+  local caption
+  quarto._quarto.ast.walk(cell, {
+    FloatRefTarget = function(float)
+      label = label or float.identifier
+      caption = caption or pandoc.utils.stringify(float.caption_long or "")
+    end
+  })
+  set("label", label)
+
+  local images = pandoc.List()
+  cell:walk({ Image = function(image) images:insert(image) end })
+  if #images ~= 1 then return end
+  local image = images[1]
+  set("fig-cap", caption or pandoc.utils.stringify(image.caption))
+  set("fig-alt", image.attributes["fig-alt"])
+
+  local width = image.attributes.width
+  if not width then return end
+  local pixels = tonumber(width)
+  -- knitr writes 96 pixels for an inch. Jupyter crops figures, so there the
+  -- picture doesn't tell its size.
+  if pixels and not image.attributes.height then
+    local found, size = pcall(function()
+      local _, contents = pandoc.mediabag.fetch(image.src)
+      return pandoc.image.size(assert(contents))
+    end)
+    if found then
+      set("fig-width", string.format("%.4g", pixels / 96))
+      set("fig-height", string.format("%.4g", pixels / 96 * size.height / size.width))
+    end
+    set("out-width", width .. "px")
+  elseif not pixels then
+    set("out-width", width)
+  end
+end
+
+--- The options for the interactive copy of a cell, as `#|` lines. Those on the
+--- block win over those of the cell.
+---@param cell pandoc.Div
+---@param written string The options that the cell shows with `echo: fenced`
+---@param block table<string, string> The attributes of the block
+---@return string
+local function interactive_options(cell, written, block)
+  local names, values = pandoc.List(), {}
+  local function set(name, value)
+    value = value and pandoc.utils.stringify(value):gsub("%s+", " ") or ""
+    if value == "" or is_for_rendering(name) then return end
+    if not values[name] then names:insert(name) end
+    values[name] = value
+  end
+
+  read_result(cell, set)
+  for name, value in pairs(cell.attributes) do set(name, value) end
+  for name, value in written:gmatch("#|%s*([^:\n]+):%s*([^\n]*)") do set(name, value) end
+  for name, value in pairs(block) do set(name, value) end
+
+  return table.concat(names:map(function(name) return "#| " .. name .. ": " .. values[name] .. "\n" end))
+end
+
 --- The cell as one that readers can run.
 ---@param cell pandoc.Div
+---@param block table<string, string> The attributes of the block
 ---@return pandoc.CodeBlock|nil
-local function interactive_cell(cell)
+local function interactive_cell(cell, block)
   local all = cell_code(cell)
   if not all.language then return nil end
-  return pandoc.CodeBlock(all.code, pandoc.Attr("", { interactive_classes[all.language], "cell-code" }))
+  return pandoc.CodeBlock(
+    interactive_options(cell, all.options, block) .. all.code,
+    pandoc.Attr("", { interactive_classes[all.language], "cell-code" })
+  )
 end
 
 --- Change every cell in some blocks, also those in a callout or a column. A
@@ -168,7 +246,8 @@ local function panelize(div)
   end
   -- Cells only run on a page with JavaScript
   if not quarto.doc.is_format("html:js") then return results end
-  return tabset(results, "Interactive", change_cells(without_labels(content), interactive_cell))
+  local interactive = change_cells(content, function(cell) return interactive_cell(cell, div.attributes) end)
+  return tabset(results, "Interactive", without_labels(interactive))
 end
 
 return { { Div = panelize } }
