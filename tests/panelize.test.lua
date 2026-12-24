@@ -16,6 +16,17 @@ local function tab(html, id)
   return html:sub(start, stop and stop - 1 or #html)
 end
 
+--- The text of the interactive cells in some HTML, in order.
+---@param html string
+---@return string[]
+local function interactive_cells(html)
+  local cells = {}
+  for code in html:gmatch('<pre class="{%a+%-%a+} cell%-code"><code>(.-)</code></pre>') do
+    cells[#cells + 1] = code:gsub("&lt;", "<"):gsub("&gt;", ">"):gsub("&quot;", '"')
+  end
+  return cells
+end
+
 --- The text of some HTML, without tags (code is split into highlighting spans).
 ---@param html string
 ---@return string
@@ -65,7 +76,9 @@ t.test(".to-webr: the Result tab keeps every code piece with its output, plot in
   t.in_order(result, { "plot", "<figure" })
 
   local interactive = tab(r.text, "tabset-1-2")
-  t.count(interactive, '<pre class="{webr-r} cell-code"><code>1 + 1\nplot(1:10)</code></pre>', 1)
+  local cells = interactive_cells(interactive)
+  t.eq(#cells, 1)
+  t.eq(cells[1], "#| fig-width: 7\n#| fig-height: 5\n#| out-width: 672px\n1 + 1\nplot(1:10)")
 end)
 
 t.test(".to-pyodide: the Result tab has the output; the Interactive tab is one Pyodide cell", function()
@@ -114,4 +127,37 @@ t.test("where nothing can run, such as Markdown and PDF, only the results show",
   t.not_contains(r.text, "webr-r")
   t.not_contains(r.text, "Interactive")
   t.in_order(r.text, { "Text before", "a <- 1", "[1] 1", "Text between" })
+end)
+
+-- Regression: every option was lost, so an interactive cell could not run on
+-- its own, keep its own variables or describe its plot.
+t.test("an interactive cell gets the options, caption, alt text and figure size of its cell", function()
+  local r = t.render("options.qmd", "html")
+  r:succeeded()
+  t.eq(interactive_cells(r.text)[1], table.concat({
+    "#| label: fig-squares",
+    "#| fig-cap: Squares, drawn by R",
+    "#| fig-alt: Ten points that curve upwards",
+    "#| fig-width: 5",
+    "#| fig-height: 3",
+    "#| out-width: 480px",
+    "#| envir: squares",
+    "#| autorun: true",
+    "x <- 1:10",
+    "plot(x, x^2)"
+  }, "\n"))
+end)
+
+t.test("options that a cell shows with `echo: fenced` are used as written, without those for rendering", function()
+  local cell = interactive_cells(t.render("options.qmd", "html").text)[2]
+  t.contains(cell, "#| warning: false\n")
+  t.count(cell, "#| out-width: ", 1)
+  t.contains(cell, "#| out-width: 50%\n")
+  t.not_contains(cell, "eval")
+end)
+
+t.test("options on the block go to all of its interactive cells and win", function()
+  local cells = interactive_cells(t.render("options.qmd", "html").text)
+  t.eq(cells[3], "#| envir: own\n#| fig-width: 4\n#| read-only: true\n1 + 1")
+  t.eq(cells[4], "#| envir: own\n#| fig-width: 4\n#| read-only: true\n2 + 2")
 end)
