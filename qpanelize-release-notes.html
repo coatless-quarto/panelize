@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -64,10 +64,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a634d67804b0616f39558851ce259de4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-23ad4d30996479e11513306ddd4ac09a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -157,25 +157,31 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Panelize Demos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Using panelize</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./qpanelize-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Code Cells</span></a>
+  <a href="./qpanelize-webr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run R code</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./qpanelize-pyodide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python to Pyodide</span></a>
+ <span class="menu-text">Run Python code</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./qpanelize-webr.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R to webR</span></a>
+  <a href="./qpanelize-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Show the source</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./qpanelize-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Choose tabs and options</span></a>
   </div>
 </li>
       </ul>
@@ -202,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./qpanelize-release-notes.html" class="sidebar-item-text sidebar-link active">
+  <a href="./qpanelize-release-notes.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text">Release Notes</span></a>
   </div>
 </li>
@@ -224,17 +230,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#dev.1---" id="toc-dev.1---" class="nav-link active" data-scroll-target="#dev.1---">0.0.2-dev.1: ???? (??-??-????)</a>
+  <li><a href="#dev.1---" id="toc-dev.1---" class="nav-link active" aria-current="location" data-scroll-target="#dev.1---">0.0.2-dev.1: ???? (??-??-????)</a>
   <ul class="collapse">
   <li><a href="#breaking-changes" id="toc-breaking-changes" class="nav-link" data-scroll-target="#breaking-changes">Breaking changes</a></li>
   <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a></li>
   <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
+  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
   </ul></li>
   <li><a href="#playful-graphs-02-04-2025" id="toc-playful-graphs-02-04-2025" class="nav-link" data-scroll-target="#playful-graphs-02-04-2025">0.0.2: Playful Graphs (02-04-2025)</a>
   <ul class="collapse">
   <li><a href="#features-1" id="toc-features-1" class="nav-link" data-scroll-target="#features-1">Features</a></li>
   <li><a href="#bug-fixes-1" id="toc-bug-fixes-1" class="nav-link" data-scroll-target="#bug-fixes-1">Bug fixes</a></li>
-  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
+  <li><a href="#documentation-1" id="toc-documentation-1" class="nav-link" data-scroll-target="#documentation-1">Documentation</a></li>
   </ul></li>
   <li><a href="#interactive-polyglot-06-11-2024" id="toc-interactive-polyglot-06-11-2024" class="nav-link" data-scroll-target="#interactive-polyglot-06-11-2024">0.0.1: Interactive Polyglot (06-11-2024)</a>
   <ul class="collapse">
@@ -266,7 +273,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 3, 2026</p>
+      <p class="date-modified">December 24, 2026</p>
     </div>
   </div>
     
@@ -283,13 +290,32 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="breaking-changes">Breaking changes</h2>
 <ul>
 <li>panelize now requires Quarto 1.11 or later.</li>
+<li>The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.</li>
 </ul>
 </section>
 <section id="features" class="level2">
 <h2 class="anchored" data-anchor-id="features">Features</h2>
+<ul>
+<li>A block can hold several cells, with text around them. All of it shows in both tabs.</li>
+<li>Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as <code>::: {.to-webr autorun=true}</code>.</li>
+<li>Choose which tabs show and in what order with <code>tabs</code>, name them with <code>titles</code>, and let them switch together with <code>group</code>. Set these under <code>panelize</code> in the document, or on a block.</li>
+<li>A warning says which filter to add, or to move after <code>panelize</code>, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.</li>
+<li>In formats where code can’t run, such as PDF and Markdown, <code>.to-webr</code> and <code>.to-pyodide</code> show the cells and their results without tabs.</li>
+</ul>
 </section>
 <section id="bug-fixes" class="level2">
 <h2 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h2>
+<ul>
+<li>Warnings, messages and errors of a cell no longer go missing from the Result tab.</li>
+<li>Code that contains <code>#|</code> no longer loses that line.</li>
+</ul>
+</section>
+<section id="documentation" class="level2">
+<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
+<ul>
+<li>Every page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.</li>
+<li><a href="./qpanelize-options.html">Choose Tabs and Options</a> is new. It covers slides, dashboards and PDF too.</li>
+</ul>
 </section>
 </section>
 <section id="playful-graphs-02-04-2025" class="level1">
@@ -306,8 +332,8 @@ ul.task-list li input[type="checkbox"] {
 <li>Fixed a bug where the <code>panelize</code> extension was not allow for multiple outputs to be shown in rendered results and interactive code chunks.</li>
 </ul>
 </section>
-<section id="documentation" class="level2">
-<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
+<section id="documentation-1" class="level2">
+<h2 class="anchored" data-anchor-id="documentation-1">Documentation</h2>
 <ul>
 <li>Added examples for displaying graphs and multiline code cells in the <code>panelize</code> extension.</li>
 </ul>
@@ -444,8 +470,14 @@ ul.task-list li input[type="checkbox"] {
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.12.4">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,10 +98,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a634d67804b0616f39558851ce259de4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-23ad4d30996479e11513306ddd4ac09a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -178,7 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+  <a href="./index.html" class="sidebar-item-text sidebar-link active" aria-current="page">
  <span class="menu-text">Home</span></a>
   </div>
 </li>
@@ -191,25 +191,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Panelize Demos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Using panelize</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./qpanelize-cell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Code Cells</span></a>
+  <a href="./qpanelize-webr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run R code</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./qpanelize-pyodide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python to Pyodide</span></a>
+ <span class="menu-text">Run Python code</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./qpanelize-webr.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R to webR</span></a>
+  <a href="./qpanelize-cell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Show the source</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./qpanelize-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Choose tabs and options</span></a>
   </div>
 </li>
       </ul>
@@ -276,60 +282,108 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The <code>panelize</code> extension allows you to tabbify existing code cells. The supported options include:</p>
+<p><code>panelize</code> puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.</p>
+<svg id="drawing-block" xmlns="http://www.w3.org/2000/svg" viewbox="-4 -4 768 400" role="img" aria-label="How a block becomes tabs. In the document, a block named to-webr goes around an R cell. On the page, the Result tab shows the code and the plot that Quarto made, and the Interactive tab has the same code in a cell that readers can change and run.">
+<style>
+    #drawing-block { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }
+    .quarto-dark #drawing-block { --text: var(--qwebr-text, #e9ecef); --muted: var(--qwebr-muted, #adb5bd); --border: var(--qwebr-border, #3d4247); --toolbar-bg: var(--qwebr-header-bg, #2b2f33); --button-bg: var(--qwebr-button-bg, #363b40); --button-border: var(--qwebr-button-border, #545b62); --focus: var(--qwebr-focus, #6ea8fe); --logo: var(--qwebr-logo, #6ea3dc); }
+    #drawing-block { display:block; width:100%; min-width:31rem; height:auto; margin:1rem 0; font-family:var(--bs-body-font-family,system-ui,sans-serif); font-size:13.5px }
+    #drawing-block text { fill:var(--text); white-space:pre }
+    #drawing-block .muted { fill:var(--muted) }
+    #drawing-block .mono { font-family:var(--bs-font-monospace,ui-monospace,Menlo,Consolas,monospace); font-size:13px }
+    #drawing-block .head2 { font-weight:600 }
+    #drawing-block .frame { fill:none; stroke:var(--border) }
+    #drawing-block .bar { fill:var(--toolbar-bg) }
+    #drawing-block .link { fill:var(--focus) }
+    #drawing-block .button { fill:var(--button-bg); stroke:var(--button-border) }
+    #drawing-block .icon { fill:var(--text) }
+    #drawing-block .icon.muted { fill:var(--muted) }
+    #drawing-block .note text { fill:var(--logo) }
+    #drawing-block .key { font-weight:600 }
+    #drawing-block .lead { fill:none; stroke:var(--logo); stroke-width:1.25 }
+    #drawing-block .dot { fill:var(--logo) }
+    #drawing-block .ring { fill:var(--logo); fill-opacity:.1; stroke:var(--logo); stroke-width:1.5; opacity:0; transition:opacity .15s }
+    #drawing-block .note { transition:opacity .15s }
+    #drawing-block .note:hover .ring { opacity:1 }
+    #drawing-block:has(.note:hover) .note:not(:hover) { opacity:.25 }
+  </style>
+<text x="0" y="128" class="head2">In your document</text> <text x="440" y="14" class="head2">On the page</text> <rect x="0.5" y="140.5" width="236" height="148" rx="8" class="frame"></rect> <text x="14" y="168" class="mono">::<tspan>:</tspan> {.to-webr}</text> <text x="14" y="193" class="mono muted">```{r}</text> <text x="14" y="218" class="mono">plot(cars)</text> <text x="14" y="243" class="mono muted">```</text> <text x="14" y="268" class="mono">::<tspan>:</tspan></text> <path d="M440.5 58.5V34.5a6 6 0 0 1 6-6H506.1a6 6 0 0 1 6 6V58.5H759.5V177.5H440.5V58.5z" class="frame"></path> <text x="476.3" y="47.5" text-anchor="middle">Result</text> <text x="566.6" y="47.5" class="link" text-anchor="middle">Interactive</text> <rect x="452" y="70" width="296" height="26" rx="4" class="bar"></rect> <text x="462" y="87.5" class="mono">plot(cars)</text> <path d="M474 106v62h190" fill="none" stroke-width="1" style="stroke:var(--muted)"></path> <circle cx="484" cy="161" r="2.2" style="fill:var(--logo)"></circle> <circle cx="508.3" cy="150.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="516.4" cy="153.7" r="2.2" style="fill:var(--logo)"></circle> <circle cx="524.5" cy="156.8" r="2.2" style="fill:var(--logo)"></circle> <circle cx="532.6" cy="144.3" r="2.2" style="fill:var(--logo)"></circle> <circle cx="540.7" cy="147.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="548.8" cy="149.5" r="2.2" style="fill:var(--logo)"></circle> <circle cx="556.9" cy="138.1" r="2.2" style="fill:var(--logo)"></circle> <circle cx="565" cy="130.8" r="2.2" style="fill:var(--logo)"></circle> <circle cx="565" cy="143.3" r="2.2" style="fill:var(--logo)"></circle> <circle cx="573" cy="148.5" r="2.2" style="fill:var(--logo)"></circle> <circle cx="581.1" cy="141.2" r="2.2" style="fill:var(--logo)"></circle> <circle cx="589.2" cy="136" r="2.2" style="fill:var(--logo)"></circle> <circle cx="597.3" cy="122.5" r="2.2" style="fill:var(--logo)"></circle> <circle cx="605.4" cy="138.1" r="2.2" style="fill:var(--logo)"></circle> <circle cx="613.5" cy="128.7" r="2.2" style="fill:var(--logo)"></circle> <circle cx="613.5" cy="145.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="629.7" cy="127.7" r="2.2" style="fill:var(--logo)"></circle> <circle cx="637.8" cy="133.9" r="2.2" style="fill:var(--logo)"></circle> <circle cx="645.9" cy="113.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="645.9" cy="125.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="654" cy="117.8" r="2.2" style="fill:var(--logo)"></circle> <path d="M513.1 230.5V206.5a6 6 0 0 1 6-6H614.2a6 6 0 0 1 6 6V230.5H759.5V385.5H440.5V230.5z" class="frame"></path> <text x="476.3" y="219.5" class="link" text-anchor="middle">Result</text> <text x="566.6" y="219.5" text-anchor="middle">Interactive</text> <path d="M452.5 280V248.5a6 6 0 0 1 6-6H741.5a6 6 0 0 1 6 6V280z" class="bar"></path> <rect x="452.5" y="242.5" width="295" height="133" rx="6" class="frame"></rect> <path d="M452 280.5L748 280.5" class="frame"></path> <rect x="458" y="247" width="64" height="28" rx="4" class="button"></rect> <g transform="translate(466 253) scale(1.0)" class="icon"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"></path></g> <text x="486" y="265.8">Run</text> <g transform="translate(724 254) scale(0.875)" class="icon muted"><path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"></path></g> <text x="532" y="266" class="mono muted">[1]</text> <g transform="translate(561 255) scale(0.812)" class="icon muted"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path></g> <text x="577" y="266" class="muted">0.2 s</text> <text x="470" y="300" class="mono muted" text-anchor="end">1</text> <text x="484" y="300" class="mono">plot(cars)</text> <path d="M452 310.5L748 310.5" class="frame"></path> <path d="M484 318v50h180" fill="none" stroke-width="1" style="stroke:var(--muted)"></path> <circle cx="494" cy="361.2" r="2.2" style="fill:var(--logo)"></circle> <circle cx="516.9" cy="353.2" r="2.2" style="fill:var(--logo)"></circle> <circle cx="524.5" cy="355.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="532.1" cy="358" r="2.2" style="fill:var(--logo)"></circle> <circle cx="539.7" cy="348.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="547.3" cy="350.8" r="2.2" style="fill:var(--logo)"></circle> <circle cx="555" cy="352.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="562.6" cy="343.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="570.2" cy="338" r="2.2" style="fill:var(--logo)"></circle> <circle cx="570.2" cy="347.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="577.8" cy="351.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="585.4" cy="346" r="2.2" style="fill:var(--logo)"></circle> <circle cx="593" cy="342" r="2.2" style="fill:var(--logo)"></circle> <circle cx="600.7" cy="331.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="608.3" cy="343.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="615.9" cy="336.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="615.9" cy="349.2" r="2.2" style="fill:var(--logo)"></circle> <circle cx="631.1" cy="335.6" r="2.2" style="fill:var(--logo)"></circle> <circle cx="638.8" cy="340.4" r="2.2" style="fill:var(--logo)"></circle> <circle cx="646.4" cy="324.8" r="2.2" style="fill:var(--logo)"></circle> <circle cx="646.4" cy="334" r="2.2" style="fill:var(--logo)"></circle> <circle cx="654" cy="328" r="2.2" style="fill:var(--logo)"></circle> <g class="note"><rect x="438" y="198" width="324" height="190" rx="8" class="ring"></rect><path d="M238 226C339 226 339 296 440 296" class="lead"></path><circle cx="440" cy="296" r="2.5" class="dot"></circle><text x="262" y="304"><tspan class="key">Readers run it</tspan></text><text x="262" y="321">in their browser</text></g> <g class="note"><rect x="438" y="26" width="324" height="154" rx="8" class="ring"></rect><path d="M238 196C339 196 339 118 440 118" class="lead"></path><circle cx="440" cy="118" r="2.5" class="dot"></circle><text x="262" y="92"><tspan class="key">Quarto runs it</tspan></text><text x="262" y="109">when you render</text></g> <g class="note"><rect x="8" y="152" width="214" height="24" rx="4" class="ring"></rect><rect x="8" y="252" width="214" height="24" rx="4" class="ring"></rect><path d="M28 276L28 316" class="lead"></path><circle cx="28" cy="276" r="2.5" class="dot"></circle><text x="24" y="332"><tspan class="key">Wrap a cell</tspan> in a block</text></g>
+</svg>
+<section id="pick-a-block" class="level2">
+<h2 class="anchored" data-anchor-id="pick-a-block">Pick a block</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 15%">
-<col style="width: 85%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Class</th>
-<th>Description</th>
+<th>Block</th>
+<th>Tabs</th>
+<th>Use it to</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>.to-source</code></td>
-<td>Convert a code cell to show rendered output and its source.</td>
+<td><a href="./qpanelize-webr.html"><code>.to-webr</code></a></td>
+<td>Result and Interactive</td>
+<td>Let readers run your R code, with <a href="https://quarto-webr.thecoatlessprofessor.com">quarto-webr</a>.</td>
 </tr>
 <tr class="even">
-<td><code>.to-pyodide</code></td>
-<td>Convert code cell from static Python code to interactive Python code using Pyodide.</td>
+<td><a href="./qpanelize-pyodide.html"><code>.to-pyodide</code></a></td>
+<td>Result and Interactive</td>
+<td>Let readers run your Python code, with <a href="https://quarto.thecoatlessprofessor.com/pyodide/">quarto-pyodide</a>.</td>
 </tr>
 <tr class="odd">
-<td><code>.to-webr</code></td>
-<td>Convert code cell from static R code to interactive R code using webR.</td>
+<td><a href="./qpanelize-cell.html"><code>.to-source</code></a></td>
+<td>Result and Source</td>
+<td>Show how you wrote a cell, with its options.</td>
 </tr>
 </tbody>
 </table>
-<p>You can wrap existing code cells using a <code>Div</code> and specify the class. For example, with Python we would have:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>:::{.to-source}</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<p>A block can hold several cells and text. <a href="./qpanelize-options.html">Choose the tabs</a> for the whole document or for one block.</p>
+</section>
+<section id="see-it-work" class="level2">
+<h2 class="anchored" data-anchor-id="see-it-work">See it work</h2>
+<p>This block</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>::: {.to-source}</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: fenced</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: true</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This will generate output equivalent to:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown md code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>:::{.panel-tabset}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">### Results</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: fenced</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: true</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### Source</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="in">```{{python}}</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="in">#| eval: true</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="in">x = [1, 2]</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="in">print(x)</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 5</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>becomes these tabs:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Result</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Source</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p><a href="./qpanelize-install.html">Install panelize</a> to try it in your own document.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -445,8 +499,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (!link.classList.contains('no-external-icon')) {
           }
         }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
         }
       }
       };

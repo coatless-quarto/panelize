@@ -1,13 +1,32 @@
 [
   {
-    "objectID": "qpanelize-cell.html",
-    "href": "qpanelize-cell.html",
-    "title": "Display Code Cell Source Separately",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Home",
     "section": "",
-    "text": "For example, let’s take the following code cell using the fenced output to ensure options are passed forward.\n```{r}\n#| echo: fenced\n#| eval: true\n1 + 1\n\nplot(1:10)\n```\nUsing the {quarto-panelize} extension, you can show the code cell and its output together in one tab, and separately display the source of the code cell with nearly all options (minus echo) in another tab tab. Here’s how it can be done:\n:::{.to-source}\n```{r}\n#| echo: fenced\n#| eval: true\n1 + 1\n\nplot(1:10)\n```\n:::\nThis will create two tabs: Result and Source.\n\nResultSource\n\n\n1 + 1\n\nplot(1:10)\n\n[1] 2\n\n\n\n\n\n\n\n\n\n\n```{r}\n#| eval: true\n1 + 1\n\nplot(1:10)\n```\n\n[1] 2\n\n\n\n\n\n\n\n\n\n\n\nWithout setting echo: fenced, the Source tab will only display the code without results.\n\nResultSource\n\n\n1 + 1\n\n[1] 2\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n1 + 1\n\n[1] 2\n\nplot(1:10)",
+    "text": "panelize puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.",
     "crumbs": [
-      "Panelize Demos",
-      "Code Cells"
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#pick-a-block",
+    "href": "index.html#pick-a-block",
+    "title": "Home",
+    "section": "Pick a block",
+    "text": "Pick a block\n\n\n\nBlock\nTabs\nUse it to\n\n\n\n\n.to-webr\nResult and Interactive\nLet readers run your R code, with quarto-webr.\n\n\n.to-pyodide\nResult and Interactive\nLet readers run your Python code, with quarto-pyodide.\n\n\n.to-source\nResult and Source\nShow how you wrote a cell, with its options.\n\n\n\nA block can hold several cells and text. Choose the tabs for the whole document or for one block.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#see-it-work",
+    "href": "index.html#see-it-work",
+    "title": "Home",
+    "section": "See it work",
+    "text": "See it work\nThis block\n::: {.to-source}\n```{r}\n#| echo: fenced\n#| fig-width: 5\n#| fig-height: 3\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n```\n:::\nbecomes these tabs:\n\nResultSource\n\n\n\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n#| fig-width: 5\n#| fig-height: 3\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n```\n\n\n\n\nInstall panelize to try it in your own document.",
+    "crumbs": [
+      "Home"
     ]
   },
   {
@@ -15,150 +34,29 @@
     "href": "qpanelize-install.html",
     "title": "Install the Extension",
     "section": "",
-    "text": "To install the quarto-panelize extension, follow these steps:\nThis command will download and install the extension under the _extensions subdirectory of your Quarto project. If you are using version control, ensure that you include this directory in your repository.",
+    "text": "Open a terminal in the folder of your document or project and run:\nThis puts the extension in the _extensions folder. If you use version control, commit that folder too.",
     "crumbs": [
       "Install"
     ]
   },
   {
-    "objectID": "qpanelize-install.html#interactivity",
-    "href": "qpanelize-install.html#interactivity",
+    "objectID": "qpanelize-install.html#add-the-extension-that-runs-the-code",
+    "href": "qpanelize-install.html#add-the-extension-that-runs-the-code",
     "title": "Install the Extension",
-    "section": "Interactivity",
-    "text": "Interactivity\nIf you wish to use the interactive feature, please make sure to install the following Quarto extensions:\n\nPython\nFor interactivity with Python, please type into Terminal:\nquarto add coatless-quarto/pyodide\nPlease make sure that panelize is placed before pyodide in the document header filters statement, e.g. \n---\nfilters:\n- panelize\n- pyodide\n---\n\n\nR\nFor interactivity with R, please type into Terminal:\nquarto add coatless/quarto-webr\nPlease make sure that panelize is placed before webr in the document header filters statement, e.g. \n---\nfilters:\n- panelize\n- webr\n---",
+    "section": "Add the extension that runs the code",
+    "text": "Add the extension that runs the code\n.to-source needs nothing else. For cells that readers can run, install the extension for your language as well:\nquarto add coatless/quarto-webr       # for R\nquarto add coatless-quarto/pyodide    # for Python",
     "crumbs": [
       "Install"
     ]
   },
   {
-    "objectID": "qpanelize-pyodide.html",
-    "href": "qpanelize-pyodide.html",
-    "title": "Python to Interactive Python",
-    "section": "",
-    "text": "We can use {quarto-panelize} to take a usual Python code cell and convert it into an interactive cell powered by Pyodide. In this guide, we’ll walk through the steps!\n\n\nFor example, let’s take the following Python cell:\n```{python}\nx = [1, 2]\nprint(x)\n```\n\n\n\nNext, in our document header, we need to specify both the panelize and pyodide filters under the filters key, e.g. \n---\ntitle: \"My title\"\nformat: html\nfilters:\n- panelize\n- pyodide\n---\n\n\n\n\n\n\nImportant\n\n\n\nThe order matters! Please make sure panelize comes before pyodide. Otherwise, the pyodide filter will not see the code cell.\n\n\nYou will also need to have the {quarto-pyodide} extension installed by typing in Terminal:\nquarto add coatless-quarto/pyodide\n\n\n\nNext, we use a special class called .to-pyodide inside of a Div denoted by ::: around a usual R code cell, e.g. \n:::{.to-pyodide}\n```{python}\nx = [1, 2]\nprint(x)\n```\n:::\nThis allows us to ensure the computational order is maintained when translating from R to a {quarto-webr} code cell.\n\n\n\nAs a result, we now have access to two tabs: Result and Interactive.\n\nResultInteractive\n\n\nx = [1, 2]\nprint(x)\n\n[1, 2]\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\nWe can also use the same approach for plotting graphs, e.g.\n\nResultInteractive\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\ny = [1, 4, 9, 16, 25]\n\nplt.plot(x, y)\nplt.show()\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nWe can also use the same approach for multiline code cells, e.g.\n\nResultInteractive\n\n\nx = list(range(1, 11))\nx\n\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\ny = [i**2 for i in x]\ny\n\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\ny = [1, 4, 9, 16, 25]\n\nplt.plot(x, y)\nplt.show()\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "objectID": "qpanelize-install.html#list-the-filters",
+    "href": "qpanelize-install.html#list-the-filters",
+    "title": "Install the Extension",
+    "section": "List the filters",
+    "text": "List the filters\nName the filters in the header of your document, with panelize first:\n---\ntitle: My document\nfilters:\n  - panelize\n  - webr      # for R\n  - pyodide   # for Python\n---\n\n\n\n\n\n\nImportantKeep panelize first\n\n\n\nThe other filters turn cells into editors, and panelize writes those cells. If the order is wrong or a filter is missing, a warning in the terminal tells you what to change.",
     "crumbs": [
-      "Panelize Demos",
-      "Python to Pyodide"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#code-cell",
-    "href": "qpanelize-pyodide.html#code-cell",
-    "title": "Python to Interactive Python",
-    "section": "",
-    "text": "For example, let’s take the following Python cell:\n```{python}\nx = [1, 2]\nprint(x)\n```",
-    "crumbs": [
-      "Panelize Demos",
-      "Python to Pyodide"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#document-header-modification",
-    "href": "qpanelize-pyodide.html#document-header-modification",
-    "title": "Python to Interactive Python",
-    "section": "",
-    "text": "Next, in our document header, we need to specify both the panelize and pyodide filters under the filters key, e.g. \n---\ntitle: \"My title\"\nformat: html\nfilters:\n- panelize\n- pyodide\n---\n\n\n\n\n\n\nImportant\n\n\n\nThe order matters! Please make sure panelize comes before pyodide. Otherwise, the pyodide filter will not see the code cell.\n\n\nYou will also need to have the {quarto-pyodide} extension installed by typing in Terminal:\nquarto add coatless-quarto/pyodide",
-    "crumbs": [
-      "Panelize Demos",
-      "Python to Pyodide"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#wraping-the-code-cell",
-    "href": "qpanelize-pyodide.html#wraping-the-code-cell",
-    "title": "Python to Interactive Python",
-    "section": "",
-    "text": "Next, we use a special class called .to-pyodide inside of a Div denoted by ::: around a usual R code cell, e.g. \n:::{.to-pyodide}\n```{python}\nx = [1, 2]\nprint(x)\n```\n:::\nThis allows us to ensure the computational order is maintained when translating from R to a {quarto-webr} code cell.",
-    "crumbs": [
-      "Panelize Demos",
-      "Python to Pyodide"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#result",
-    "href": "qpanelize-pyodide.html#result",
-    "title": "Python to Interactive Python",
-    "section": "",
-    "text": "As a result, we now have access to two tabs: Result and Interactive.\n\nResultInteractive\n\n\nx = [1, 2]\nprint(x)\n\n[1, 2]\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\nWe can also use the same approach for plotting graphs, e.g.\n\nResultInteractive\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\ny = [1, 4, 9, 16, 25]\n\nplt.plot(x, y)\nplt.show()\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nWe can also use the same approach for multiline code cells, e.g.\n\nResultInteractive\n\n\nx = list(range(1, 11))\nx\n\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\ny = [i**2 for i in x]\ny\n\n[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\ny = [1, 4, 9, 16, 25]\n\nplt.plot(x, y)\nplt.show()\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Panelize Demos",
-      "Python to Pyodide"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html",
-    "href": "qpanelize-webr.html",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "We can use {quarto-panelize} to take a usual R code cell and convert it into an interactive cell powered by webR. In this guide, we’ll walk through the steps!\n\n\nFor example, let’s take the following R cell:\n```{r}\n1 + 1\n```\n\n\n\nNext, in our document header, we need to specify both the panelize and webr filters under the filters key, e.g. \n---\ntitle: \"My title\"\nformat: html\nfilters:\n- panelize\n- webr\n---\n\n\n\n\n\n\nImportant\n\n\n\nThe order matters! Please make sure panelize comes before webr. Otherwise, the webr filter will not see the code cell.\n\n\nYou will also need to have the {quarto-webr} extension installed by typing in Terminal:\nquarto add coatless/quarto-webr\n\n\n\nNext, we use a special class called .to-webr inside of a Div denoted by ::: around a usual R code cell, e.g. \n:::{.to-webr}\n```{r}\n1 + 1\n```\n:::\nThis allows us to ensure the computational order is maintained when translating from R to a {quarto-webr} code cell.\n\n\n\nAs a result, we now have access to two tabs: Result and Interactive.\n\nResultInteractive\n\n\n1 + 1\n\n[1] 2\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nThe Result tab shows the output of the code cell, while the Interactive tab allows us to interact with the code cell.\n\n\nWe can also use the same approach for plotting graphs, e.g.\n\nResultInteractive\n\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nWe can also use the same approach for multiline code cells, e.g.\n\nResultInteractive\n\n\nx &lt;- 1:10\nx\n\n [1]  1  2  3  4  5  6  7  8  9 10\n\ny &lt;- x^2\ny\n\n [1]   1   4   9  16  25  36  49  64  81 100\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\n\nYou may wish to allow the interactive cells to be automatically run when the document opens by specifying in the document header:\n---\ntitle: \"My title\"\nformat: html\nwebr:\n  cell-options:\n    autorun: true\nfilters:\n- panelize\n- webr\n---",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#code-cell",
-    "href": "qpanelize-webr.html#code-cell",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "For example, let’s take the following R cell:\n```{r}\n1 + 1\n```",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#document-header-modification",
-    "href": "qpanelize-webr.html#document-header-modification",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "Next, in our document header, we need to specify both the panelize and webr filters under the filters key, e.g. \n---\ntitle: \"My title\"\nformat: html\nfilters:\n- panelize\n- webr\n---\n\n\n\n\n\n\nImportant\n\n\n\nThe order matters! Please make sure panelize comes before webr. Otherwise, the webr filter will not see the code cell.\n\n\nYou will also need to have the {quarto-webr} extension installed by typing in Terminal:\nquarto add coatless/quarto-webr",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#wraping-the-code-cell",
-    "href": "qpanelize-webr.html#wraping-the-code-cell",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "Next, we use a special class called .to-webr inside of a Div denoted by ::: around a usual R code cell, e.g. \n:::{.to-webr}\n```{r}\n1 + 1\n```\n:::\nThis allows us to ensure the computational order is maintained when translating from R to a {quarto-webr} code cell.",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#result",
-    "href": "qpanelize-webr.html#result",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "As a result, we now have access to two tabs: Result and Interactive.\n\nResultInteractive\n\n\n1 + 1\n\n[1] 2\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nThe Result tab shows the output of the code cell, while the Interactive tab allows us to interact with the code cell.\n\n\nWe can also use the same approach for plotting graphs, e.g.\n\nResultInteractive\n\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\n\n\n\nWe can also use the same approach for multiline code cells, e.g.\n\nResultInteractive\n\n\nx &lt;- 1:10\nx\n\n [1]  1  2  3  4  5  6  7  8  9 10\n\ny &lt;- x^2\ny\n\n [1]   1   4   9  16  25  36  49  64  81 100\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#autorun-code",
-    "href": "qpanelize-webr.html#autorun-code",
-    "title": "R to Interactive R",
-    "section": "",
-    "text": "You may wish to allow the interactive cells to be automatically run when the document opens by specifying in the document header:\n---\ntitle: \"My title\"\nformat: html\nwebr:\n  cell-options:\n    autorun: true\nfilters:\n- panelize\n- webr\n---",
-    "crumbs": [
-      "Panelize Demos",
-      "R to webR"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Home",
-    "section": "",
-    "text": "The panelize extension allows you to tabbify existing code cells. The supported options include:\n\n\n\n\n\n\n\nClass\nDescription\n\n\n\n\n.to-source\nConvert a code cell to show rendered output and its source.\n\n\n.to-pyodide\nConvert code cell from static Python code to interactive Python code using Pyodide.\n\n\n.to-webr\nConvert code cell from static R code to interactive R code using webR.\n\n\n\nYou can wrap existing code cells using a Div and specify the class. For example, with Python we would have:\n:::{.to-source}\n```{python}\n#| echo: fenced\n#| eval: true\nx = [1, 2]\nprint(x)\n```\n:::\nThis will generate output equivalent to:\n:::{.panel-tabset}\n### Results\n```{python}\n#| echo: fenced\n#| eval: true\nx = [1, 2]\nprint(x)\n```\n### Source\n```{{python}}\n#| eval: true\nx = [1, 2]\nprint(x)\n```\n:::",
-    "crumbs": [
-      "Home"
+      "Install"
     ]
   },
   {
@@ -166,7 +64,7 @@
     "href": "qpanelize-release-notes.html",
     "title": "Release Notes",
     "section": "",
-    "text": "panelize now requires Quarto 1.11 or later.",
+    "text": "panelize now requires Quarto 1.11 or later.\nThe Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.\n\n\n\n\n\nA block can hold several cells, with text around them. All of it shows in both tabs.\nInteractive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as ::: {.to-webr autorun=true}.\nChoose which tabs show and in what order with tabs, name them with titles, and let them switch together with group. Set these under panelize in the document, or on a block.\nA warning says which filter to add, or to move after panelize, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.\nIn formats where code can’t run, such as PDF and Markdown, .to-webr and .to-pyodide show the cells and their results without tabs.\n\n\n\n\n\nWarnings, messages and errors of a cell no longer go missing from the Result tab.\nCode that contains #| no longer loses that line.\n\n\n\n\n\nEvery page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.\nChoose Tabs and Options is new. It covers slides, dashboards and PDF too.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -177,7 +75,40 @@
     "href": "qpanelize-release-notes.html#breaking-changes",
     "title": "Release Notes",
     "section": "",
-    "text": "panelize now requires Quarto 1.11 or later.",
+    "text": "panelize now requires Quarto 1.11 or later.\nThe Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#features",
+    "href": "qpanelize-release-notes.html#features",
+    "title": "Release Notes",
+    "section": "",
+    "text": "A block can hold several cells, with text around them. All of it shows in both tabs.\nInteractive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as ::: {.to-webr autorun=true}.\nChoose which tabs show and in what order with tabs, name them with titles, and let them switch together with group. Set these under panelize in the document, or on a block.\nA warning says which filter to add, or to move after panelize, when the Interactive tab would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.\nIn formats where code can’t run, such as PDF and Markdown, .to-webr and .to-pyodide show the cells and their results without tabs.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#bug-fixes",
+    "href": "qpanelize-release-notes.html#bug-fixes",
+    "title": "Release Notes",
+    "section": "",
+    "text": "Warnings, messages and errors of a cell no longer go missing from the Result tab.\nCode that contains #| no longer loses that line.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#documentation",
+    "href": "qpanelize-release-notes.html#documentation",
+    "title": "Release Notes",
+    "section": "",
+    "text": "Every page now says what to do, with drawings of how a block becomes tabs and how to set the tabs up.\nChoose Tabs and Options is new. It covers slides, dashboards and PDF too.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -206,8 +137,8 @@
     ]
   },
   {
-    "objectID": "qpanelize-release-notes.html#documentation",
-    "href": "qpanelize-release-notes.html#documentation",
+    "objectID": "qpanelize-release-notes.html#documentation-1",
+    "href": "qpanelize-release-notes.html#documentation-1",
     "title": "Release Notes",
     "section": "Documentation",
     "text": "Documentation\n\nAdded examples for displaying graphs and multiline code cells in the panelize extension.",
@@ -225,6 +156,215 @@
     "crumbs": [
       "Extra",
       "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html",
+    "href": "qpanelize-webr.html",
+    "title": "Let Readers Run Your R Code",
+    "section": "",
+    "text": "Wrap an {r} cell in a .to-webr block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to webR.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#wrap-a-cell",
+    "href": "qpanelize-webr.html#wrap-a-cell",
+    "title": "Let Readers Run Your R Code",
+    "section": "Wrap a cell",
+    "text": "Wrap a cell\n::: {.to-webr}\n```{r}\nspeeds &lt;- cars$speed\nmean(speeds)\n```\n:::\n\nResultInteractive\n\n\n\nspeeds &lt;- cars$speed\nmean(speeds)\n\n[1] 15.4\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#add-a-plot",
+    "href": "qpanelize-webr.html#add-a-plot",
+    "title": "Let Readers Run Your R Code",
+    "section": "Add a plot",
+    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell, so both tabs look alike:\n::: {.to-webr}\n```{r}\n#| label: fig-cars\n#| fig-cap: Faster cars need more room to stop.\n#| fig-alt: Points that rise from left to right.\n#| fig-width: 5\n#| fig-height: 3\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n```\n:::\n\nResultInteractive\n\n\n\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n\n\n\n\n\n\n\nFigure 1: Faster cars need more room to stop.\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#tell-a-story-with-several-cells",
+    "href": "qpanelize-webr.html#tell-a-story-with-several-cells",
+    "title": "Let Readers Run Your R Code",
+    "section": "Tell a story with several cells",
+    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. Both tabs show all of it:\n\nResultInteractive\n\n\nStart with ten numbers.\n\nx &lt;- 1:10\nx\n\n [1]  1  2  3  4  5  6  7  8  9 10\n\n\nSquare them, and look at the largest.\n\ny &lt;- x^2\nmax(y)\n\n[1] 100\n\n\n\n\nStart with ten numbers.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nSquare them, and look at the largest.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#run-a-cell-when-the-page-opens",
+    "href": "qpanelize-webr.html#run-a-cell-when-the-page-opens",
+    "title": "Let Readers Run Your R Code",
+    "section": "Run a cell when the page opens",
+    "text": "Run a cell when the page opens\nAdd autorun to the block. Options on a block go to its interactive cells only:\n::: {.to-webr autorun=true}\n```{r}\nsummary(cars)\n```\n:::\n\nResultInteractive\n\n\n\nsummary(cars)\n\n     speed           dist       \n Min.   : 4.0   Min.   :  2.00  \n 1st Qu.:12.0   1st Qu.: 26.00  \n Median :15.0   Median : 36.00  \n Mean   :15.4   Mean   : 42.98  \n 3rd Qu.:19.0   3rd Qu.: 56.00  \n Max.   :25.0   Max.   :120.00  \n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nFind more under Choose Tabs and Options, and every option for a cell in the documentation of quarto-webr.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html",
+    "href": "qpanelize-cell.html",
+    "title": "Show the Source of a Cell",
+    "section": "",
+    "text": "Wrap a cell in a .to-source block to show its results in one tab and how you wrote it in another.",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#show-the-options-too",
+    "href": "qpanelize-cell.html#show-the-options-too",
+    "title": "Show the Source of a Cell",
+    "section": "Show the options too",
+    "text": "Show the options too\nAdd echo: fenced to the cell. The Source tab then has its options, except for echo itself:\n::: {.to-source}\n```{r}\n#| echo: fenced\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```\n:::\n\nResultSource\n\n\n\n1 + 1\n\nplot(1:10)\n\n[1] 2\n\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#show-only-the-code",
+    "href": "qpanelize-cell.html#show-only-the-code",
+    "title": "Show the Source of a Cell",
+    "section": "Show only the code",
+    "text": "Show only the code\nWithout echo: fenced, the Source tab has the code without options, and results in the Result tab follow the line they belong to:\n\nResultSource\n\n\n\n1 + 1\n\n[1] 2\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n1 + 1\nplot(1:10)\n```",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#keep-the-code-out-of-the-results",
+    "href": "qpanelize-cell.html#keep-the-code-out-of-the-results",
+    "title": "Show the Source of a Cell",
+    "section": "Keep the code out of the results",
+    "text": "Keep the code out of the results\nHide the code with echo: false, and add keep-hidden: true to the header so that panelize can still use it. The Result tab then has only the results:\n---\nexecute:\n  echo: false\nkeep-hidden: true\nfilters:\n  - panelize\n---",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html",
+    "href": "qpanelize-options.html",
+    "title": "Choose Tabs and Options",
+    "section": "",
+    "text": "Set up the tabs once in the header of your document. The blocks on this page use the settings in the drawing.",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html#set-up-all-blocks",
+    "href": "qpanelize-options.html#set-up-all-blocks",
+    "title": "Choose Tabs and Options",
+    "section": "Set up all blocks",
+    "text": "Set up all blocks\nWrite these under panelize in the header:\n\n\n\n\n\n\n\n\nOption\nDefault\nUse it to\n\n\n\n\ntabs\n[result, interactive]\nPick the tabs of .to-webr and .to-pyodide blocks and their order: result, interactive, source.\n\n\ntitles\nResult, Interactive, Source\nName the tabs.\n\n\ngroup\nnone\nSwitch tabs together in all blocks. The browser remembers the choice on every page with that group.",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html#set-up-one-block",
+    "href": "qpanelize-options.html#set-up-one-block",
+    "title": "Choose Tabs and Options",
+    "section": "Set up one block",
+    "text": "Set up one block\nWrite the same on a block, where it wins over the header. Titles there are title-result, title-interactive and title-source:\n::: {.to-webr tabs=\"result, source\" title-result=\"Answer\"}\n```{r}\nmax(cars$speed)\n```\n:::\n\nAnswerSource\n\n\n\nmax(cars$speed)\n\n[1] 25\n\n\n\n\n\n```{r}\nmax(cars$speed)\n```\n\n\n\n\nWith a single tab, such as tabs=\"interactive\", the block shows its content without tabs.",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html#give-options-to-the-interactive-cells",
+    "href": "qpanelize-options.html#give-options-to-the-interactive-cells",
+    "title": "Choose Tabs and Options",
+    "section": "Give options to the interactive cells",
+    "text": "Give options to the interactive cells\nInteractive cells take over what panelize can see of your cell:\n\nits label, caption, alt text and figure size,\nthe options for quarto-webr and quarto-pyodide that Quarto doesn’t use itself, such as autorun, envir or exercise,\nall of its options, if you add echo: fenced to the cell.\n\nTo set options for the interactive cells only, write them on the block:\n::: {.to-webr autorun=true read-only=true}\n```{r}\nrange(cars$speed)\n```\n:::\n\nTry itExpected output\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\n\n\n\nrange(cars$speed)\n\n[1]  4 25",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html#use-blocks-on-slides-and-dashboards",
+    "href": "qpanelize-options.html#use-blocks-on-slides-and-dashboards",
+    "title": "Choose Tabs and Options",
+    "section": "Use blocks on slides and dashboards",
+    "text": "Use blocks on slides and dashboards\nSlides and dashboards hide code by default, and panelize can’t use code that Quarto hides. Pick one of these for the header:\n\necho: true under execute shows the code in the Result tab as well.\nkeep-hidden: true shows only results in the Result tab, and the code in the other tabs.\n\n---\nformat: revealjs\nkeep-hidden: true\nfilters:\n  - panelize\n  - webr\n---",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-options.html#render-to-pdf-or-markdown",
+    "href": "qpanelize-options.html#render-to-pdf-or-markdown",
+    "title": "Choose Tabs and Options",
+    "section": "Render to PDF or Markdown",
+    "text": "Render to PDF or Markdown\nCode can’t run there, so .to-webr and .to-pyodide blocks show your cells and their results without tabs. You can keep one document for the website and the handout.",
+    "crumbs": [
+      "Using panelize",
+      "Choose tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html",
+    "href": "qpanelize-pyodide.html",
+    "title": "Let Readers Run Your Python Code",
+    "section": "",
+    "text": "Wrap a {python} cell in a .to-pyodide block. Quarto runs it when you render, and readers can change it and run it again in their browser, thanks to Pyodide.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#wrap-a-cell",
+    "href": "qpanelize-pyodide.html#wrap-a-cell",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Wrap a cell",
+    "text": "Wrap a cell\n::: {.to-pyodide}\n```{python}\nx = [1, 2]\nprint(x)\n```\n:::\n\nResultInteractive\n\n\n\nx = [1, 2]\nprint(x)\n\n[1, 2]\n\n\n\n\nx = [1, 2]\nprint(x)\nTo run the code on this page, open it in a browser with JavaScript.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#add-a-plot",
+    "href": "qpanelize-pyodide.html#add-a-plot",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Add a plot",
+    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell. Packages such as matplotlib load by themselves when a cell imports them:\n\nResultInteractive\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()\n\n\n\n\nThe squares of one to five.\n\n\n\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
+    "href": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Tell a story with several cells",
+    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. Both tabs show all of it:\n\nResultInteractive\n\n\nStart with ten numbers.\n\nx = list(range(1, 11))\nprint(x)\n\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\n\nSquare them, and look at the largest.\n\ny = [i**2 for i in x]\nprint(max(y))\n\n100\n\n\n\n\nStart with ten numbers.\nx = list(range(1, 11))\nprint(x)\nSquare them, and look at the largest.\ny = [i**2 for i in x]\nprint(max(y))\n\n\n\nFind more under Choose Tabs and Options, and every option for a cell in the documentation of quarto-pyodide.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
     ]
   }
 ]
