@@ -1,6 +1,6 @@
 ---
 title: "Home"
-format: 
+format:
   html:
     toc: false
 engine: knitr
@@ -8,43 +8,46 @@ filters:
 - panelize
 ---
 
-The `panelize` extension allows you to tabbify existing code cells. The supported options include:
+`panelize` puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.
 
-| Class         | Description                                                                         |
-|---------------|-------------------------------------------------------------------------------------|
-| `.to-source`  | Convert a code cell to show rendered output and its source.                         |
-| `.to-pyodide` | Convert code cell from static Python code to interactive Python code using Pyodide. |
-| `.to-webr`    | Convert code cell from static R code to interactive R code using webR.              |
+{{< include drawings/block.svg >}}
 
-You can wrap existing code cells using a `Div` and specify the class. For example, with Python we would have:
+## Pick a block
 
-```` md
-:::{.to-source}
-```{{python}}
-#| echo: fenced
-#| eval: true
-x = [1, 2]
-print(x)
-```
-:::
-````
+| Block                                  | Tabs                   | Use it to                                                                            |
+|----------------------------------------|------------------------|--------------------------------------------------------------------------------------|
+| [`.to-webr`](qpanelize-webr.qmd)       | Result and Interactive | Let readers run your R code, with [quarto-webr](https://quarto-webr.thecoatlessprofessor.com). |
+| [`.to-pyodide`](qpanelize-pyodide.qmd) | Result and Interactive | Let readers run your Python code, with [quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/). |
+| [`.to-source`](qpanelize-cell.qmd)     | Result and Source      | Show how you wrote a cell, with its options.                                         |
 
-This will generate output equivalent to: 
+A block can hold several cells and text. [Choose the tabs](qpanelize-options.qmd) for the whole document or for one block.
+
+## See it work
+
+This block
 
 ````md
-:::{.panel-tabset}
-### Results
-```{{python}}
+::: {.to-source}
+```{{r}}
 #| echo: fenced
-#| eval: true
-x = [1, 2]
-print(x)
-```
-### Source
-```{{{python}}}
-#| eval: true
-x = [1, 2]
-print(x)
+#| fig-width: 5
+#| fig-height: 3
+par(mar = c(4, 4, 1, 1))
+plot(cars, pch = 19, col = "steelblue")
 ```
 :::
 ````
+
+becomes these tabs:
+
+::: {.to-source}
+```{r}
+#| echo: fenced
+#| fig-width: 5
+#| fig-height: 3
+par(mar = c(4, 4, 1, 1))
+plot(cars, pch = 19, col = "steelblue")
+```
+:::
+
+[Install panelize](qpanelize-install.qmd) to try it in your own document.

@@ -24,14 +24,16 @@ website:
         file: index.qmd
       - text: "Install"
         file: qpanelize-install.qmd
-      - section: "Panelize Demos"
+      - section: "Using panelize"
         contents:
-        - text: "Code Cells"
-          href: qpanelize-cell.qmd
-        - text: "Python to Pyodide"
-          href: qpanelize-pyodide.qmd
-        - text: "R to webR"
+        - text: "Run R code"
           href: qpanelize-webr.qmd
+        - text: "Run Python code"
+          href: qpanelize-pyodide.qmd
+        - text: "Show the source"
+          href: qpanelize-cell.qmd
+        - text: "Choose tabs and options"
+          href: qpanelize-options.qmd
       - section: "Support"
         contents:
         - text: "Submit an issue"

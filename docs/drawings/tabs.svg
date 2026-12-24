@@ -1,0 +1,61 @@
+<svg id="drawing-tabs" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 300" role="img" aria-label="Setting up the tabs. In the header of the document, tabs lists them in order, titles names them, and blocks in the same group switch together. On the page, two blocks open on Try it, followed by Expected output.">
+  <style>
+    #drawing-tabs { --text: var(--qwebr-text, #212529); --muted: var(--qwebr-muted, #6c757d); --border: var(--qwebr-border, #dee2e6); --toolbar-bg: var(--qwebr-header-bg, #f6f7f8); --button-bg: var(--qwebr-button-bg, #ffffff); --button-border: var(--qwebr-button-border, #c9ced4); --focus: var(--qwebr-focus, #0d6efd); --logo: var(--qwebr-logo, #276dc3); }
+    .quarto-dark #drawing-tabs { --text: var(--qwebr-text, #e9ecef); --muted: var(--qwebr-muted, #adb5bd); --border: var(--qwebr-border, #3d4247); --toolbar-bg: var(--qwebr-header-bg, #2b2f33); --button-bg: var(--qwebr-button-bg, #363b40); --button-border: var(--qwebr-button-border, #545b62); --focus: var(--qwebr-focus, #6ea8fe); --logo: var(--qwebr-logo, #6ea3dc); }
+    #drawing-tabs { display:block; width:100%; min-width:31rem; height:auto; margin:1rem 0; font-family:var(--bs-body-font-family,system-ui,sans-serif); font-size:13.5px }
+    #drawing-tabs text { fill:var(--text); white-space:pre }
+    #drawing-tabs .muted { fill:var(--muted) }
+    #drawing-tabs .mono { font-family:var(--bs-font-monospace,ui-monospace,Menlo,Consolas,monospace); font-size:13px }
+    #drawing-tabs .head2 { font-weight:600 }
+    #drawing-tabs .frame { fill:none; stroke:var(--border) }
+    #drawing-tabs .bar { fill:var(--toolbar-bg) }
+    #drawing-tabs .link { fill:var(--focus) }
+    #drawing-tabs .button { fill:var(--button-bg); stroke:var(--button-border) }
+    #drawing-tabs .icon { fill:var(--text) }
+    #drawing-tabs .icon.muted { fill:var(--muted) }
+    #drawing-tabs .note text { fill:var(--logo) }
+    #drawing-tabs .key { font-weight:600 }
+    #drawing-tabs .lead { fill:none; stroke:var(--logo); stroke-width:1.25 }
+    #drawing-tabs .dot { fill:var(--logo) }
+    #drawing-tabs .ring { fill:var(--logo); fill-opacity:.1; stroke:var(--logo); stroke-width:1.5; opacity:0; transition:opacity .15s }
+    #drawing-tabs .note { transition:opacity .15s }
+    #drawing-tabs .note:hover .ring { opacity:1 }
+    #drawing-tabs:has(.note:hover) .note:not(:hover) { opacity:.25 }
+  </style>
+  <text x="0" y="14" class="head2">In the header of your document</text>
+  <text x="470" y="14" class="head2">On the page</text>
+  <rect x="0.5" y="28.5" width="262" height="172" rx="8" class="frame"/>
+  <text x="14" y="53" class="mono">panelize:</text>
+  <text x="14" y="79" class="mono">&#160;&#160;tabs: [interactive, result]</text>
+  <text x="14" y="105" class="mono">&#160;&#160;titles:</text>
+  <text x="14" y="131" class="mono">&#160;&#160;&#160;&#160;interactive: Try it</text>
+  <text x="14" y="157" class="mono">&#160;&#160;&#160;&#160;result: Expected output</text>
+  <text x="14" y="183" class="mono">&#160;&#160;group: practice</text>
+  <path d="M470.5 58.5V34.5a6 6 0 0 1 6-6H536.1a6 6 0 0 1 6 6V58.5H759.5V149.5H470.5V58.5z" class="frame"/>
+  <text x="506.3" y="47.5" text-anchor="middle">Try it</text>
+  <text x="610.9" y="47.5" class="link" text-anchor="middle">Expected output</text>
+  <path d="M482.5 108V76.5a6 6 0 0 1 6-6H741.5a6 6 0 0 1 6 6V108z" class="bar"/>
+  <rect x="482.5" y="70.5" width="265" height="67" rx="6" class="frame"/>
+  <path d="M482 108.5L748 108.5" class="frame"/>
+  <rect x="488" y="75" width="64" height="28" rx="4" class="button"/>
+  <g transform="translate(496 81) scale(1.0)" class="icon"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></g>
+  <text x="516" y="93.8">Run</text>
+  <g transform="translate(724 82) scale(0.875)" class="icon muted"><path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/></g>
+  <text x="500" y="128" class="mono muted" text-anchor="end">1</text>
+  <text x="514" y="128" class="mono">mean(speed)</text>
+  <path d="M470.5 196.5V172.5a6 6 0 0 1 6-6H536.1a6 6 0 0 1 6 6V196.5H759.5V287.5H470.5V196.5z" class="frame"/>
+  <text x="506.3" y="185.5" text-anchor="middle">Try it</text>
+  <text x="610.9" y="185.5" class="link" text-anchor="middle">Expected output</text>
+  <path d="M482.5 246V214.5a6 6 0 0 1 6-6H741.5a6 6 0 0 1 6 6V246z" class="bar"/>
+  <rect x="482.5" y="208.5" width="265" height="67" rx="6" class="frame"/>
+  <path d="M482 246.5L748 246.5" class="frame"/>
+  <rect x="488" y="213" width="64" height="28" rx="4" class="button"/>
+  <g transform="translate(496 219) scale(1.0)" class="icon"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></g>
+  <text x="516" y="231.8">Run</text>
+  <g transform="translate(724 220) scale(0.875)" class="icon muted"><path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/></g>
+  <text x="500" y="266" class="mono muted" text-anchor="end">1</text>
+  <text x="514" y="266" class="mono">median(speed)</text>
+  <g class="note"><rect x="40" y="115" width="216" height="49" rx="4" class="ring"/><rect x="468" y="164" width="214" height="34" rx="6" class="ring"/><path d="M264 134C367 134 367 181 470 181" class="lead"/><circle cx="470" cy="181" r="2.5" class="dot"/><text x="284" y="124"><tspan class="key">Name them</tspan></text></g>
+  <g class="note"><rect x="24" y="63" width="232" height="23" rx="4" class="ring"/><rect x="468" y="26" width="214" height="34" rx="6" class="ring"/><path d="M264 75C367 75 367 44 470 44" class="lead"/><circle cx="470" cy="44" r="2.5" class="dot"/><text x="284" y="46"><tspan class="key">Order the tabs</tspan></text></g>
+  <g class="note"><rect x="24" y="167" width="232" height="23" rx="4" class="ring"/><rect x="471" y="28" width="70" height="30" rx="6" class="ring"/><rect x="471" y="166" width="70" height="30" rx="6" class="ring"/><path d="M40 191L40 232" class="lead"/><circle cx="40" cy="191" r="2.5" class="dot"/><text x="36" y="248"><tspan class="key">Switch tabs together</tspan> in all blocks of a group</text></g>
+</svg>

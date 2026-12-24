@@ -1,61 +1,42 @@
 ---
 title: "Install the Extension"
 format: html
-filters:
-- panelize
+engine: markdown
 ---
 
-To install the `quarto-panelize` extension, follow these steps:
-
-1. Enter a Quarto project.
-
-2. Open your terminal inside the Quarto project.
-
-3. Run the following command:
+Open a terminal in the folder of your document or project and run:
 
 ```bash
 quarto add coatless-quarto/panelize
 ```
 
-This command will download and install the extension under the `_extensions` subdirectory of your Quarto project. If you are using version control, ensure that you include this directory in your repository.
+This puts the extension in the `_extensions` folder. If you use version control, commit that folder too.
 
-## Interactivity
+## Add the extension that runs the code
 
-If you wish to use the interactive feature, please make sure to install the following Quarto extensions:
+`.to-source` needs nothing else. For cells that readers can run, install the extension for your language as well:
 
-### Python 
-
-For interactivity with Python, please type into Terminal:
-
-```sh
-quarto add coatless-quarto/pyodide
+```bash
+quarto add coatless/quarto-webr       # for R
+quarto add coatless-quarto/pyodide    # for Python
 ```
 
-Please make sure that `panelize` is placed before `pyodide` in the document header `filters` statement, e.g. 
+## List the filters
 
-```yml
+Name the filters in the header of your document, with `panelize` first:
+
+```yaml
 ---
+title: My document
 filters:
-- panelize
-- pyodide
+  - panelize
+  - webr      # for R
+  - pyodide   # for Python
 ---
 ```
 
-### R 
+::: {.callout-important}
+## Keep `panelize` first
 
-For interactivity with R, please type into Terminal:
-
-```sh
-quarto add coatless/quarto-webr
-```
-
-Please make sure that `panelize` is placed before `webr` in the document header `filters` statement, e.g. 
-
-```yml
----
-filters:
-- panelize
-- webr
----
-```
-
+The other filters turn cells into editors, and `panelize` writes those cells. If the order is wrong or a filter is missing, a warning in the terminal tells you what to change.
+:::

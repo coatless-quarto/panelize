@@ -1,0 +1,105 @@
+---
+title: "Choose Tabs and Options"
+format: html
+engine: knitr
+panelize:
+  tabs: [interactive, result]
+  titles:
+    interactive: Try it
+    result: Expected output
+  group: practice
+filters:
+- panelize
+- webr
+---
+
+Set up the tabs once in the header of your document. The blocks on this page use the settings in the drawing.
+
+{{< include drawings/tabs.svg >}}
+
+::: {.to-webr}
+```{r}
+mean(cars$speed)
+```
+:::
+
+::: {.to-webr}
+```{r}
+median(cars$speed)
+```
+:::
+
+## Set up all blocks
+
+Write these under `panelize` in the header:
+
+| Option   | Default                 | Use it to                                                                                         |
+|----------|-------------------------|---------------------------------------------------------------------------------------------------|
+| `tabs`   | `[result, interactive]` | Pick the tabs of `.to-webr` and `.to-pyodide` blocks and their order: `result`, `interactive`, `source`. |
+| `titles` | Result, Interactive, Source | Name the tabs.                                                                                |
+| `group`  | none                    | Switch tabs together in all blocks. The browser remembers the choice on every page with that group. |
+
+## Set up one block
+
+Write the same on a block, where it wins over the header. Titles there are `title-result`, `title-interactive` and `title-source`:
+
+````md
+::: {.to-webr tabs="result, source" title-result="Answer"}
+```{{r}}
+max(cars$speed)
+```
+:::
+````
+
+::: {.to-webr tabs="result, source" title-result="Answer"}
+```{r}
+max(cars$speed)
+```
+:::
+
+With a single tab, such as `tabs="interactive"`, the block shows its content without tabs.
+
+## Give options to the interactive cells
+
+Interactive cells take over what `panelize` can see of your cell:
+
+- its label, caption, alt text and figure size,
+- the options for [quarto-webr](https://quarto-webr.thecoatlessprofessor.com/qwebr-cell-options.html) and [quarto-pyodide](https://quarto.thecoatlessprofessor.com/pyodide/qpyodide-cell-options.html) that Quarto doesn't use itself, such as `autorun`, `envir` or `exercise`,
+- all of its options, if you add `echo: fenced` to the cell.
+
+To set options for the interactive cells only, write them on the block:
+
+````md
+::: {.to-webr autorun=true read-only=true}
+```{{r}}
+range(cars$speed)
+```
+:::
+````
+
+::: {.to-webr autorun=true read-only=true}
+```{r}
+range(cars$speed)
+```
+:::
+
+## Use blocks on slides and dashboards
+
+Slides and dashboards hide code by default, and `panelize` can't use code that Quarto hides. Pick one of these for the header:
+
+- `echo: true` under `execute` shows the code in the Result tab as well.
+- `keep-hidden: true` shows only results in the Result tab, and the code in the other tabs.
+
+```yaml
+---
+format: revealjs
+keep-hidden: true
+filters:
+  - panelize
+  - webr
+---
+```
+
+## Render to PDF or Markdown
+
+Code can't run there, so `.to-webr` and `.to-pyodide` blocks show your cells and their results without tabs. You can keep one document for the website and the handout.

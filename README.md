@@ -1,121 +1,52 @@
 # panelize: Tabset Code Cells in Quarto <picture><source media="(prefers-color-scheme: dark)" srcset="docs/panelize-animated-logo-dark.svg"><img src="docs/panelize-animated-logo.svg" align ="right" alt="" width ="150"/></picture>
 
-The `quarto-panelize` extension allows you to tabbify existing code cells to show their source or add interactivity.
+`panelize` puts the results of your code cells next to a second tab: the same code in a cell that readers can run, or its source. Your cells stay as they are. You only wrap them in a block.
 
-## Installation
+## Install
 
-To install the `quarto-panelize` extension, follow these steps:
-
-1. Enter a Quarto project.
-
-2. Open your terminal inside the Quarto project.
-
-3. Run the following command:
+Open a terminal in the folder of your document or project and run:
 
 ```bash
 quarto add coatless-quarto/panelize
 ```
 
-If you wish to make your code interactive, please install the following Quarto extensions:
+For cells that readers can run, install the extension for your language too:
 
-```sh
-# For Python
-quarto add coatless-quarto/pyodide
-
-# For R
-quarto add coatless/quarto-webr
+```bash
+quarto add coatless/quarto-webr       # for R
+quarto add coatless-quarto/pyodide    # for Python
 ```
 
-These commands will download and install the extension as well as any dependencies under the `_extensions` subdirectory of your Quarto project. If you are using version control, ensure that you include this directory in your repository.
+This puts the extensions in the `_extensions` folder. If you use version control, commit that folder too.
 
-## Usage
+## Use
 
-For each document, place the `panelize` filter in the document's header:
+Name the filters in the header of your document, with `panelize` first:
 
-```yml
+```yaml
 filters:
   - panelize
+  - webr      # for R
+  - pyodide   # for Python
 ```
 
-Then, wrap existing R or Python code cells using a `Div` and specify the a panelize class. 
-Supported options include:
-
-| Class         | Description                                                                         |
-|---------------|-------------------------------------------------------------------------------------|
-| `.to-source`  | Convert a code cell to show rendered output and its source.                         |
-| `.to-pyodide` | Convert code cell from static Python code to interactive Python code using Pyodide. |
-| `.to-webr`    | Convert code cell from static R code to interactive R code using webR.              |
-
-
-### Display Source
-
-For example, if we have a code cell with R that we want to show its options, then we use:
-
-```` md
-:::{.to-source}
-```{r}
-#| echo: fenced
-#| eval: true
-1 + 1
-```
-:::
-````
-
-This will generate output equivalent to: 
-
-```` md
-:::{.panel-tabset}
-### Results
-```{r}
-#| eval: true
-1 + 1
-```
-### Source
-```{{r}}
-#| eval: true
-1 + 1
-```
-:::
-````
-
-### Interactivity
-
-For creating a tabset that contains both rendered results and interactive option, modify the document header and place the desired extension filter **after** `panelize`, e.g.
-
-```yml
-filters:
-  - panelize
-  - pyodide
-  - webr
-```
-
-> [!IMPORTANT]
->
-> Order matters! Please make sure to place the filters after `panelize`.
-> Otherwise, the interactivity filter will *not* detect the code cell!
->
-
-Next, wrap the existing code cell using a `Div` with a class of either `.to-pyodide` or `.to-webr`.
-
-For Python, that looks like: 
+Then wrap your cells in a block:
 
 ````md
-:::{.to-pyodide}
-```{python}
-4 + 5
-```
-:::
-````
-
-For R, that looks like: 
-
-````md
-:::{.to-webr}
+::: {.to-webr}
 ```{r}
-1 + 1
+plot(cars)
 ```
 :::
 ````
+
+| Block         | Tabs                   | Use it to                       |
+|---------------|------------------------|---------------------------------|
+| `.to-webr`    | Result and Interactive | Let readers run your R code.    |
+| `.to-pyodide` | Result and Interactive | Let readers run your Python code. |
+| `.to-source`  | Result and Source      | Show how you wrote a cell.      |
+
+A block can hold several cells and text. Interactive cells take over the caption, the figure size and options of your cell, and you can [choose the tabs](https://quarto.thecoatlessprofessor.com/panelize/qpanelize-options.html), their order and their names.
 
 ## Acknowledgements
 
