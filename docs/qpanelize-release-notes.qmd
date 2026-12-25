@@ -8,36 +8,49 @@ format:
     toc: true
 ---
 
-# 0.0.2-dev.1: ???? (??-??-????)
+# 0.0.3: The Flip Side (12-25-2026)
+
+Readers see your result first. They press **Try it** and get a cell they can change and run, then the same button brings your result back.
+
+```bash
+quarto update extension coatless-quarto/panelize
+```
+
+## A result readers can try
+
+Wrap a cell and its result gets the button:
+
+````md
+::: {.to-webr}
+```{r}
+plot(cars)
+```
+:::
+````
+
+R and Python only load once somebody presses it, so people who only read skip the download. This needs quarto-webr 0.4.4 or quarto-pyodide 0.1.0. Pick [your own words](qpanelize-options.qmd#change-the-button) for the button with `titles`.
+
+## Tabs your way
+
+Choose the tabs and their order with `tabs`, name them with `titles` and let them switch together with `group`. Set these for [the whole document](qpanelize-options.qmd#set-up-all-blocks) or for [one block](qpanelize-options.qmd#set-up-one-block).
 
 ## Breaking changes
 
-- panelize now requires Quarto 1.11 or later.
-- `.to-webr` and `.to-pyodide` show a button above the result instead of tabs. Set `switch-with: tabs` under `panelize` to keep the tabs. Documents that set `tabs` or `group` keep them as well.
-- The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.
+- panelize now needs Quarto 1.11 or later.
+- `.to-webr` and `.to-pyodide` show a button instead of tabs. Set [`switch-with: tabs`](qpanelize-options.qmd#use-tabs-instead) to keep the tabs.
+- The Source tab only shows the source. Results stay in the Result tab.
 
-## Features
+## Minor improvements and bug fixes
 
-- A result looks like any other on the page until a reader presses "Try it" above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with `try` and `back` under `titles`.
-- Pressing the button first runs the blocks above it, out of sight, so that a block can use what they define.
-- R and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.
-- A block can hold several cells, with text around them.
-- Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as `::: {.to-webr autorun=true}`.
-- Choose which tabs show and in what order with `tabs`, name them with `titles`, and let them switch together with `group`. Set these under `panelize` in the document, or on a block.
-- A warning says which filter to add, or to move after `panelize`, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.
-- In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results only.
-- Tabs and buttons also work with the pre-release of [Quarto 2](https://github.com/quarto-dev/q2). There, interactive cells don't take over the label, caption and size of a figure yet.
-
-## Bug fixes
-
-- Warnings, messages and errors of a cell no longer go missing from the Result tab.
-- Code that contains `#|` no longer loses that line.
-
-## Documentation
-
-- Every page now says what to do, with drawings of what a block looks like and how to set up tabs.
-- [Choose Buttons, Tabs and Options](qpanelize-options.qmd) is new. It covers slides, dashboards and PDF too.
-
+- A block can hold several cells with text around them.
+- Cells can use what earlier blocks define, because the button runs those first.
+- Interactive cells keep the options, caption, alt text and figure size of the cell they come from.
+- Options on a block, such as `::: {.to-webr autorun=true}`, only apply to its interactive cells.
+- PDF and Markdown documents show the cells and their results.
+- Quarto tells you which filter to add or move when interactive cells can't run.
+- Warnings, messages and errors show in the Result tab.
+- Code that contains `#|` keeps that line.
+- Buttons and tabs also work with the pre-release of [Quarto 2](https://github.com/quarto-dev/q2). There, interactive cells don't keep the caption and size of a figure yet.
 
 # 0.0.2: Playful Graphs (02-04-2025)
 
