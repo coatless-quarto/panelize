@@ -30,72 +30,6 @@
     ]
   },
   {
-    "objectID": "qpanelize-webr.html",
-    "href": "qpanelize-webr.html",
-    "title": "Let Readers Run Your R Code",
-    "section": "",
-    "text": "Wrap an {r} cell in a .to-webr block. Quarto runs it when you render. Readers press Try it to change it and run it again in their browser, thanks to webR.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#wrap-a-cell",
-    "href": "qpanelize-webr.html#wrap-a-cell",
-    "title": "Let Readers Run Your R Code",
-    "section": "Wrap a cell",
-    "text": "Wrap a cell\n::: {.to-webr}\n```{r}\nspeeds &lt;- cars$speed\nmean(speeds)\n```\n:::\n\n\n\nspeeds &lt;- cars$speed\nmean(speeds)\n\n[1] 15.4\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#add-a-plot",
-    "href": "qpanelize-webr.html#add-a-plot",
-    "title": "Let Readers Run Your R Code",
-    "section": "Add a plot",
-    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell:\n::: {.to-webr}\n```{r}\n#| label: fig-cars\n#| fig-cap: Faster cars need more room to stop.\n#| fig-alt: Points that rise from left to right.\n#| fig-width: 5\n#| fig-height: 3\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n```\n:::\n\n\n\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n\n\n\n\n\n\n\nFigure 1: Faster cars need more room to stop.\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#tell-a-story-with-several-cells",
-    "href": "qpanelize-webr.html#tell-a-story-with-several-cells",
-    "title": "Let Readers Run Your R Code",
-    "section": "Tell a story with several cells",
-    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:\n\n\nStart with ten numbers.\n\nx &lt;- 1:10\nx\n\n [1]  1  2  3  4  5  6  7  8  9 10\n\n\nSquare them, and look at the largest.\n\ny &lt;- x^2\nmax(y)\n\n[1] 100\n\n\n\n\nStart with ten numbers.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nSquare them, and look at the largest.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#build-on-earlier-blocks",
-    "href": "qpanelize-webr.html#build-on-earlier-blocks",
-    "title": "Let Readers Run Your R Code",
-    "section": "Build on earlier blocks",
-    "text": "Build on earlier blocks\nA block can use what the blocks above it define. When a reader presses its button, those run first, out of sight. This one needs speeds from the top of the page:\n\n\n\nmax(speeds) - min(speeds)\n\n[1] 21\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-webr.html#load-r-only-for-readers-who-use-it",
-    "href": "qpanelize-webr.html#load-r-only-for-readers-who-use-it",
-    "title": "Let Readers Run Your R Code",
-    "section": "Load R only for readers who use it",
-    "text": "Load R only for readers who use it\nYou don’t have to do anything for this. As long as all cells on a page are behind a button, R loads when a reader first presses one, which takes a few seconds. Everyone else saves a download of about 12 MB. To choose for yourself, set load-on-demand under webr.\nChange the button or show tabs instead under Choose Buttons, Tabs and Options. Find every option for a cell in the documentation of quarto-webr.",
-    "crumbs": [
-      "Using panelize",
-      "Run R code"
-    ]
-  },
-  {
     "objectID": "qpanelize-install.html",
     "href": "qpanelize-install.html",
     "title": "Install the Extension",
@@ -123,105 +57,6 @@
     "text": "List the filters\nName the filters in the header of your document, with panelize first:\n---\ntitle: My document\nfilters:\n  - panelize\n  - webr      # for R\n  - pyodide   # for Python\n---\n\n\n\n\n\n\nImportantKeep panelize first\n\n\n\nThe other filters turn cells into editors, and panelize writes those cells. If the order is wrong or a filter is missing, a warning in the terminal tells you what to change.",
     "crumbs": [
       "Install"
-    ]
-  },
-  {
-    "objectID": "qpanelize-cell.html",
-    "href": "qpanelize-cell.html",
-    "title": "Show the Source of a Cell",
-    "section": "",
-    "text": "Wrap a cell in a .to-source block to show its results in one tab and how you wrote it in another.",
-    "crumbs": [
-      "Using panelize",
-      "Show the source"
-    ]
-  },
-  {
-    "objectID": "qpanelize-cell.html#show-the-options-too",
-    "href": "qpanelize-cell.html#show-the-options-too",
-    "title": "Show the Source of a Cell",
-    "section": "Show the options too",
-    "text": "Show the options too\nAdd echo: fenced to the cell. The Source tab then has its options, except for echo itself:\n::: {.to-source}\n```{r}\n#| echo: fenced\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```\n:::\n\nResultSource\n\n\n\n1 + 1\n\nplot(1:10)\n\n[1] 2\n\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```",
-    "crumbs": [
-      "Using panelize",
-      "Show the source"
-    ]
-  },
-  {
-    "objectID": "qpanelize-cell.html#show-only-the-code",
-    "href": "qpanelize-cell.html#show-only-the-code",
-    "title": "Show the Source of a Cell",
-    "section": "Show only the code",
-    "text": "Show only the code\nWithout echo: fenced, the Source tab has the code without options, and results in the Result tab follow the line they belong to:\n\nResultSource\n\n\n\n1 + 1\n\n[1] 2\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n1 + 1\nplot(1:10)\n```",
-    "crumbs": [
-      "Using panelize",
-      "Show the source"
-    ]
-  },
-  {
-    "objectID": "qpanelize-cell.html#keep-the-code-out-of-the-results",
-    "href": "qpanelize-cell.html#keep-the-code-out-of-the-results",
-    "title": "Show the Source of a Cell",
-    "section": "Keep the code out of the results",
-    "text": "Keep the code out of the results\nHide the code with echo: false, and add keep-hidden: true to the header so that panelize can still use it. The Result tab then has only the results:\n---\nexecute:\n  echo: false\nkeep-hidden: true\nfilters:\n  - panelize\n---",
-    "crumbs": [
-      "Using panelize",
-      "Show the source"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html",
-    "href": "qpanelize-pyodide.html",
-    "title": "Let Readers Run Your Python Code",
-    "section": "",
-    "text": "Wrap a {python} cell in a .to-pyodide block. Quarto runs it when you render. Readers press Try it to change it and run it again in their browser, thanks to Pyodide.",
-    "crumbs": [
-      "Using panelize",
-      "Run Python code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#wrap-a-cell",
-    "href": "qpanelize-pyodide.html#wrap-a-cell",
-    "title": "Let Readers Run Your Python Code",
-    "section": "Wrap a cell",
-    "text": "Wrap a cell\n::: {.to-pyodide}\n```{python}\nx = [1, 2]\nprint(x)\n```\n:::\n\n\n\nx = [1, 2]\nprint(x)\n\n[1, 2]\n\n\n\n\nx = [1, 2]\nprint(x)\nTo run the code on this page, open it in a browser with JavaScript.",
-    "crumbs": [
-      "Using panelize",
-      "Run Python code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#add-a-plot",
-    "href": "qpanelize-pyodide.html#add-a-plot",
-    "title": "Let Readers Run Your Python Code",
-    "section": "Add a plot",
-    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell. Packages such as matplotlib load by themselves when a cell imports them:\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()\n\n\n\n\nThe squares of one to five.\n\n\n\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()",
-    "crumbs": [
-      "Using panelize",
-      "Run Python code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
-    "href": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
-    "title": "Let Readers Run Your Python Code",
-    "section": "Tell a story with several cells",
-    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:\n\n\nStart with ten numbers.\n\nx = list(range(1, 11))\nprint(x)\n\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\n\nSquare them, and look at the largest.\n\ny = [i**2 for i in x]\nprint(max(y))\n\n100\n\n\n\n\nStart with ten numbers.\nx = list(range(1, 11))\nprint(x)\nSquare them, and look at the largest.\ny = [i**2 for i in x]\nprint(max(y))",
-    "crumbs": [
-      "Using panelize",
-      "Run Python code"
-    ]
-  },
-  {
-    "objectID": "qpanelize-pyodide.html#load-python-only-for-readers-who-use-it",
-    "href": "qpanelize-pyodide.html#load-python-only-for-readers-who-use-it",
-    "title": "Let Readers Run Your Python Code",
-    "section": "Load Python only for readers who use it",
-    "text": "Load Python only for readers who use it\nYou don’t have to do anything for this. As long as all cells on a page are behind a button, Python loads when a reader first presses one. Everyone else saves a download of about 6 MB. To choose for yourself, set load-on-demand under pyodide.\nChange the button or show tabs instead under Choose Buttons, Tabs and Options. Find every option for a cell in the documentation of quarto-pyodide.",
-    "crumbs": [
-      "Using panelize",
-      "Run Python code"
     ]
   },
   {
@@ -324,6 +159,116 @@
     ]
   },
   {
+    "objectID": "qpanelize-webr.html",
+    "href": "qpanelize-webr.html",
+    "title": "Let Readers Run Your R Code",
+    "section": "",
+    "text": "Wrap an {r} cell in a .to-webr block. Quarto runs it when you render. Readers press Try it to change it and run it again in their browser, thanks to webR.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#wrap-a-cell",
+    "href": "qpanelize-webr.html#wrap-a-cell",
+    "title": "Let Readers Run Your R Code",
+    "section": "Wrap a cell",
+    "text": "Wrap a cell\n::: {.to-webr}\n```{r}\nspeeds &lt;- cars$speed\nmean(speeds)\n```\n:::\n\n\n\nspeeds &lt;- cars$speed\nmean(speeds)\n\n[1] 15.4\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#add-a-plot",
+    "href": "qpanelize-webr.html#add-a-plot",
+    "title": "Let Readers Run Your R Code",
+    "section": "Add a plot",
+    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell:\n::: {.to-webr}\n```{r}\n#| label: fig-cars\n#| fig-cap: Faster cars need more room to stop.\n#| fig-alt: Points that rise from left to right.\n#| fig-width: 5\n#| fig-height: 3\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n```\n:::\n\n\n\npar(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")\n\n\n\n\n\n\n\nFigure 1: Faster cars need more room to stop.\n\n\n\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#tell-a-story-with-several-cells",
+    "href": "qpanelize-webr.html#tell-a-story-with-several-cells",
+    "title": "Let Readers Run Your R Code",
+    "section": "Tell a story with several cells",
+    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:\n\n\nStart with ten numbers.\n\nx &lt;- 1:10\nx\n\n [1]  1  2  3  4  5  6  7  8  9 10\n\n\nSquare them, and look at the largest.\n\ny &lt;- x^2\nmax(y)\n\n[1] 100\n\n\n\n\nStart with ten numbers.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.\nSquare them, and look at the largest.\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#build-on-earlier-blocks",
+    "href": "qpanelize-webr.html#build-on-earlier-blocks",
+    "title": "Let Readers Run Your R Code",
+    "section": "Build on earlier blocks",
+    "text": "Build on earlier blocks\nA block can use what the blocks above it define. When a reader presses its button, those run first, out of sight. This one needs speeds from the top of the page:\n\n\n\nmax(speeds) - min(speeds)\n\n[1] 21\n\n\n\n\n\nPlease enable JavaScript to experience the dynamic code cell content on this page.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-webr.html#load-r-only-for-readers-who-use-it",
+    "href": "qpanelize-webr.html#load-r-only-for-readers-who-use-it",
+    "title": "Let Readers Run Your R Code",
+    "section": "Load R only for readers who use it",
+    "text": "Load R only for readers who use it\nYou don’t have to do anything for this. As long as all cells on a page are behind a button, R loads when a reader first presses one, which takes a few seconds. Everyone else saves a download of about 12 MB. To choose for yourself, set load-on-demand under webr.\nChange the button or show tabs instead under Choose Buttons, Tabs and Options. Find every option for a cell in the documentation of quarto-webr.",
+    "crumbs": [
+      "Using panelize",
+      "Run R code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html",
+    "href": "qpanelize-cell.html",
+    "title": "Show the Source of a Cell",
+    "section": "",
+    "text": "Wrap a cell in a .to-source block to show its results in one tab and how you wrote it in another.",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#show-the-options-too",
+    "href": "qpanelize-cell.html#show-the-options-too",
+    "title": "Show the Source of a Cell",
+    "section": "Show the options too",
+    "text": "Show the options too\nAdd echo: fenced to the cell. The Source tab then has its options, except for echo itself:\n::: {.to-source}\n```{r}\n#| echo: fenced\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```\n:::\n\nResultSource\n\n\n\n1 + 1\n\nplot(1:10)\n\n[1] 2\n\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n#| fig-width: 5\n#| fig-height: 3\n1 + 1\n\nplot(1:10)\n```",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#show-only-the-code",
+    "href": "qpanelize-cell.html#show-only-the-code",
+    "title": "Show the Source of a Cell",
+    "section": "Show only the code",
+    "text": "Show only the code\nWithout echo: fenced, the Source tab has the code without options, and results in the Result tab follow the line they belong to:\n\nResultSource\n\n\n\n1 + 1\n\n[1] 2\n\nplot(1:10)\n\n\n\n\n\n\n\n\n\n\n\n```{r}\n1 + 1\nplot(1:10)\n```",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
+    "objectID": "qpanelize-cell.html#keep-the-code-out-of-the-results",
+    "href": "qpanelize-cell.html#keep-the-code-out-of-the-results",
+    "title": "Show the Source of a Cell",
+    "section": "Keep the code out of the results",
+    "text": "Keep the code out of the results\nHide the code with echo: false, and add keep-hidden: true to the header so that panelize can still use it. The Result tab then has only the results:\n---\nexecute:\n  echo: false\nkeep-hidden: true\nfilters:\n  - panelize\n---",
+    "crumbs": [
+      "Using panelize",
+      "Show the source"
+    ]
+  },
+  {
     "objectID": "qpanelize-options.html",
     "href": "qpanelize-options.html",
     "title": "Choose Buttons, Tabs and Options",
@@ -409,6 +354,61 @@
     "crumbs": [
       "Using panelize",
       "Choose buttons, tabs and options"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html",
+    "href": "qpanelize-pyodide.html",
+    "title": "Let Readers Run Your Python Code",
+    "section": "",
+    "text": "Wrap a {python} cell in a .to-pyodide block. Quarto runs it when you render. Readers press Try it to change it and run it again in their browser, thanks to Pyodide.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#wrap-a-cell",
+    "href": "qpanelize-pyodide.html#wrap-a-cell",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Wrap a cell",
+    "text": "Wrap a cell\n::: {.to-pyodide}\n```{python}\nx = [1, 2]\nprint(x)\n```\n:::\n\n\n\nx = [1, 2]\nprint(x)\n\n[1, 2]\n\n\n\n\nx = [1, 2]\nprint(x)\nTo run the code on this page, open it in a browser with JavaScript.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#add-a-plot",
+    "href": "qpanelize-pyodide.html#add-a-plot",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Add a plot",
+    "text": "Add a plot\nThe interactive plot takes over the size, the caption and the alt text of your cell. Packages such as matplotlib load by themselves when a cell imports them:\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()\n\n\n\n\nThe squares of one to five.\n\n\n\n\n\n\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\nplt.plot(x, [i**2 for i in x])\nplt.show()",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
+    "href": "qpanelize-pyodide.html#tell-a-story-with-several-cells",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Tell a story with several cells",
+    "text": "Tell a story with several cells\nPut as many cells in a block as you like, with text around them. The button turns them all into cells that run in order:\n\n\nStart with ten numbers.\n\nx = list(range(1, 11))\nprint(x)\n\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\n\nSquare them, and look at the largest.\n\ny = [i**2 for i in x]\nprint(max(y))\n\n100\n\n\n\n\nStart with ten numbers.\nx = list(range(1, 11))\nprint(x)\nSquare them, and look at the largest.\ny = [i**2 for i in x]\nprint(max(y))",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
+    ]
+  },
+  {
+    "objectID": "qpanelize-pyodide.html#load-python-only-for-readers-who-use-it",
+    "href": "qpanelize-pyodide.html#load-python-only-for-readers-who-use-it",
+    "title": "Let Readers Run Your Python Code",
+    "section": "Load Python only for readers who use it",
+    "text": "Load Python only for readers who use it\nYou don’t have to do anything for this. As long as all cells on a page are behind a button, Python loads when a reader first presses one. Everyone else saves a download of about 6 MB. To choose for yourself, set load-on-demand under pyodide.\nChange the button or show tabs instead under Choose Buttons, Tabs and Options. Find every option for a cell in the documentation of quarto-pyodide.",
+    "crumbs": [
+      "Using panelize",
+      "Run Python code"
     ]
   }
 ]
