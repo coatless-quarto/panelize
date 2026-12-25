@@ -26,6 +26,7 @@ format:
 - Choose which tabs show and in what order with `tabs`, name them with `titles`, and let them switch together with `group`. Set these under `panelize` in the document, or on a block.
 - A warning says which filter to add, or to move after `panelize`, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.
 - In formats where code can't run, such as PDF and Markdown, `.to-webr` and `.to-pyodide` show the cells and their results only.
+- Tabs and buttons also work with the pre-release of [Quarto 2](https://github.com/quarto-dev/q2). There, interactive cells don't take over the label, caption and size of a figure yet.
 
 ## Bug fixes
 

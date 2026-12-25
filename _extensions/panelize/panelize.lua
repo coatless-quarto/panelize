@@ -159,12 +159,14 @@ end
 local function read_result(cell, set)
   local label = cell.identifier:match("^cell%-(%a.*)$")
   local caption
-  quarto._quarto.ast.walk(cell, {
-    FloatRefTarget = function(float)
-      label = label or float.identifier
-      caption = caption or pandoc.utils.stringify(float.caption_long or "")
-    end
-  })
+  if quarto._quarto then
+    quarto._quarto.ast.walk(cell, {
+      FloatRefTarget = function(float)
+        label = label or float.identifier
+        caption = caption or pandoc.utils.stringify(float.caption_long or "")
+      end
+    })
+  end
   set("label", label)
 
   local images = pandoc.List()
@@ -360,17 +362,27 @@ local function panelize(div)
   if #names == 0 then names:insert("result") end
   if #names == 1 then return contents[names[1]]() end
 
-  return quarto.Tabset({
-    level = 3,
-    tabs = names:map(function(name)
-      return quarto.Tab({
-        title = div.attributes["title-" .. name] or settings.titles[name],
-        content = name == "interactive" and names:includes("result") and without_labels(contents[name]())
-          or contents[name]()
-      })
-    end),
-    attr = pandoc.Attr("", { "panel-tabset" }, { group = div.attributes.group or settings.group })
-  })
+  local function tab(name)
+    return name == "interactive" and names:includes("result") and without_labels(contents[name]()) or contents[name]()
+  end
+  if quarto.Tabset then
+    return quarto.Tabset({
+      level = 3,
+      tabs = names:map(function(name)
+        return quarto.Tab({ title = div.attributes["title-" .. name] or settings.titles[name], content = tab(name) })
+      end),
+      attr = pandoc.Attr("", { "panel-tabset" }, { group = div.attributes.group or settings.group })
+    })
+  end
+
+  -- Quarto 2 makes the tabs from headings later on, as it does for authors.
+  local tabs = pandoc.Blocks({})
+  for _, name in ipairs(names) do
+    local title = div.attributes["title-" .. name] or settings.titles[name]
+    tabs:insert(pandoc.Header(3, pandoc.Inlines(type(title) == "string" and { pandoc.Str(title) } or title)))
+    tabs:extend(tab(name))
+  end
+  return pandoc.Div(tabs, pandoc.Attr("", { "panel-tabset" }, { group = div.attributes.group or settings.group }))
 end
 
 return { { Meta = read_settings }, { Div = panelize } }
