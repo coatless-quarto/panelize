@@ -210,6 +210,16 @@ body:is(.quarto-dark, .qwebr-dark),
   background-color: unset !important;
 }
 
+/* The editor's button for the keyboard, on phones and tablets. It stays as large to
+   tap, but doesn't hide the code. */
+.qwebr-editor .monaco-editor .iPadShowKeyboard {
+  background-color: transparent;
+  background-position: right 4px bottom 4px;
+  background-size: 26px auto;
+  border: none;
+  opacity: 0.45;
+}
+
 /* One card: the buttons, the code, what the cell is doing, and its output. */
 .qwebr-interactive-area {
   margin: 1rem 0;
@@ -411,6 +421,49 @@ body:is(.quarto-dark, .qwebr-dark),
 
 [data-phase="error"] .qwebr-cell-status {
   color: var(--qwebr-error);
+}
+
+/* In a narrow cell, such as on a phone, the time of a run gives way to the buttons.
+   Without room for all of it, it moves to a line that doesn't show. Its check mark stays. */
+.qwebr-editor-toolbar-right-buttons {
+  flex-shrink: 0;
+}
+
+.qwebr-cell-status:has(i) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.35rem;
+  min-width: 1em;
+  height: 1lh;
+}
+
+.qwebr-cell-status:has(i) i {
+  margin-right: 0;
+  line-height: inherit;
+}
+
+.qwebr-editor-toolbar {
+  container-type: inline-size;
+}
+
+@container (max-width: 27rem) {
+  .qwebr-button-reset span {
+    display: none;
+  }
+
+  .qwebr-editor-toolbar .qwebr-button {
+    padding-inline: 0.5rem;
+  }
+}
+
+@container (max-width: 18rem) {
+  .qwebr-editor-toolbar .qwebr-button {
+    padding-inline: 0.35rem;
+  }
+
+  .qwebr-editor-toolbar :is(.qwebr-run-number, .qwebr-cell-status) {
+    margin-left: 0;
+  }
 }
 
 .qwebr-editor {
@@ -679,8 +732,8 @@ body:is(.quarto-dark, .qwebr-dark),
   border-bottom: none;
 }
 
-/* Fade the side that hides part of a wide table: many systems only show a
-   scrollbar while scrolling. */
+/* Fade the side that hides part of a wide table or of long code: many systems
+   only show a scrollbar while scrolling. */
 .qwebr-more-left,
 .qwebr-more-right {
   mask-image: linear-gradient(
@@ -988,6 +1041,8 @@ body:is(.quarto-dark, .qwebr-dark) .qwebr-r-project-logo {
   margin: 0;
   padding: 0.6rem 0.75rem;
   overflow-x: auto;
+  /* A swipe at its end doesn't lead to another page. */
+  overscroll-behavior-x: contain;
   color: var(--qwebr-code);
   font-size: 0.875rem;
   line-height: 1.5;
@@ -1324,6 +1379,45 @@ body:is(.quarto-dark, .qwebr-dark) .qwebr-r-project-logo {
   color: color-mix(in srgb, var(--qwebr-table-header-text, currentColor) 65%, transparent);
   font-size: 0.875em;
   font-weight: 400;
+}
+
+/* A click on a title sorts. The arrow is between the columns, so that titles
+   stay in line with what is below them. */
+.qwebr-variables-list .qwebr-table-sort {
+  position: relative;
+  margin: -0.3rem -0.7rem;
+  max-width: none;
+  padding: 0.3rem 0.7rem;
+  color: inherit;
+  text-align: inherit;
+}
+
+.qwebr-variables-list .qwebr-table-sort:hover {
+  text-decoration: none;
+}
+
+.qwebr-table-sort::after {
+  position: absolute;
+  top: 0.95em;
+  right: 0.1rem;
+  width: 0.55em;
+  height: 0.38em;
+  background-color: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  content: "";
+}
+
+.qwebr-table-sort:is(:hover, :focus-visible)::after {
+  opacity: 0.4;
+}
+
+[aria-sort] > .qwebr-table-sort::after {
+  opacity: 1;
+}
+
+[aria-sort="descending"] > .qwebr-table-sort::after {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 .qwebr-table tbody th {
@@ -1914,7 +2008,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"code":"par(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")","id":1,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":"3","fig-width":"5","history":"true","inherit":"true","label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"480px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}}];
+globalThis.qwebrCellDetails = [{"code":"par(mar = c(4, 4, 1, 1))\nplot(cars, pch = 19, col = \"steelblue\")","id":1,"options":{"autorun":"false","builds-on":"","check":"true","classes":"","column-types":"","comment":"","context":"interactive","df-print":"default","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"true","editor-word-wrap":"true","envir":"","exercise":"false","fig-alt":"","fig-cap":"","fig-height":"3","fig-width":"5","history":"true","inherit":"true","label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"480px","output":"true","read-only":"false","results":"markup","row-numbers":"","save-edits":"true","warning":"true"}}];
 
 </script>
 <script type="module">
@@ -2017,6 +2111,9 @@ class QwebrToast {
   constructor(deck, lines) {
     this.timer = null;
     this.starting = false;
+    this.waiting = false;
+    this.ready = false;
+    this.needless = false;
     this.hint = null;
     this.root = document.createElement("div");
     this.root.className = "qwebr-toast";
@@ -2069,17 +2166,28 @@ class QwebrToast {
     const failed = phase === "failed";
     if (failed || (starting && !this.starting)) {
       // The reader has seen it, or has something more important to read.
-      if (failed || this.root.hidden) this.hint?.remove();
+      if (failed || (this.root.hidden && !this.waiting)) this.hint?.remove();
       this.root.hidden = false;
+      // The run that made R load says so before R starts to.
+      if (!this.waiting) this.needless = false;
     }
     this.starting = starting;
+    this.waiting = phase === "idle";
     // Nothing happens until the reader runs something.
-    if (phase === "idle") this.root.hidden = true;
-    if (phase === "ready") this.leave();
+    if (this.waiting) this.root.hidden = true;
+    this.ready = phase === "ready";
+    if (this.ready) this.leave();
+  }
+
+  // The reader knows that code can run, and the message would cover the output.
+  dismiss() {
+    this.needless = true;
+    if (this.ready) this.hide();
   }
 
   // Go away in a moment, but not from under the reader's pointer.
   leave() {
+    if (this.needless) return this.hide();
     this.timer = setTimeout(() => {
       if (this.root.matches(":hover, :focus-within")) this.leave();
       else this.hide();
@@ -2097,6 +2205,11 @@ class QwebrToast {
 // Function for the panel to say that the deck's menu has tools for R
 globalThis.qwebrOfferTools = function(openTools) {
   qwebrToast?.addHint(openTools);
+}
+
+// Function for cells to say that the reader runs one
+globalThis.qwebrRunStarted = function() {
+  qwebrToast?.dismiss();
 }
 
 function qwebrPlaceMessageContents(content, html_location = "title-block-header", revealjs_location = "title-slide") {
@@ -2316,8 +2429,9 @@ qwebrOffScreenCanvasSupportWarningMessage();
 
 </script>
 <script type="module">
-// The variables: lists of what the reader's code has defined, which can show the
-// rows of one table instead. They follow along as cells run.
+// The variables: lists of what the reader's code has defined, which can show what
+// is in one of them instead: the rows of a table or the items of a list. They
+// follow along as cells run.
 (function () {
   const COLUMNS = ['Name', 'Type', 'Value'];
 
@@ -2379,24 +2493,32 @@ qwebrOffScreenCanvasSupportWarningMessage();
     return table;
   }
 
-  /** What `variables()` in R returns, as objects. */
-  function readVariables(fields) {
-    const variables = [];
-    for (let i = 0; i < fields.length; i += 5) {
-      const [name, type, value, table, envir] = fields.slice(i, i + 5);
-      variables.push({ name, type, value, ...(table && { table: true }), ...(envir && { envir }) });
+  /** The variables or items that R describes with `many` fields each, as objects. */
+  function readList(fields, many) {
+    const list = [];
+    for (let i = 0; i < fields.length; i += many) {
+      const [name, type, value, opens, envir] = fields.slice(i, i + many);
+      list.push({ name, type, value, ...(opens && { opens }), ...(envir && { envir }) });
     }
-    return variables;
+    return list;
   }
 
-  /** What `part_of_table()` in R returns, as an object, or null if the table is gone. */
+  /** What `part_of_table()` in R returns, as an object. */
   function readTable(fields) {
-    if (!fields.length) return null;
     const [type, size] = fields;
     const [rows, columns, start, count, width] = fields.slice(2, 7).map(Number);
     let next = 7;
     const take = (many) => fields.slice(next, (next += many));
     return { type, size, rows, columns, start, count, width, names: take(width), types: take(width), labels: take(count), cells: take(count * width) };
+  }
+
+  /** What `look_into()` in R returns, as an object, or null if there is nothing to show. */
+  function readPart([opens, code, ...fields]) {
+    if (!opens) return null;
+    if (opens === 'table') return { code, ...readTable(fields) };
+    const [type, size] = fields;
+    const [rows, start, count] = fields.slice(2, 5).map(Number);
+    return { code, type, size, rows, start, count, items: readList(fields.slice(5), 4) };
   }
 
   /** Stands between the lists and R: asks once R has time, and passes on what happens on the page. */
@@ -2448,23 +2570,23 @@ qwebrOffScreenCanvasSupportWarningMessage();
       this.asking = true;
       try {
         const fields = await this.ask(qwebrCallR('variables'));
-        if (fields) this.emit('variables', readVariables(fields));
+        if (fields) this.emit('variables', readList(fields, 5));
       } finally {
         this.asking = false;
       }
     }
 
-    async requestTable({ view, envir, name, start }) {
+    async requestPart({ view, envir, name, path, start, sort }) {
       if (this.state !== 'ready') return;
-      let table;
+      let part;
       try {
-        const fields = await this.ask(qwebrCallR('table_part', name, start, envir ?? ''));
+        const fields = await this.ask(qwebrCallR('look_into', name, path, start, envir ?? '', ...(sort ? [sort.column + 1, sort.down] : [])));
         if (!fields) return;
-        table = readTable(fields);
+        part = readPart(fields);
       } catch (error) {
-        table = { error: error.message };
+        part = { error: error.message };
       }
-      this.emit('table', { view, envir, name, table });
+      this.emit('part', { view, envir, name, path, part });
     }
   }
 
@@ -2481,21 +2603,28 @@ qwebrOffScreenCanvasSupportWarningMessage();
   class VariablesView {
     constructor(engine, backLabel) {
       this.engine = engine;
-      // Answers with tables come back with this.
+      // Answers about what is open come back with this.
       this.id = ++lastId;
       this.following = false;
       // What the list shows, by name. Null until R has answered.
       this.shown = null;
       // The variables as R last listed them.
       this.latest = [];
-      // The table that is open instead of the list: {envir, name, start}.
-      this.table = null;
+      // What is open instead of the list: {envir, name, path, start, sort}. The
+      // numbers in `path` lead to an item of the variable, counted from 1. `sort`
+      // has the number and name of a column, and whether it goes `down`.
+      this.opened = null;
+      // The lists that it is in, from the variable on.
+      this.outer = [];
+      // Which one the page shows, as the answer may take a while.
+      this.place = null;
 
-      this.back = iconButton('fa-chevron-left', backLabel, () => this.backToList());
+      this.backLabel = backLabel;
+      this.back = iconButton('fa-chevron-left', backLabel, () => this.goBack());
       this.list = element('div', 'qwebr-variables-list');
       // Lets keyboard users scroll it.
       this.list.tabIndex = 0;
-      // Which rows of a table these are, and buttons for the others.
+      // Which rows or items these are, and buttons for the others.
       this.pages = element('div', 'qwebr-table-pages');
     }
 
@@ -2507,16 +2636,19 @@ qwebrOffScreenCanvasSupportWarningMessage();
 
     forget() {
       this.shown = null;
-      this.table = null;
+      this.opened = null;
+      this.outer = [];
     }
 
-    /** What the button that opens a table is called. */
+    /** What the button that opens a variable is called. */
     viewLabel({ name }) {
       return `View ${name}`;
     }
 
-    /** Name the open table, or go back to the title of the list. */
+    /** Name what is open, or go back to the title of the list. */
     showTitle(name, detail) {
+      this.back.title = this.outer.length ? `Back to ${this.outer.at(-1).code}` : this.backLabel;
+      this.back.setAttribute('aria-label', this.back.title);
       this.title(name, name ? [name, ...(detail ? [' ', element('small', '', detail)] : [])] : []);
       this.pages.replaceChildren();
     }
@@ -2544,7 +2676,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
       const lost = (reason) =>
         whenOpen(() => {
           this.latest = [];
-          if (this.table) this.backToList();
+          if (this.opened) this.backToList();
           this.explain(reason);
         });
       this.engine.on('restarting', lost(STARTING));
@@ -2555,14 +2687,15 @@ qwebrOffScreenCanvasSupportWarningMessage();
           // Another list on the page may have asked. That is no news here.
           const same = this.shown && JSON.stringify(variables) === JSON.stringify(this.latest);
           this.latest = variables;
-          if (!this.table && !same) this.keepFocus(() => this.show(variables));
+          if (!this.opened && !same) this.keepFocus(() => this.show(variables));
         }),
       );
       this.engine.on(
-        'table',
-        whenOpen(({ view, envir, name, table }) => {
-          if (view !== this.id || name !== this.table?.name || envir !== this.table.envir) return;
-          if (table) this.showTable(table);
+        'part',
+        whenOpen(({ view, envir, name, path, part }) => {
+          if (view !== this.id || name !== this.opened?.name || envir !== this.opened.envir) return;
+          if (String(path) !== String(this.opened.path)) return;
+          if (part) this.showPart(part);
           else this.backToList();
         }),
       );
@@ -2570,82 +2703,151 @@ qwebrOffScreenCanvasSupportWarningMessage();
 
     refresh() {
       // Once R is ready, the list takes the place of this at once.
-      if (this.shown === null && !this.table) {
+      if (this.shown === null && !this.opened) {
         this.explain({ ready: this.engine.active ? WAITING : '', failed: FAILED, idle: UNUSED }[this.engine.state] ?? STARTING);
       }
       this.engine.requestVariables();
-      if (this.table) this.requestTable(this.table.start);
+      if (this.opened) this.requestPart(this.opened.start);
     }
 
-    requestTable(start) {
-      const { envir, name } = this.table;
-      this.engine.requestTable({ view: this.id, envir, name, start });
+    requestPart(start) {
+      const { envir, name, path, sort } = this.opened;
+      this.engine.requestPart({ view: this.id, envir, name, path, start, sort });
     }
 
-    openTable({ envir, name }) {
-      this.table = { envir, name, start: 0 };
+    /** Let the titles of a table sort it by their column: up, down, then as it was. */
+    addSorting(titles, names) {
+      titles.forEach((title, column) => {
+        const name = names[column];
+        const button = element('button', 'qwebr-table-sort');
+        button.type = 'button';
+        button.title = `Sort by ${name}`;
+        button.setAttribute('aria-label', button.title);
+        button.append(...title.childNodes);
+        button.addEventListener('click', () => {
+          const { sort } = this.opened;
+          if (sort?.column !== column) this.opened.sort = { column, name, down: false };
+          else this.opened.sort = sort.down ? undefined : { ...sort, down: true };
+          this.requestPart(0);
+        });
+        title.replaceChildren(button);
+        const { sort } = this.opened;
+        if (sort?.column === column) title.setAttribute('aria-sort', sort.down ? 'descending' : 'ascending');
+      });
+    }
+
+    /** Open a variable. */
+    openVariable({ envir, name }) {
       this.scrolled = this.list.scrollTop;
-      // The list stays until the table is there, which takes a moment only
-      // unless a cell is running.
+      this.lookAt({ envir, name, path: [], start: 0 });
+    }
+
+    /** Open an item of the list that is open, by its number. */
+    openItem(item, number) {
+      const { envir, name, path } = this.opened;
+      this.outer.push({ ...this.opened, scrolled: this.list.scrollTop, left: this.viewLabel(item) });
+      this.lookAt({ envir, name, path: [...path, number], start: 0 });
+    }
+
+    /** One step back: to the list that has the open item, or to the variables. */
+    goBack() {
+      if (this.outer.length) this.lookAt(this.outer.pop());
+      else this.backToList();
+    }
+
+    /** Ask for what is to open. */
+    lookAt(opened) {
+      this.opened = opened;
+      // What the page shows stays until the answer is there, which takes a
+      // moment only unless a cell is running.
       if (this.engine.active) {
         this.keepFocus(() => {
-          this.showTitle(name);
+          this.showTitle(opened.name);
           this.explain(WAITING);
         }, this.back);
       }
-      this.requestTable(0);
+      this.requestPart(opened.start);
     }
 
+    /** Back to the variables. */
     backToList() {
-      const label = this.viewLabel(this.table);
-      this.table = null;
+      const label = this.viewLabel(this.opened);
+      this.opened = null;
+      this.outer = [];
       this.keepFocus(
         () => {
           this.showTitle();
           this.show(this.latest);
           this.list.scrollTop = this.scrolled;
         },
-        () => [...this.list.querySelectorAll('button')].find((button) => button.getAttribute('aria-label') === label) ?? this.home,
+        () => this.buttonFor(label) ?? this.home,
       );
     }
 
-    showTable(table) {
-      const { name } = this.table;
-      this.keepFocus(() => {
-        if (table.error) {
-          this.showTitle(name);
-          this.explain(`R couldn't show this one. ${table.error}`);
-          return;
-        }
-        const { size, rows, start, count: many, columns, width } = table;
-        const turned = start !== this.table.start;
-        this.table.start = start;
-        this.showTitle(name, `${this.kindOf(table)}, ${size}`);
-        const { scrollTop, scrollLeft } = this.list;
-        const again = this.list.querySelector('.qwebr-table');
-        const holder = element('div', 'qwebr-table');
-        holder.append(tableElement(table));
-        this.list.replaceChildren(holder);
-        this.list.scrollTop = again && !turned ? scrollTop : 0;
-        this.list.scrollLeft = again ? scrollLeft : 0;
-
-        const parts = [];
-        if (many < rows) parts.push(`rows ${count(start + 1)} to ${count(start + many)} of ${count(rows)}`);
-        if (width < columns) parts.push(`first ${count(width)} of ${count(columns)} columns`);
-        if (!parts.length) return;
-        const text = parts.join(', ');
-        this.pages.append(element('span', 'qwebr-table-position', text[0].toUpperCase() + text.slice(1)));
-        if (many === rows) return;
-        const turn = (icon, label, to) => {
-          const button = iconButton(icon, label, () => this.requestTable(to));
-          button.disabled = to < 0 || to >= rows;
-          return button;
-        };
-        this.pages.append(turn('fa-chevron-left', 'Previous rows', start - 1), turn('fa-chevron-right', 'Next rows', start + many));
-      }, this.back);
+    /** The button in the list that is called `label`. */
+    buttonFor(label) {
+      return [...this.list.querySelectorAll('button')].find((button) => button.getAttribute('aria-label') === label);
     }
 
-    /** What the title of an open table says it is. */
+    showPart(part) {
+      const { name, path, sort, scrolled, left } = this.opened;
+      if (sort && !part.error && part.names?.[sort.column] !== sort.name) {
+        // The code has made another table, which has something else there.
+        this.opened.sort = undefined;
+        this.requestPart(0);
+        return;
+      }
+      this.keepFocus(
+        () => {
+          if (part.error) {
+            this.showTitle(name);
+            this.explain(`R couldn't show this one. ${part.error}`);
+            return;
+          }
+          const { code, size, rows, start, count: many, columns, width, items } = part;
+          const again = this.place === String(path);
+          const turned = start !== this.opened.start;
+          this.place = String(path);
+          Object.assign(this.opened, { code, start, scrolled: undefined, left: undefined });
+          this.showTitle(code, `${this.kindOf(part)}, ${size}`);
+          const { scrollTop, scrollLeft } = this.list;
+          this.list.replaceChildren(items ? this.itemsOf(part) : this.rowsOf(part));
+          this.list.scrollTop = scrolled ?? (again && !turned ? scrollTop : 0);
+          this.list.scrollLeft = again ? scrollLeft : 0;
+
+          const parts = [];
+          const things = items ? 'items' : 'rows';
+          if (many < rows) parts.push(`${things} ${count(start + 1)} to ${count(start + many)} of ${count(rows)}`);
+          if (width < columns) parts.push(`first ${count(width)} of ${count(columns)} columns`);
+          if (!parts.length) return;
+          const text = parts.join(', ');
+          this.pages.append(element('span', 'qwebr-table-position', text[0].toUpperCase() + text.slice(1)));
+          if (many === rows) return;
+          const turn = (icon, label, to) => {
+            const button = iconButton(icon, `${label} ${things}`, () => this.requestPart(to));
+            button.disabled = to < 0 || to >= rows;
+            return button;
+          };
+          this.pages.append(turn('fa-chevron-left', 'Previous', start - 1), turn('fa-chevron-right', 'Next', start + many));
+        },
+        () => (left && this.buttonFor(left)) ?? this.back,
+      );
+    }
+
+    /** The rows of a table. */
+    rowsOf(part) {
+      const holder = element('div', 'qwebr-table');
+      holder.append(tableElement(part));
+      if (part.rows > 1) this.addSorting([...holder.querySelectorAll('thead th')].slice(-part.width || Infinity), part.names);
+      return holder;
+    }
+
+    /** The items of a list, which look like the variables. */
+    itemsOf({ items, start }) {
+      return this.tableOf(items.map((item, i) => this.row(item, false, () => this.openItem(item, start + i + 1))));
+    }
+
+    /** What the title of an open variable says it is. */
     kindOf({ type }) {
       return type;
     }
@@ -2653,6 +2855,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
     /** Say why nothing is listed. */
     explain(text) {
       this.shown = null;
+      this.place = null;
       this.list.replaceChildren(element('p', '', text));
     }
 
@@ -2660,6 +2863,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
       const before = this.shown;
       this.shown = new Map(variables.map((variable) => [keyOf(variable), `${variable.type} ${variable.value}`]));
       const changed = (variable) => before !== null && before.get(keyOf(variable)) !== this.shown.get(keyOf(variable));
+      this.place = null;
       this.list.replaceChildren(...this.contents(variables, changed));
     }
 
@@ -2682,9 +2886,10 @@ qwebrOffScreenCanvasSupportWarningMessage();
       return table;
     }
 
-    row(variable, changed) {
+    /** One line of the list, and what a click on it does if it opens. */
+    row(variable, changed, open = () => this.openVariable(variable)) {
       const { name, type, value } = variable;
-      const row = element('tr', changed(variable) ? 'qwebr-changed' : '');
+      const row = element('tr', changed ? 'qwebr-changed' : '');
       const title = element('th', '', name);
       title.scope = 'row';
       const text = element('td', '', value);
@@ -2694,16 +2899,16 @@ qwebrOffScreenCanvasSupportWarningMessage();
         [text, value],
       ])
         cell.title = full;
-      if (variable.table) {
-        title.replaceChildren(this.tableLink(variable));
+      if (variable.opens) {
+        title.replaceChildren(this.link(variable));
         row.classList.add('qwebr-variables-link');
-        row.addEventListener('click', () => this.openTable(variable));
+        row.addEventListener('click', open);
       }
       row.append(title, element('td', '', type), text);
       return row;
     }
 
-    tableLink(variable) {
+    link(variable) {
       const link = element('button', '', variable.name);
       link.type = 'button';
       link.setAttribute('aria-label', this.viewLabel(variable));
@@ -2720,8 +2925,8 @@ qwebrOffScreenCanvasSupportWarningMessage();
       this.dialog = new QwebrDialog('qwebr-variables', TITLE);
       this.dialog.onClose = () => this.forget();
       this.dialog.onEscape = () => {
-        if (!this.table) return false;
-        this.backToList();
+        if (!this.opened) return false;
+        this.goBack();
         return true;
       };
       this.dialog.header.after(this.list);
@@ -2744,18 +2949,18 @@ qwebrOffScreenCanvasSupportWarningMessage();
       this.dialog.close();
     }
 
-    title(table, nodes) {
+    title(opened, nodes) {
       const { heading, header } = this.dialog;
-      heading.replaceChildren(...(table ? nodes : [TITLE]));
-      header.replaceChildren(...(table ? [this.back] : []), heading);
+      heading.replaceChildren(...(opened ? nodes : [TITLE]));
+      header.replaceChildren(...(opened ? [this.back] : []), heading);
     }
 
     viewLabel(variable) {
       return super.viewLabel(variable) + inEnvir(variable);
     }
 
-    kindOf(table) {
-      return super.kindOf(table) + inEnvir(this.table);
+    kindOf(part) {
+      return super.kindOf(part) + inEnvir(this.opened);
     }
 
     /** By environment, the shared one first and the others in the order of the page. */
@@ -2773,7 +2978,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
       return [
         this.tableOf(
           used.flatMap(([envir, members]) => {
-            const rows = members.map((variable) => this.row(variable, changed));
+            const rows = members.map((variable) => this.row(variable, changed(variable)));
             if (!named) return rows;
             const heading = element('th', '', envir);
             heading.scope = 'rowgroup';
@@ -2807,7 +3012,7 @@ qwebrOffScreenCanvasSupportWarningMessage();
         // The arrow keys scroll in here, and must not turn a slide as well.
         event.stopPropagation();
         if (event.key !== 'Escape') return;
-        if (this.table) this.backToList();
+        if (this.opened) this.goBack();
         else this.toggle();
       });
       tag.setAttribute('aria-controls', id);
@@ -2831,15 +3036,22 @@ qwebrOffScreenCanvasSupportWarningMessage();
       if (hadFocus) this.home.focus({ preventScroll: true });
     }
 
-    /** Only an open table has a title. The list names its environment itself. */
-    title(table, nodes) {
+    /** Only an open variable has a title. The list names its environment itself. */
+    title(opened, nodes) {
       this.header?.remove();
-      if (!table) return;
+      if (!opened) return;
       this.header = element('div', 'qwebr-cell-variables-header');
       const title = element('div', 'qwebr-cell-variables-title');
       title.append(...nodes);
       this.header.append(this.back, title);
       this.root.prepend(this.header);
+    }
+
+    /** What the columns are goes without saying in here. */
+    tableOf(rows) {
+      const table = super.tableOf(rows);
+      table.tHead.className = 'qwebr-visually-hidden';
+      return table;
     }
 
     /** What the environment has, then the shared variables that the cell can use too. */
@@ -2848,11 +3060,9 @@ qwebrOffScreenCanvasSupportWarningMessage();
       const names = new Set(own.map(({ name }) => name));
       const shared = this.inherit ? variables.filter(({ envir, name }) => !envir && !names.has(name)) : [];
       const nodes = [
-        own.length ? this.tableOf(own.map((variable) => this.row(variable, changed))) : element('p', '', this.prepared ? EMPTY_PREPARED : EMPTY_CELL),
+        own.length ? this.tableOf(own.map((variable) => this.row(variable, changed(variable)))) : element('p', '', this.prepared ? EMPTY_PREPARED : EMPTY_CELL),
       ];
       if (own.length) {
-        // What the columns are goes without saying next to so few.
-        nodes[0].tHead.className = 'qwebr-visually-hidden';
         const line = element('p', 'qwebr-variables-envir', 'In ');
         line.append(element('span', '', this.envir));
         nodes.unshift(line);
@@ -2861,9 +3071,9 @@ qwebrOffScreenCanvasSupportWarningMessage();
         const line = element('p', 'qwebr-variables-shared', 'Also available: ');
         shared.forEach((variable, index) => {
           if (index) line.append(', ');
-          const name = variable.table ? this.tableLink(variable) : element('span', '', variable.name);
+          const name = variable.opens ? this.link(variable) : element('span', '', variable.name);
           name.title = `${variable.type} ${variable.value}`;
-          if (variable.table) name.addEventListener('click', () => this.openTable(variable));
+          if (variable.opens) name.addEventListener('click', () => this.openVariable(variable));
           line.append(name);
         });
         nodes.push(line);
@@ -3095,7 +3305,10 @@ function qwebrEntryElement(entry) {
     }
 
     const pre = hidden ? qwebrElement('p', 'qwebr-history-hidden', qwebrHiddenCode) : qwebrElement('pre', '', code);
-    if (!hidden) qwebrColourCode(pre, code);
+    if (!hidden) {
+        qwebrColourCode(pre, code);
+        qwebrMarkHiddenSides(pre);
+    }
     entry.element = qwebrElement('section', 'qwebr-history-run',
         qwebrElement('header', '', kind, name, qwebrElement('span', 'qwebr-cell-status'), qwebrTimeElement(date), ...(hidden ? [] : [qwebrCopyRunButton(entry)])),
         pre
@@ -3596,6 +3809,591 @@ globalThis.qwebrCellWaiting = (id, waiting) => qwebrPanel.asks(id, waiting);
 globalThis.qwebrCellFinished = (id, error = false, ms = 0, stopped = false, verdict = null) => qwebrPanel.finished(id, error, ms, stopped, verdict);
 
 </script>
+<style type="text/css">
+/* Help pages, which qwebr-help-pages.js lays out */
+
+.qwebr-doc-item {
+  padding: 0.35rem 0.75rem 0.35rem calc(var(--qwebr-output-left, 0.75rem) - 0.6rem);
+  color: var(--qwebr-text);
+  text-align: left;
+  white-space: normal;
+}
+
+/* The line with the title. All of it is the button that opens the help. */
+.qwebr-doc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  margin: 0;
+  padding: 0.35em 0.6rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.qwebr-doc-row svg {
+  flex: none;
+  align-self: center;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--qwebr-muted);
+}
+
+.qwebr-doc-row strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.qwebr-doc-row code {
+  padding: 0;
+  color: inherit;
+  font-size: 0.95em;
+  background: none;
+}
+
+.qwebr-doc-source {
+  color: var(--qwebr-muted);
+}
+
+/* The part that looks like a button */
+.qwebr-doc-toggle {
+  margin-left: 0.4em;
+  padding: 0.1em 0.6em;
+  font-size: 0.95em;
+  white-space: nowrap;
+  background-color: var(--qwebr-button-bg);
+  border: 1px solid var(--qwebr-button-border);
+  border-radius: 0.25rem;
+}
+
+.qwebr-doc-row:hover .qwebr-doc-toggle {
+  border-color: var(--qwebr-muted);
+}
+
+/* While the help shows, there is only the way to close it. */
+.qwebr-doc-row[aria-expanded="true"] .qwebr-doc-toggle {
+  display: flex;
+  margin: -0.1em -0.4rem -0.1em auto;
+  padding: 0.35em;
+  color: var(--qwebr-muted);
+  background: none;
+  border-color: transparent;
+}
+
+.qwebr-doc-row[aria-expanded="true"]:hover .qwebr-doc-toggle {
+  color: var(--qwebr-text);
+  background-color: var(--qwebr-button-hover);
+}
+
+.qwebr-doc-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  color: inherit;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.75;
+}
+
+:is(.qwebr-doc-row, .qwebr-doc-close, .qwebr-doc-panel):focus-visible,
+.qwebr-doc :is(summary, button):focus-visible {
+  outline: 2px solid var(--qwebr-focus);
+  outline-offset: 1px;
+}
+
+/* The help itself */
+.qwebr-doc {
+  container-type: inline-size;
+  padding: 0 0.6rem 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.qwebr-doc[hidden] {
+  display: none;
+}
+
+.qwebr-doc h5 {
+  margin: 0.8em 0 0.15em;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.qwebr-doc h5:first-child {
+  margin-top: 0.3em;
+}
+
+.qwebr-doc p,
+.reveal .qwebr-doc p {
+  margin: 0.25em 0;
+  font-size: 1em;
+}
+
+.qwebr-doc pre,
+.qwebr-interactive-area .qwebr-output-code-area .qwebr-doc pre,
+.reveal .qwebr-output-code-area .qwebr-doc pre {
+  width: auto;
+  max-height: none;
+  margin: 0.3em 0;
+  padding: 0.5em 0.8em;
+  overflow-x: auto;
+  font-size: 0.9em;
+  line-height: 1.5;
+  background-color: var(--qwebr-header-bg);
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.qwebr-doc pre code,
+.reveal .qwebr-output-code-area .qwebr-doc pre code {
+  display: block;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  font-size: 1em;
+  white-space: pre;
+  background: none;
+}
+
+.qwebr-doc :not(pre) > code {
+  padding: 0;
+  color: inherit;
+  font-size: 0.92em;
+  background: none;
+}
+
+.qwebr-doc dl {
+  margin: 0.2em 0;
+}
+
+.qwebr-doc dl > div {
+  display: grid;
+  grid-template-columns: minmax(4.5em, max-content) 1fr;
+  gap: 0 1em;
+  padding: 0.3em 0;
+}
+
+.qwebr-doc dl > div + div {
+  border-top: 1px solid var(--qwebr-border);
+}
+
+.qwebr-doc dt {
+  max-width: 9em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.qwebr-doc dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.qwebr-doc dd > p:first-child {
+  margin-top: 0;
+}
+
+@container (max-width: 26rem) {
+  .qwebr-doc dl > div {
+    display: block;
+  }
+
+  .qwebr-doc dt {
+    max-width: none;
+  }
+}
+
+.qwebr-doc details {
+  margin: 0;
+  border-top: 1px solid var(--qwebr-border);
+}
+
+.qwebr-doc details:first-of-type {
+  margin-top: 0.8em;
+}
+
+.qwebr-doc details[open] {
+  padding-bottom: 0.6em;
+}
+
+.qwebr-doc summary {
+  padding: 0.55em 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qwebr-doc-tabs {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  border-bottom: 1px solid var(--qwebr-border);
+}
+
+.qwebr-doc-tabs button {
+  padding: 0.25em 0;
+  color: var(--qwebr-muted);
+  font: inherit;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.qwebr-doc-tabs button[aria-selected="true"] {
+  color: var(--qwebr-text);
+  border-color: var(--qwebr-focus);
+}
+
+.qwebr-doc-panel {
+  box-sizing: border-box;
+  padding: 0.4em 0.6em 0.2em 0;
+  overflow: auto;
+}
+
+/* Slides are drawn larger than pages. */
+.reveal .qwebr-doc,
+.reveal .qwebr-doc-row {
+  font-size: 0.5em;
+}
+
+/* Next to a plot there is room for the title only. */
+.qwebr-beside .qwebr-doc-row :is(code, .qwebr-doc-source) {
+  display: none;
+}
+
+.qwebr-beside .qwebr-doc-row strong {
+  white-space: nowrap;
+}
+
+/* The window. It has one height for all tabs. */
+.qwebr-doc-window {
+  width: min(50em, 94vw);
+}
+
+.qwebr-doc-window[open] {
+  height: min(32em, 84vh);
+}
+
+.qwebr-doc-window > header {
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+.qwebr-doc-window h2 {
+  flex: 1;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.qwebr-doc-window h2 code {
+  padding: 0;
+  color: inherit;
+  font-size: 0.85em;
+  font-weight: 400;
+  background: none;
+}
+
+.qwebr-doc-window h2 small {
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.reveal-viewport .qwebr-doc-window code {
+  font-family: var(--r-code-font, monospace);
+}
+
+.qwebr-doc-window .qwebr-doc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.5em 1.25em 1em;
+  font-size: 1em;
+}
+
+.qwebr-doc-window .qwebr-doc-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.qwebr-doc-close {
+  align-self: center;
+  padding: 0.1em 0.35em;
+  color: var(--qwebr-muted);
+  font: inherit;
+  font-size: 1.4em;
+  line-height: 1;
+  background: none;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.qwebr-doc-close:hover {
+  color: var(--qwebr-text);
+}
+
+/* A sheet that comes from below, whose tabs scroll sideways */
+@media (max-width: 480px) {
+  .qwebr-doc-row :is(code, .qwebr-doc-source) {
+    display: none;
+  }
+
+  .qwebr-doc-window {
+    width: 100vw;
+    max-width: 100vw;
+    margin: auto 0 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .qwebr-doc-window[open] {
+    height: 88dvh;
+    max-height: none;
+  }
+
+  .qwebr-doc-window .qwebr-doc-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+</style>
+<script type="module">
+// Help pages. R shows them as text, which can be longer than ten slides. Here they get
+// their sections back: tabs on slides, and parts to unfold on pages. If a cell only shows
+// help, it opens there. Next to other results it is one line, which opens it in place, or
+// in a window where there is no room for that.
+(function () {
+  const icon = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.8c.9-.4 2-.6 3.2-.6 1.4 0 2.7.3 3.8 1v10.6c-1.1-.7-2.4-1-3.8-1-1.2 0-2.3.2-3.2.6zM15 2.8c-.9-.4-2-.6-3.2-.6-1 0-1.9.2-2.7.5v10.5c.8-.3 1.7-.4 2.7-.4 1.2 0 2.3.2 3.2.6z"/></svg>';
+
+  // What readers look for first
+  const first = ['Description', 'Usage'];
+  // How many arguments a page shows without unfolding them, also on a phone
+  const fewArguments = 6;
+  const fewOnPhones = 1;
+  const phone = '(max-width: 480px)';
+  // How high tabs are, if there is room, on slides that scroll and at least
+  const highest = 330;
+  const lowest = 120;
+
+  let count = 0;
+
+  function element(tag, className, ...contents) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.append(...contents);
+    return node;
+  }
+
+  // Function to take out of a part of a page what could run or change the document
+  function clean(part) {
+    part.querySelectorAll('script, style, link, iframe, object, embed').forEach((node) => node.remove());
+    for (const node of part.querySelectorAll('*')) {
+      const href = node.localName === 'a' && /^https?:/.test(node.getAttribute('href')) ? node.getAttribute('href') : null;
+      for (const { name } of [...node.attributes]) {
+        if (!['colspan', 'rowspan'].includes(name)) node.removeAttribute(name);
+      }
+      if (href) Object.assign(node, { href, target: '_blank', rel: 'noopener' });
+      // Links to other help pages lead nowhere from here.
+      else if (node.localName === 'a') node.replaceWith(...node.childNodes);
+    }
+    return part;
+  }
+
+  // Function to make a list out of the table of arguments, which narrow cells can stack
+  function argumentList(table) {
+    return element('dl', '', ...[...table.rows].map(({ cells: [name, text] }) => element('div', '',
+      element('dt', '', ...name.childNodes), element('dd', '', ...(text?.childNodes ?? [])))));
+  }
+
+  // Function to read the title and the sections of a page in HTML
+  function parse(html) {
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    const main = clean(page.querySelector('main') ?? page.querySelector('.container') ?? page.body);
+    const sections = [];
+    for (const node of [...main.childNodes]) {
+      if (node.nodeName === 'H3') sections.push({ name: node.textContent.trim(), nodes: [] });
+      else sections.at(-1)?.nodes.push(document.importNode(node, true));
+    }
+    for (const section of sections) {
+      const table = section.name === 'Arguments' && section.nodes.find((node) => node.nodeName === 'TABLE');
+      if (table) section.nodes = section.nodes.map((node) => (node === table ? argumentList(table) : node));
+    }
+    return { title: main.querySelector('h2')?.textContent.trim() ?? '', sections };
+  }
+
+  // Function to read the page that R showed as `text`. There is none for files, and
+  // for pages that R can't find again: those stay text.
+  globalThis.qwebrReadHelp = async function (text) {
+    const [, topic, source] = text.match(/^(\S+)\s+package:(\S+)\s+R Documentation/) ?? [];
+    if (!topic) return null;
+    try {
+      const { title, sections } = parse(await mainWebR.evalRString(qwebrCallR('help_page', topic, source)));
+      return title && sections.length ? { title, topic, source, sections } : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const withTitle = ({ name, nodes }) => [element('h5', '', name), ...nodes];
+
+  // Function to lay out sections one below the other, with most of them folded
+  function foldable(sections) {
+    const few = globalThis.matchMedia?.(phone).matches ? fewOnPhones : fewArguments;
+    const isShown = ({ name, nodes }) => first.includes(name)
+      || (name === 'Arguments' && nodes.reduce((sum, node) => sum + (node.nodeName === 'DL' ? node.children.length : 0), 0) <= few);
+    return sections.flatMap((section) => (isShown(section)
+      ? withTitle(section)
+      : [element('details', '', element('summary', '', section.name), ...section.nodes)]));
+  }
+
+  // Function to lay out sections as tabs
+  function tabbed(sections, id) {
+    const isFirst = ({ name }) => first.includes(name);
+    const parts = [{ name: 'Overview', nodes: sections.filter(isFirst).flatMap(withTitle) }, ...sections.filter((section) => !isFirst(section))]
+      .filter(({ nodes }) => nodes.length);
+    const list = element('div', 'qwebr-doc-tabs');
+    list.setAttribute('role', 'tablist');
+    const panel = element('div', 'qwebr-doc-panel');
+    panel.id = `${id}-panel`;
+    panel.tabIndex = 0;
+    panel.setAttribute('role', 'tabpanel');
+
+    let current = 0;
+    const pick = (index) => {
+      current = index;
+      [...list.children].forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', list.children[index].id);
+      panel.replaceChildren(...parts[index].nodes);
+      panel.scrollTop = 0;
+    };
+    parts.forEach(({ name }, i) => {
+      const tab = element('button', '', name);
+      tab.type = 'button';
+      tab.id = `${id}-tab-${i + 1}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.addEventListener('click', () => pick(i));
+      list.append(tab);
+    });
+    list.addEventListener('keydown', (event) => {
+      const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: parts.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      pick((next + parts.length) % parts.length);
+      list.children[current].focus();
+    });
+    pick(0);
+
+    // All tabs are as high as the longest, so that nothing moves from one to the next.
+    levels.set(panel, (room) => {
+      const [shown, top] = [current, panel.scrollTop];
+      panel.style.height = '';
+      const heights = parts.map((_, i) => { pick(i); return panel.scrollHeight; });
+      pick(shown);
+      panel.scrollTop = top;
+      panel.style.height = `${Math.min(Math.max(...heights) + 2, room)}px`;
+    });
+    return [list, panel];
+  }
+  const levels = new WeakMap();
+
+  // Function to give the open help in a cell its height, out of the room that
+  // `measure` finds for it while it takes none itself
+  globalThis.qwebrFitHelp = function (cell, measure = () => highest) {
+    const panel = cell.querySelector('.qwebr-doc:not([hidden]) > .qwebr-doc-panel');
+    if (!panel) return;
+    panel.style.height = '0px';
+    levels.get(panel)(Math.max(lowest, measure()));
+  };
+
+  // Function to open help in a window. It goes back to its place afterwards.
+  function openWindow({ title, topic, source }, body, opener) {
+    const dialog = new QwebrDialog('qwebr-help-window', '');
+    dialog.heading.append(title, ' ', element('code', '', topic), ' ', element('small', '', source));
+    dialog.element.classList.add('qwebr-doc-window');
+
+    // The help is long, so the button to close it is at the top, and leaves the focus to the tabs.
+    dialog.closer.className = 'qwebr-doc-close';
+    dialog.closer.textContent = '×';
+    dialog.closer.setAttribute('aria-label', 'Close');
+    dialog.closer.autofocus = false;
+    dialog.header.append(dialog.closer);
+    dialog.actions.replaceWith(body);
+
+    dialog.element.addEventListener('click', (event) => {
+      const { left, right, top, bottom } = dialog.element.getBoundingClientRect();
+      const isInside = event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+      if (event.target === dialog.element && !isInside) dialog.close();
+    });
+    dialog.onClose = () => opener.focus();
+    // As large as the slides are, which this isn't one of
+    const scale = globalThis.Reveal?.getScale?.() ?? 1;
+    dialog.element.style.fontSize = `${Math.max(16, Math.min(28, 20 * scale))}px`;
+    dialog.open();
+    body.querySelector('[role=tab]')?.focus();
+  }
+
+  // Function to lay out a help page: `open` from the start, or only its title. It goes
+  // on a `slide` or on a page, or into a `window` that its title opens.
+  globalThis.qwebrHelpPage = function (help, { open = false, slide = false, window = false } = {}) {
+    count += 1;
+    const id = `qwebr-doc-${count}`;
+    const body = element('div', 'qwebr-doc', ...(slide ? tabbed(help.sections, id) : foldable(help.sections)));
+    body.id = id;
+    // Keys are for the help, not for the slides or the page. A window sees to that itself.
+    if (!window) body.addEventListener('keydown', (event) => event.stopPropagation());
+
+    const say = element('span', 'qwebr-doc-toggle', 'Show help');
+    const row = element('button', 'qwebr-doc-row');
+    row.type = 'button';
+    row.innerHTML = icon;
+    row.append(element('strong', '', help.title), ' ', element('code', '', help.topic), ' ', element('span', 'qwebr-doc-source', help.source), ' ', say);
+    // Slides would move on at the space bar.
+    row.addEventListener('keydown', (event) => {
+      if (event.key === ' ' || event.key === 'Enter') event.stopPropagation();
+    });
+
+    const item = element('div', 'qwebr-doc-item', row);
+    if (window) {
+      row.setAttribute('aria-haspopup', 'dialog');
+      row.addEventListener('click', () => openWindow(help, body, row));
+      return item;
+    }
+    const show = (isOpen) => {
+      body.hidden = !isOpen;
+      row.setAttribute('aria-expanded', String(isOpen));
+      say.innerHTML = isOpen ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>' : 'Show help';
+      row.title = isOpen ? 'Close the help' : '';
+    };
+    row.setAttribute('aria-controls', id);
+    row.addEventListener('click', () => {
+      show(body.hidden);
+      globalThis.qwebrFitCell?.(item.closest('.qwebr-interactive-area, .qwebr-noninteractive-area'));
+    });
+    item.append(body);
+    show(open);
+    return item;
+  };
+})();
+
+</script>
 <script type="module">
 // Supported Evaluation Types for Context
 globalThis.EvalTypes = Object.freeze({
@@ -3793,6 +4591,22 @@ globalThis.qwebrIcon = function(className) {
   return icon;
 }
 
+// Function to say which sides hide part of a wide table or of long code, so that
+// they can look like it
+globalThis.qwebrMarkHiddenSides = function(holder) {
+  const mark = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = holder;
+    const hidden = scrollWidth - clientWidth;
+    holder.classList.toggle('qwebr-more-left', scrollLeft > 1);
+    holder.classList.toggle('qwebr-more-right', hidden - scrollLeft > 1);
+    // Lets keyboard users scroll it.
+    if (hidden > 1) holder.tabIndex = 0;
+    else holder.removeAttribute('tabindex');
+  };
+  holder.addEventListener('scroll', mark, { passive: true });
+  if (globalThis.ResizeObserver) new ResizeObserver(mark).observe(holder);
+}
+
 // Function to create a toolbar button
 function qwebrToolbarButton(name, qwebrCounter, title, ...contents) {
   const button = document.createElement('button');
@@ -3976,7 +4790,9 @@ globalThis.qwebrCreateInteractiveElement = function (qwebrCounter, qwebrOptions)
   statusSpan.setAttribute('aria-live', 'polite');
 
   // Create Reset button, which shows once the code has changed
-  var resetButton = qwebrToolbarButton('reset', qwebrCounter, 'Go back to the original code', qwebrIcon('fa-solid fa-rotate-left'), 'Reset');
+  const resetText = document.createElement('span');
+  resetText.textContent = 'Reset';
+  var resetButton = qwebrToolbarButton('reset', qwebrCounter, 'Go back to the original code', qwebrIcon('fa-solid fa-rotate-left'), resetText);
   resetButton.setAttribute('aria-label', 'Reset code');
   resetButton.hidden = true;
 
@@ -4263,6 +5079,17 @@ attach(list(.qwebr = local({
     }, add = TRUE)
 
     force(work)
+  }
+
+  # Function to get a help page as HTML, as the pager only gets its text. It is empty
+  # if there is none, and has formulas that need no script.
+  help_page <- function(topic, package) {
+    tryCatch({
+      file <- utils::help((topic), package = (package), help_type = "text")
+      if (!length(file)) return("")
+      page <- utils:::.getHelpFile(file)
+      paste(utils::capture.output(tools::Rd2HTML(page, texmath = "")), collapse = "\n")
+    }, error = function(e) "")
   }
 
   # Environments -------------------------------------------------------------
@@ -4628,6 +5455,9 @@ attach(list(.qwebr = local({
     paste(size, paste0(c("row", "column"), ifelse(size == 1, "", "s")), collapse = " \u00d7 ")
   }
 
+  # Function to show how much is in a list
+  show_count <- function(count) paste(count, if (count == 1) "item" else "items")
+
   # Function to show with which arguments to call a function
   show_arguments <- function(f) {
     lines <- deparse(args(f))
@@ -4640,9 +5470,10 @@ attach(list(.qwebr = local({
     if (is.language(value)) return(deparse(value))
     if (length(dim(value)) > 1) return(show_size(dim(value)))
     if (is_plain(value)) return(show_values(value))
+    if (!is.list(value)) return("")
     # Most models keep the call that made them.
-    call <- if (is.list(value)) unclass(value)[["call"]]
-    if (is.call(call)) deparse(call) else ""
+    items <- unclass(value)
+    if (is.call(items[["call"]])) deparse(items[["call"]]) else show_count(length(items))
   }
 
   # Function to describe a value by its type and a short version of it
@@ -4651,23 +5482,83 @@ attach(list(.qwebr = local({
     c(type = type_of(value), value = shorten(text, most_width))
   }
 
+  # Function to tell how the page can open a value: as a "table", which long
+  # vectors are too, as the "items" of a list, or not at all
+  opens_as <- function(value) {
+    if (is_table(value)) return("table")
+    if (is.list(value) && !inherits(value, "POSIXt")) return(if (length(unclass(value))) "items" else "")
+    is_vector <- (is.atomic(value) || inherits(value, "POSIXt")) && length(dim(value)) < 2
+    if (is_vector && length(value) > most_values) "table" else ""
+  }
+
+  # Function to get what a list of values says about one: its type, a short
+  # version of it and how it opens
+  summarize <- function(value) c(describe(value), opens_as(value))
+
   # Function to list what the cells have defined. For each variable there are
-  # its name, type and value, "table" if the page can open it, and the name of
-  # its environment if it isn't a shared one.
+  # its name, type and value, how the page can open it, and the name of its
+  # environment if it isn't a shared one.
   variables <- function() {
     list_in <- function(env, envir) {
       names <- ls(env)
       lapply(names[order(tolower(names), names)], function(name) {
         # Looking at one of these would run code.
         if (bindingIsActive(as.name(name), env)) return(c(name, "active binding", "", "", envir))
-        tryCatch(suppressWarnings({
-          value <- get(name, env)
-          c(name, describe(value), if (is_table(value)) "table" else "", envir)
-        }), error = function(cnd) c(name, "", "", "", envir))
+        tryCatch(suppressWarnings(c(name, summarize(get(name, env)), envir)), error = function(cnd) c(name, "", "", "", envir))
       })
     }
     own <- lapply(ls(environments, all.names = TRUE), function(envir) list_in(environments[[envir]], envir))
     as.character(unlist(c(list_in(globalenv(), ""), own)))
+  }
+
+  # Function to get the code for item `i` of a list that `code` stands for
+  code_of_item <- function(code, items, i) {
+    name <- names(items)[i]
+    if (length(name) && name %in% names(items)[-i]) name <- ""
+    if (length(name) && !is.na(name) && nzchar(name)) {
+      paste0(code, "$", deparse(as.name(name), backtick = TRUE))
+    } else {
+      paste0(code, "[[", i, "]]")
+    }
+  }
+
+  # Function to open a variable, or what is in it. The numbers in `path` lead
+  # there: list(2, 1) is the first item of the second one. The page gets the part
+  # that has the row or item `start`, counted from 0, and the rows of a table in
+  # the order of the column `by` if it isn't 0. Before that come how it opens and
+  # the code for it. There is nothing if it is gone or doesn't open any more.
+  look_into <- function(name, path = list(), start = 0, envir = "", by = 0, down = FALSE) {
+    env <- environment_for(envir)
+    value <- if (name %in% ls(env, all.names = TRUE) && !bindingIsActive(as.name(name), env)) get(name, env)
+    code <- deparse(as.name(name), backtick = TRUE)
+    for (i in path) {
+      if (opens_as(value) != "items") return(character())
+      items <- unclass(value)
+      if (i > length(items)) return(character())
+      code <- code_of_item(code, items, i)
+      value <- .subset2(items, i)
+    }
+    kind <- opens_as(value)
+    part <- switch(kind,
+      table = part_of_table(value, start, table_rows, by, down),
+      items = part_of_list(unclass(value), type_of(value), start)
+    )
+    if (is.null(part)) character() else c(kind, code, part)
+  }
+
+  # Function to get up to 100 items of a list. First come its type and size, how
+  # many items it has, the first one and how many follow, then for each its name
+  # and what `summarize()` says.
+  part_of_list <- function(items, type, start) {
+    size <- length(items)
+    start <- first_of(start, size, table_rows)
+    shown <- start + seq_len(min(table_rows, size - start))
+    parts <- lapply(shown, function(i) {
+      name <- names(items)[i]
+      if (is.null(name) || is.na(name) || !nzchar(name)) name <- paste0("[[", i, "]]")
+      tryCatch(suppressWarnings(c(name, summarize(.subset2(items, i)))), error = function(cnd) c(name, "", "", ""))
+    })
+    as.character(c(type, show_count(size), size, start, length(shown), unlist(parts)))
   }
 
   # Tables -------------------------------------------------------------------
@@ -4693,34 +5584,50 @@ attach(list(.qwebr = local({
     ifelse(nchar(text) > table_text, paste0(substr(text, 1, table_text - 3), "..."), text)
   }
 
-  # Function to get the part of a variable that has the row `start`, counted from 0.
-  # Nothing if the table is gone.
-  table_part <- function(name, start = 0, envir = "") {
-    env <- environment_for(envir)
-    value <- if (name %in% ls(env, all.names = TRUE) && !bindingIsActive(as.name(name), env)) get(name, env)
-    if (is_table(value)) part_of_table(value, start, table_rows) else character()
+  # Function to get a column of a table, which is all of a vector
+  column_of <- function(value, i) {
+    if (is.data.frame(value)) return(.subset2(value, i))
+    if (is.matrix(value)) return(value[, i])
+    if (inherits(value, "table")) as.vector(value) else value
   }
 
-  # Function to get the part of a table that has the row `start`, up to `most` rows.
+  # Function to put the rows of a column in order, up or `down`, gaps last
+  order_of <- function(column, down) {
+    if (is.list(column) && !inherits(column, "POSIXt")) column <- show_column(column)
+    if (!is.character(column)) return(order(column, decreasing = down))
+    order(tolower(column), column, decreasing = down)
+  }
+
+  # Function to find where the part starts that has the row `start`
+  first_of <- function(start, rows, most) min(max(start, 0), max(rows - 1, 0)) %/% most * most
+
+  # Function to get the part of a table, or of a vector as a table with one
+  # column, that has the row `start`, up to `most` rows.
   # First come its type, size, rows, columns, first row, and how many rows and
   # columns follow. Then the names and types of these columns, the names of the
   # rows and the cells, column by column.
-  part_of_table <- function(value, start, most) {
-    size <- dim(value)
-    start <- min(max(start, 0), max(size[1] - 1, 0)) %/% most * most
+  part_of_table <- function(value, start, most, by = 0, down = FALSE) {
+    is_vector <- !is_table(value)
+    size <- if (is_vector) c(length(value), 1) else dim(value)
+    start <- first_of(start, size[1], most)
     rows <- start + seq_len(min(most, size[1] - start))
+    if (by %in% seq_len(size[2])) {
+      sorted <- column_of(value, by)
+      # One that is a table itself has no order.
+      if (length(dim(sorted)) < 2) rows <- order_of(sorted, down)[rows]
+    }
     # By column, as each kind of data frame has its own idea of `[`
     columns <- lapply(seq_len(min(table_columns, size[2])), function(i) {
-      column <- if (is.data.frame(value)) .subset2(value, i) else value[, i]
+      column <- column_of(value, i)
       if (length(dim(column)) > 1) rep(list(column), length(rows)) else column[rows]
     })
-    names <- colnames(value)[seq_along(columns)]
+    names <- if (is_vector) "value" else colnames(value)[seq_along(columns)]
     if (is.null(names)) names <- as.character(seq_along(columns))
-    labels <- if (is.data.frame(value)) row.names(value) else rownames(value)
+    labels <- if (is_vector) names(value) else if (is.data.frame(value)) row.names(value) else rownames(value)
     labels <- if (is.null(labels)) as.character(rows) else labels[rows]
 
     as.character(c(
-      type_of(value), show_size(size), size, start, length(rows), length(columns),
+      type_of(value), if (is_vector) paste(size[1], "values") else show_size(size), size, start, length(rows), length(columns),
       names, vapply(columns, type_of, ""), labels, unlist(lapply(columns, show_column))
     ))
   }
@@ -4806,18 +5713,11 @@ function qwebrAfter(ms, value) {
   return new Promise((resolve) => setTimeout(resolve, ms, value));
 }
 
-// Another server with the same files, or undefined. It has webR's npm package, whose
-// webr.mjs is for Node. So that file always comes from the first server.
-let qwebrOtherServer = qwebrCustomizedWebROptions.baseUrl
-  .match(/^https:\/\/webr\.r-wasm\.org\/v([\d.]+)\/$/)?.[1]
-  .replace(/.+/, 'https://cdn.jsdelivr.net/npm/webr@$&/dist/');
-
-// Function to estimate how long the download of webR from a server takes at the moment
-async function qwebrDownloadTime(server) {
-  if (!server) return Infinity;
+// Function to estimate how long the download of webR takes at the moment
+async function qwebrDownloadTime() {
   const sample = new AbortController();
   const measure = async () => {
-    const response = await fetch(`${server}R.wasm`, { cache: 'no-store', signal: sample.signal });
+    const response = await fetch(`${qwebrCustomizedWebROptions.baseUrl}R.wasm`, { cache: 'no-store', signal: sample.signal });
     if (!response.ok) return Infinity;
     const reader = response.body.getReader();
     let { value, done } = await reader.read();
@@ -4886,7 +5786,7 @@ function qwebrCreateWebR(WebR) {
 
 // Function to start webR, and start it again if it got stuck on the way. The
 // page can't see webR's downloads. But if a connection that is fast enough
-// hasn't been, then nothing is coming anymore. The next start uses the faster server.
+// hasn't been, then nothing is coming anymore.
 async function qwebrInitialize(WebR) {
   for (let starts = 1; ; starts += 1) {
     // Populate WebR options with defaults or new values based on `webr` meta
@@ -4901,13 +5801,8 @@ async function qwebrInitialize(WebR) {
       if (await Promise.race([started, qwebrAfter(patience, false)])) return;
       qwebrUpdateStatusHeader(`Still loading R. ${last ? 'Reload the page to try again.' : 'The connection seems slow.'}`);
       if (last) continue;
-      const { baseUrl } = qwebrCustomizedWebROptions;
-      const [here, there] = await Promise.all([baseUrl, qwebrOtherServer].map(qwebrDownloadTime));
-      stuck = performance.now() - begun > 2 * Math.min(here, there);
-      if (stuck && there < here) {
-        qwebrCustomizedWebROptions.baseUrl = qwebrOtherServer;
-        qwebrOtherServer = baseUrl;
-      }
+      const needed = await qwebrDownloadTime();
+      stuck = performance.now() - begun > 2 * needed;
     }
     // It may have made it in the meantime.
     if (await Promise.race([started, false])) return;
@@ -5317,6 +6212,7 @@ function qwebrHTML(kind, code, area) {
             const body = node.contentDocument.body;
             const fit = () => { node.style.height = `${Math.ceil(Math.max(body.scrollHeight, body.getBoundingClientRect().height))}px`; };
             fit();
+            globalThis.qwebrFitCell?.(node.closest(".qwebr-interactive-area"));
             const { ResizeObserver } = node.contentWindow;
             if (ResizeObserver) new ResizeObserver(fit).observe(body);
         });
@@ -5431,6 +6327,9 @@ globalThis.qwebrComputeEngine = async function(
         const messages = await mainWebR.flush();
         const read = (type, parse) => Promise.all(messages.filter((msg) => msg.type === type).map(parse));
         const [pager, viewer] = await Promise.all([read("pager", qwebrParseTypePager), read("browse", qwebrParseTypeBrowse)]);
+        const help = await Promise.all(pager.map((text) => qwebrReadHelp(text)));
+        const isOnlyHelp = pager.length === 1 && !viewer.length && !result.images.length && !stopped
+            && shown.every(({ type, kind }) => type === "mark" && kind === "pager");
 
         // Read the data frames that show as tables, and results in HTML
         const tables = [];
@@ -5482,6 +6381,13 @@ globalThis.qwebrComputeEngine = async function(
             }
         };
         const addPager = (data, index) => {
+            if (help[index]) {
+                const slide = Boolean(elements.outputCodeDiv.closest(".reveal .slides"));
+                // Phones show a deck as one long page, where help would take too much of it.
+                const window = slide && (!isOnlyHelp || Boolean(document.querySelector(".reveal-scroll")));
+                addText(qwebrHelpPage(help[index], { slide, window, open: isOnlyHelp }));
+                return;
+            }
             const pre = document.createElement("pre");
             pre.id = `qwebr-output-code-pager-editor-${elements.id}-result-${index + 1}`;
             pre.className = "qwebr-output-code-pager";
@@ -5625,6 +6531,7 @@ globalThis.qwebrAsk = function (question, types, text) {
         document.getElementById(`qwebr-output-graph-area-${run.id}`).replaceChildren();
         area.replaceChildren(...soFar, line);
         qwebrCellWaiting(run.id, true);
+        globalThis.qwebrFitCell?.(cell);
 
         // Go to the box, unless the reader is busy elsewhere on the page.
         const active = document.activeElement;
@@ -5716,6 +6623,7 @@ globalThis.qwebrExecuteCode = async function (codeToRun, id, options = {}, { par
     // A disabled button loses the keyboard, which it gets back in the end.
     const pressed = [`qwebr-button-run-${id}`, `qwebr-button-check-${id}`].includes(document.activeElement?.id) ? document.activeElement : null;
     if (!["running", "waiting"].includes(cell?.dataset.phase)) qwebrShowCellPhase(id, "queued");
+    if (!startup) qwebrRunStarted();
     const done = qwebrEnqueue({ id, part, check, startup, pressed, start: (run) => qwebrRunCode(codeToRun, id, options, run) });
     qwebrPanel.update();
     return done;
@@ -5833,6 +6741,7 @@ async function qwebrRunCode(
         qwebrFinishRun(entry, { error, stopped, ms });
         qwebrCellFinished(id, error, ms, stopped, verdict);
         if (verdict) qwebrShowVerdict(id, verdict);
+        globalThis.qwebrFitCell?.(document.getElementById(`qwebr-interactive-area-${id}`));
         if (hadFocus && [document.body, stopButton].includes(document.activeElement)) {
             (run.pressed ?? elements.runButton).focus({ preventScroll: true });
         }
@@ -6070,7 +6979,8 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       lineDecorationsWidth: 12,
       scrollbar: { alwaysConsumeMouseWheel: false }, // Let the page scroll with the pointer over a cell
       readOnly: qwebrOptions['read-only'] ?? false,
-      quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
+      quickSuggestions: qwebrOptions['editor-quick-suggestions'] !== 'false',
+      acceptSuggestionOnEnter: 'smart', // Start a new line after a word that is complete
       wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
     });
 
@@ -6180,6 +7090,9 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
     const addWebRKeyboardShortCutCommands = () => {
       // Add a keydown event listener for Shift+Enter to run all code in cell
       editor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.Enter, () => {
+
+        // The list of suggestions would cover the output
+        editor.trigger("keyboard", "hideSuggestWidget");
 
         // Retrieve all text inside the editor
         qwebrExecuteCode(editor.getValue(), editor.__qwebrCounter, editor.__qwebrOptions);
@@ -6370,7 +7283,7 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>becomes this. Press <strong>Try it</strong>, change the color and press <strong>Run</strong>:</p>
-<div class="panelize-swap" data-try="Try it" data-back="Back to the original">
+<div class="panelize-swap" data-back="Back to the original" data-try="Try it">
 <div class="panelize-original">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
@@ -6991,6 +7904,7 @@ qwebrInstance.then(
         // Disable visibility
         activeContainer.style.visibility = 'hidden';
         activeContainer.style.display = 'none';
+        globalThis.qwebrFitCell?.(activeContainer.closest('.qwebr-noninteractive-area'));
       }
     }
   }
