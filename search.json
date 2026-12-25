@@ -229,7 +229,29 @@
     "href": "qpanelize-release-notes.html",
     "title": "Release Notes",
     "section": "",
-    "text": "panelize now requires Quarto 1.11 or later.\n.to-webr and .to-pyodide show a button above the result instead of tabs. Set switch-with: tabs under panelize to keep the tabs. Documents that set tabs or group keep them as well.\nThe Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.\n\n\n\n\n\nA result looks like any other on the page until a reader presses “Try it” above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with try and back under titles.\nPressing the button first runs the blocks above it, out of sight, so that a block can use what they define.\nR and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.\nA block can hold several cells, with text around them.\nInteractive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as ::: {.to-webr autorun=true}.\nChoose which tabs show and in what order with tabs, name them with titles, and let them switch together with group. Set these under panelize in the document, or on a block.\nA warning says which filter to add, or to move after panelize, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.\nIn formats where code can’t run, such as PDF and Markdown, .to-webr and .to-pyodide show the cells and their results only.\nTabs and buttons also work with the pre-release of Quarto 2. There, interactive cells don’t take over the label, caption and size of a figure yet.\n\n\n\n\n\nWarnings, messages and errors of a cell no longer go missing from the Result tab.\nCode that contains #| no longer loses that line.\n\n\n\n\n\nEvery page now says what to do, with drawings of what a block looks like and how to set up tabs.\nChoose Buttons, Tabs and Options is new. It covers slides, dashboards and PDF too.",
+    "text": "Readers see your result first. They press Try it and get a cell they can change and run, then the same button brings your result back.\nquarto update extension coatless-quarto/panelize\n\n\nWrap a cell and its result gets the button:\n::: {.to-webr}\n```{r}\nplot(cars)\n```\n:::\nR and Python only load once somebody presses it, so people who only read skip the download. This needs quarto-webr 0.4.4 or quarto-pyodide 0.1.0. Pick your own words for the button with titles.\n\n\n\nChoose the tabs and their order with tabs, name them with titles and let them switch together with group. Set these for the whole document or for one block.\n\n\n\n\npanelize now needs Quarto 1.11 or later.\n.to-webr and .to-pyodide show a button instead of tabs. Set switch-with: tabs to keep the tabs.\nThe Source tab only shows the source. Results stay in the Result tab.\n\n\n\n\n\nA block can hold several cells with text around them.\nCells can use what earlier blocks define, because the button runs those first.\nInteractive cells keep the options, caption, alt text and figure size of the cell they come from.\nOptions on a block, such as ::: {.to-webr autorun=true}, only apply to its interactive cells.\nPDF and Markdown documents show the cells and their results.\nQuarto tells you which filter to add or move when interactive cells can’t run.\nWarnings, messages and errors show in the Result tab.\nCode that contains #| keeps that line.\nButtons and tabs also work with the pre-release of Quarto 2. There, interactive cells don’t keep the caption and size of a figure yet.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#a-result-readers-can-try",
+    "href": "qpanelize-release-notes.html#a-result-readers-can-try",
+    "title": "Release Notes",
+    "section": "",
+    "text": "Wrap a cell and its result gets the button:\n::: {.to-webr}\n```{r}\nplot(cars)\n```\n:::\nR and Python only load once somebody presses it, so people who only read skip the download. This needs quarto-webr 0.4.4 or quarto-pyodide 0.1.0. Pick your own words for the button with titles.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#tabs-your-way",
+    "href": "qpanelize-release-notes.html#tabs-your-way",
+    "title": "Release Notes",
+    "section": "",
+    "text": "Choose the tabs and their order with tabs, name them with titles and let them switch together with group. Set these for the whole document or for one block.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -240,7 +262,18 @@
     "href": "qpanelize-release-notes.html#breaking-changes",
     "title": "Release Notes",
     "section": "",
-    "text": "panelize now requires Quarto 1.11 or later.\n.to-webr and .to-pyodide show a button above the result instead of tabs. Set switch-with: tabs under panelize to keep the tabs. Documents that set tabs or group keep them as well.\nThe Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.",
+    "text": "panelize now needs Quarto 1.11 or later.\n.to-webr and .to-pyodide show a button instead of tabs. Set switch-with: tabs to keep the tabs.\nThe Source tab only shows the source. Results stay in the Result tab.",
+    "crumbs": [
+      "Extra",
+      "Release Notes"
+    ]
+  },
+  {
+    "objectID": "qpanelize-release-notes.html#minor-improvements-and-bug-fixes",
+    "href": "qpanelize-release-notes.html#minor-improvements-and-bug-fixes",
+    "title": "Release Notes",
+    "section": "",
+    "text": "A block can hold several cells with text around them.\nCells can use what earlier blocks define, because the button runs those first.\nInteractive cells keep the options, caption, alt text and figure size of the cell they come from.\nOptions on a block, such as ::: {.to-webr autorun=true}, only apply to its interactive cells.\nPDF and Markdown documents show the cells and their results.\nQuarto tells you which filter to add or move when interactive cells can’t run.\nWarnings, messages and errors show in the Result tab.\nCode that contains #| keeps that line.\nButtons and tabs also work with the pre-release of Quarto 2. There, interactive cells don’t keep the caption and size of a figure yet.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -250,8 +283,8 @@
     "objectID": "qpanelize-release-notes.html#features",
     "href": "qpanelize-release-notes.html#features",
     "title": "Release Notes",
-    "section": "",
-    "text": "A result looks like any other on the page until a reader presses “Try it” above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with try and back under titles.\nPressing the button first runs the blocks above it, out of sight, so that a block can use what they define.\nR and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.\nA block can hold several cells, with text around them.\nInteractive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as ::: {.to-webr autorun=true}.\nChoose which tabs show and in what order with tabs, name them with titles, and let them switch together with group. Set these under panelize in the document, or on a block.\nA warning says which filter to add, or to move after panelize, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.\nIn formats where code can’t run, such as PDF and Markdown, .to-webr and .to-pyodide show the cells and their results only.\nTabs and buttons also work with the pre-release of Quarto 2. There, interactive cells don’t take over the label, caption and size of a figure yet.",
+    "section": "Features",
+    "text": "Features\n\nGraphs can now be displayed in the panelize extension.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -261,8 +294,8 @@
     "objectID": "qpanelize-release-notes.html#bug-fixes",
     "href": "qpanelize-release-notes.html#bug-fixes",
     "title": "Release Notes",
-    "section": "",
-    "text": "Warnings, messages and errors of a cell no longer go missing from the Result tab.\nCode that contains #| no longer loses that line.",
+    "section": "Bug fixes",
+    "text": "Bug fixes\n\nFixed a bug where the panelize extension was not allow for multiple outputs to be shown in rendered results and interactive code chunks.",
     "crumbs": [
       "Extra",
       "Release Notes"
@@ -272,39 +305,6 @@
     "objectID": "qpanelize-release-notes.html#documentation",
     "href": "qpanelize-release-notes.html#documentation",
     "title": "Release Notes",
-    "section": "",
-    "text": "Every page now says what to do, with drawings of what a block looks like and how to set up tabs.\nChoose Buttons, Tabs and Options is new. It covers slides, dashboards and PDF too.",
-    "crumbs": [
-      "Extra",
-      "Release Notes"
-    ]
-  },
-  {
-    "objectID": "qpanelize-release-notes.html#features-1",
-    "href": "qpanelize-release-notes.html#features-1",
-    "title": "Release Notes",
-    "section": "Features",
-    "text": "Features\n\nGraphs can now be displayed in the panelize extension.",
-    "crumbs": [
-      "Extra",
-      "Release Notes"
-    ]
-  },
-  {
-    "objectID": "qpanelize-release-notes.html#bug-fixes-1",
-    "href": "qpanelize-release-notes.html#bug-fixes-1",
-    "title": "Release Notes",
-    "section": "Bug fixes",
-    "text": "Bug fixes\n\nFixed a bug where the panelize extension was not allow for multiple outputs to be shown in rendered results and interactive code chunks.",
-    "crumbs": [
-      "Extra",
-      "Release Notes"
-    ]
-  },
-  {
-    "objectID": "qpanelize-release-notes.html#documentation-1",
-    "href": "qpanelize-release-notes.html#documentation-1",
-    "title": "Release Notes",
     "section": "Documentation",
     "text": "Documentation\n\nAdded examples for displaying graphs and multiline code cells in the panelize extension.",
     "crumbs": [
@@ -313,8 +313,8 @@
     ]
   },
   {
-    "objectID": "qpanelize-release-notes.html#features-2",
-    "href": "qpanelize-release-notes.html#features-2",
+    "objectID": "qpanelize-release-notes.html#features-1",
+    "href": "qpanelize-release-notes.html#features-1",
     "title": "Release Notes",
     "section": "Features",
     "text": "Features\n\npanelize allows for Quarto code cells to be tabbified.\n\n.to-source: converts an existing code cell also show its source with options.\n.to-pyodide: converts a Python cell to Python\n.to-webr: converts an R code cell to webR",

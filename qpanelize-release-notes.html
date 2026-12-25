@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 @media print {
   html {
     color-scheme: light only;
@@ -230,22 +265,22 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#dev.1---" id="toc-dev.1---" class="nav-link active" aria-current="location" data-scroll-target="#dev.1---">0.0.2-dev.1: ???? (??-??-????)</a>
+  <li><a href="#the-flip-side-12-25-2026" id="toc-the-flip-side-12-25-2026" class="nav-link active" aria-current="location" data-scroll-target="#the-flip-side-12-25-2026">0.0.3: The Flip Side (12-25-2026)</a>
   <ul class="collapse">
+  <li><a href="#a-result-readers-can-try" id="toc-a-result-readers-can-try" class="nav-link" data-scroll-target="#a-result-readers-can-try">A result readers can try</a></li>
+  <li><a href="#tabs-your-way" id="toc-tabs-your-way" class="nav-link" data-scroll-target="#tabs-your-way">Tabs your way</a></li>
   <li><a href="#breaking-changes" id="toc-breaking-changes" class="nav-link" data-scroll-target="#breaking-changes">Breaking changes</a></li>
+  <li><a href="#minor-improvements-and-bug-fixes" id="toc-minor-improvements-and-bug-fixes" class="nav-link" data-scroll-target="#minor-improvements-and-bug-fixes">Minor improvements and bug fixes</a></li>
+  </ul></li>
+  <li><a href="#playful-graphs-02-04-2025" id="toc-playful-graphs-02-04-2025" class="nav-link" data-scroll-target="#playful-graphs-02-04-2025">0.0.2: Playful Graphs (02-04-2025)</a>
+  <ul class="collapse">
   <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a></li>
   <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
   <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
   </ul></li>
-  <li><a href="#playful-graphs-02-04-2025" id="toc-playful-graphs-02-04-2025" class="nav-link" data-scroll-target="#playful-graphs-02-04-2025">0.0.2: Playful Graphs (02-04-2025)</a>
-  <ul class="collapse">
-  <li><a href="#features-1" id="toc-features-1" class="nav-link" data-scroll-target="#features-1">Features</a></li>
-  <li><a href="#bug-fixes-1" id="toc-bug-fixes-1" class="nav-link" data-scroll-target="#bug-fixes-1">Bug fixes</a></li>
-  <li><a href="#documentation-1" id="toc-documentation-1" class="nav-link" data-scroll-target="#documentation-1">Documentation</a></li>
-  </ul></li>
   <li><a href="#interactive-polyglot-06-11-2024" id="toc-interactive-polyglot-06-11-2024" class="nav-link" data-scroll-target="#interactive-polyglot-06-11-2024">0.0.1: Interactive Polyglot (06-11-2024)</a>
   <ul class="collapse">
-  <li><a href="#features-2" id="toc-features-2" class="nav-link" data-scroll-target="#features-2">Features</a></li>
+  <li><a href="#features-1" id="toc-features-1" class="nav-link" data-scroll-target="#features-1">Features</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/coatless-quarto/panelize/edit/main/qpanelize-release-notes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/coatless-quarto/panelize/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -284,61 +319,63 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="dev.1---" class="level1">
-<h1>0.0.2-dev.1: ???? (??-??-????)</h1>
+<section id="the-flip-side-12-25-2026" class="level1">
+<h1>0.0.3: The Flip Side (12-25-2026)</h1>
+<p>Readers see your result first. They press <strong>Try it</strong> and get a cell they can change and run, then the same button brings your result back.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> update extension coatless-quarto/panelize</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-result-readers-can-try" class="level2">
+<h2 class="anchored" data-anchor-id="a-result-readers-can-try">A result readers can try</h2>
+<p>Wrap a cell and its result gets the button:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: {.to-webr}</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R and Python only load once somebody presses it, so people who only read skip the download. This needs quarto-webr 0.4.4 or quarto-pyodide 0.1.0. Pick <a href="./qpanelize-options.html#change-the-button">your own words</a> for the button with <code>titles</code>.</p>
+</section>
+<section id="tabs-your-way" class="level2">
+<h2 class="anchored" data-anchor-id="tabs-your-way">Tabs your way</h2>
+<p>Choose the tabs and their order with <code>tabs</code>, name them with <code>titles</code> and let them switch together with <code>group</code>. Set these for <a href="./qpanelize-options.html#set-up-all-blocks">the whole document</a> or for <a href="./qpanelize-options.html#set-up-one-block">one block</a>.</p>
+</section>
 <section id="breaking-changes" class="level2">
 <h2 class="anchored" data-anchor-id="breaking-changes">Breaking changes</h2>
 <ul>
-<li>panelize now requires Quarto 1.11 or later.</li>
-<li><code>.to-webr</code> and <code>.to-pyodide</code> show a button above the result instead of tabs. Set <code>switch-with: tabs</code> under <code>panelize</code> to keep the tabs. Documents that set <code>tabs</code> or <code>group</code> keep them as well.</li>
-<li>The Source tab shows only the source of a cell, as one highlighted block. The results stay in the Result tab.</li>
+<li>panelize now needs Quarto 1.11 or later.</li>
+<li><code>.to-webr</code> and <code>.to-pyodide</code> show a button instead of tabs. Set <a href="./qpanelize-options.html#use-tabs-instead"><code>switch-with: tabs</code></a> to keep the tabs.</li>
+<li>The Source tab only shows the source. Results stay in the Result tab.</li>
 </ul>
 </section>
-<section id="features" class="level2">
-<h2 class="anchored" data-anchor-id="features">Features</h2>
+<section id="minor-improvements-and-bug-fixes" class="level2">
+<h2 class="anchored" data-anchor-id="minor-improvements-and-bug-fixes">Minor improvements and bug fixes</h2>
 <ul>
-<li>A result looks like any other on the page until a reader presses “Try it” above it. The block then turns into cells that run in the browser, and the same button goes back to the original. Name it with <code>try</code> and <code>back</code> under <code>titles</code>.</li>
-<li>Pressing the button first runs the blocks above it, out of sight, so that a block can use what they define.</li>
-<li>R and Python only load once a reader presses a button, with quarto-webr 0.4.4 and quarto-pyodide 0.1.0 or later.</li>
-<li>A block can hold several cells, with text around them.</li>
-<li>Interactive cells take over the options, caption, alt text and figure size of the cell they come from. To set options for them only, write them on the block, such as <code>::: {.to-webr autorun=true}</code>.</li>
-<li>Choose which tabs show and in what order with <code>tabs</code>, name them with <code>titles</code>, and let them switch together with <code>group</code>. Set these under <code>panelize</code> in the document, or on a block.</li>
-<li>A warning says which filter to add, or to move after <code>panelize</code>, when interactive cells would only show plain code. Another one says how to make hidden code available, as on slides and dashboards.</li>
-<li>In formats where code can’t run, such as PDF and Markdown, <code>.to-webr</code> and <code>.to-pyodide</code> show the cells and their results only.</li>
-<li>Tabs and buttons also work with the pre-release of <a href="https://github.com/quarto-dev/q2">Quarto 2</a>. There, interactive cells don’t take over the label, caption and size of a figure yet.</li>
-</ul>
-</section>
-<section id="bug-fixes" class="level2">
-<h2 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h2>
-<ul>
-<li>Warnings, messages and errors of a cell no longer go missing from the Result tab.</li>
-<li>Code that contains <code>#|</code> no longer loses that line.</li>
-</ul>
-</section>
-<section id="documentation" class="level2">
-<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
-<ul>
-<li>Every page now says what to do, with drawings of what a block looks like and how to set up tabs.</li>
-<li><a href="./qpanelize-options.html">Choose Buttons, Tabs and Options</a> is new. It covers slides, dashboards and PDF too.</li>
+<li>A block can hold several cells with text around them.</li>
+<li>Cells can use what earlier blocks define, because the button runs those first.</li>
+<li>Interactive cells keep the options, caption, alt text and figure size of the cell they come from.</li>
+<li>Options on a block, such as <code>::: {.to-webr autorun=true}</code>, only apply to its interactive cells.</li>
+<li>PDF and Markdown documents show the cells and their results.</li>
+<li>Quarto tells you which filter to add or move when interactive cells can’t run.</li>
+<li>Warnings, messages and errors show in the Result tab.</li>
+<li>Code that contains <code>#|</code> keeps that line.</li>
+<li>Buttons and tabs also work with the pre-release of <a href="https://github.com/quarto-dev/q2">Quarto 2</a>. There, interactive cells don’t keep the caption and size of a figure yet.</li>
 </ul>
 </section>
 </section>
 <section id="playful-graphs-02-04-2025" class="level1">
 <h1>0.0.2: Playful Graphs (02-04-2025)</h1>
-<section id="features-1" class="level2">
-<h2 class="anchored" data-anchor-id="features-1">Features</h2>
+<section id="features" class="level2">
+<h2 class="anchored" data-anchor-id="features">Features</h2>
 <ul>
 <li>Graphs can now be displayed in the <code>panelize</code> extension.</li>
 </ul>
 </section>
-<section id="bug-fixes-1" class="level2">
-<h2 class="anchored" data-anchor-id="bug-fixes-1">Bug fixes</h2>
+<section id="bug-fixes" class="level2">
+<h2 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h2>
 <ul>
 <li>Fixed a bug where the <code>panelize</code> extension was not allow for multiple outputs to be shown in rendered results and interactive code chunks.</li>
 </ul>
 </section>
-<section id="documentation-1" class="level2">
-<h2 class="anchored" data-anchor-id="documentation-1">Documentation</h2>
+<section id="documentation" class="level2">
+<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
 <ul>
 <li>Added examples for displaying graphs and multiline code cells in the <code>panelize</code> extension.</li>
 </ul>
@@ -346,8 +383,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="interactive-polyglot-06-11-2024" class="level1">
 <h1>0.0.1: Interactive Polyglot (06-11-2024)</h1>
-<section id="features-2" class="level2">
-<h2 class="anchored" data-anchor-id="features-2">Features</h2>
+<section id="features-1" class="level2">
+<h2 class="anchored" data-anchor-id="features-1">Features</h2>
 <ul>
 <li><code>panelize</code> allows for Quarto code cells to be tabbified.
 <ul>
