@@ -301,7 +301,7 @@ end
 local function with_button(result, interactive, block)
   quarto.doc.add_html_dependency({
     name = "panelize",
-    version = "0.0.2",
+    version = "0.0.3",
     scripts = { "panelize.js" },
     stylesheets = { "panelize.css" }
   })
