@@ -2,6 +2,8 @@
 
 `panelize` lets readers run the code behind your results. A button above a result turns it into a cell they can change and run, and then brings the result back. You can also show results and their source in tabs. Your cells stay as they are. You only wrap them in a block.
 
+[![Watch the panelize trailer on YouTube. One browser window shows a finished plot with a Try it button, the other the cell it turns into.](docs/panelize-trailer.jpg)](https://youtu.be/vEEmCSy3MbY)
+
 ## Install
 
 Open a terminal in the folder of your document or project and run:
